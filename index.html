@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bernardo vd Schepop</title>
 <meta name="description" content="Bernardo vd Schepop: designer, maker and sailor, based in Haarlem.">
 <link rel="canonical" href="https://schepop.org/">
@@ -103,7 +103,7 @@
   .slide.on, .band-bg i.on { opacity: 1; }
   html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
 
-  main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
+  main { max-width: 28rem; margin: 0 auto; padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
 
   .panel {
     position: relative;
