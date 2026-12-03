@@ -36,7 +36,8 @@
     font: 400 16px/1.5 Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .sea { position: fixed; inset: 0; z-index: -1; background: var(--deep); }
+  /* reaches well past the top and bottom of the screen, so the photo also fills the areas behind the phone status bar and browser bar */
+  .sea { position: fixed; left: 0; right: 0; top: -30vh; height: 160vh; z-index: -1; background: var(--deep); }
   .slide, .band-bg i { position: absolute; inset: 0; background: center / cover no-repeat; }
   .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/sea-1200.jpg"); }
   .band-bg .b1 { background-image: linear-gradient(rgba(18,26,40,0.55), rgba(18,26,40,0.55)), url("images/sea-blur.jpg"); }
@@ -343,13 +344,16 @@
       var base = parseFloat(getComputedStyle(els[0]).fontSize);
       while (scale > min) {
         var over = false;
-        els.forEach(function (e) { e.style.fontSize = (base * scale) + 'px'; if (e.scrollWidth > e.clientWidth + 1) over = true; });
+        els.forEach(function (e) { e.style.fontSize = (base * scale) + 'px'; var r = document.createRange(); r.selectNodeContents(e); if (r.getBoundingClientRect().width > e.clientWidth + 0.5) over = true; });
         if (!over) break;
         scale -= 0.02;
       }
     }
     function run() { fit('a.row .label', 0.82); fit('a.row .meta', 0.82); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.addEventListener('load', run);
+    setTimeout(run, 1500);
     window.addEventListener('resize', run);
   })();
 </script>
