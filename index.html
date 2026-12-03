@@ -17,9 +17,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Glass of the name card and the pills: adjust these two */
-    --glass-blur: 18px;                       /* how frosted */
-    --glass-tint: rgba(18, 26, 40, 0.55);     /* dark-blue glass; last number = darkness */
+    /* Glass of the name card and the pills: adjust these */
+    --glass-blur: 8px;                          /* how frosted: 4px nearly clear, 8px light glass, 18px milky */
+    --glass-tint: rgba(18, 26, 40, 0.22);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
+    --glass-saturation: 1.4;                    /* colour of the photo through the glass: 1 = same, higher = livelier */
+    --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
     --ink: #FFFFFF;
@@ -73,8 +75,9 @@
     position: relative; isolation: isolate;
     width: calc(100% - 32px); max-width: calc(28rem - 32px);
     margin: 158px auto 0;
-    background: var(--glass-tint);
-    -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+    background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: 1px solid rgba(255, 255, 255, 0.40);
     border-radius: 30px;
     text-align: center;
@@ -113,14 +116,16 @@
   }
   section.group ul { position: relative; z-index: 1; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .text { flex: 1 1 auto; }
   a.row {
     position: relative; isolation: isolate; overflow: hidden;
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--glass-tint);
-    -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+    background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
   }
