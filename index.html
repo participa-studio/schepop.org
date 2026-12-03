@@ -59,20 +59,10 @@
     .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.55), rgba(12,18,30,0.55)), url("images/berg.jpg"); }
     .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/deep.jpg"); }
   }
-  /* 7 photos, 70 s cycle: each holds 7 s, then a 3 s crossfade into the next. Opacity only. */
-  .slide, .band-bg i { opacity: 0; animation: rotate 70s ease-in-out infinite; }
-  .slide-1, .band-bg .b1 { animation-delay: 0s; }
-  .slide-2, .band-bg .b2 { animation-delay: -60s; }
-  .slide-3, .band-bg .b3 { animation-delay: -50s; }
-  .slide-4, .band-bg .b4 { animation-delay: -40s; }
-  .slide-5, .band-bg .b5 { animation-delay: -30s; }
-  .slide-6, .band-bg .b6 { animation-delay: -20s; }
-  .slide-7, .band-bg .b7 { animation-delay: -10s; }
-  @keyframes rotate {
-    0%, 10.00% { opacity: 1; }
-    14.29%, 95.71% { opacity: 0; }
-    100% { opacity: 1; }
-  }
+  /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
+  .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
+  .slide.on, .band-bg i.on { opacity: 1; }
+  html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
 
@@ -238,5 +228,36 @@
     <p>Photos: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a>, <a href="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4">Regine Tholen</a>, <a href="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw">Filippo Cesarini</a>, <a href="https://unsplash.com/photos/person-in-red-jacket-walking-on-snow-covered-field-during-daytime-MDgUeT-sf0c">Daniel Fatnes</a>, <a href="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0">Jonathan Ybema</a>, <a href="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk">Serge Taeymans</a> and <a href="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk">Jo Sorgenfri</a> on Unsplash</p>
   </footer>
 </main>
+<script>
+  /* Random background: start on a random photo, then every 30 s fade to another random one.
+     Every photo is shown once before any repeats, and never the same one twice in a row. */
+  (function () {
+    document.documentElement.classList.add('js');
+    var slides = document.querySelectorAll('.slide');
+    var bands = document.querySelectorAll('.band-bg i');
+    var n = slides.length, cur = -1, bag = [];
+    function refill() {
+      bag = [];
+      for (var i = 0; i < n; i++) bag.push(i);
+      for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = bag[j]; bag[j] = bag[k]; bag[k] = t; }
+      if (bag[0] === cur && n > 1) bag.push(bag.shift());
+    }
+    function show(i, instant) {
+      [slides, bands].forEach(function (list) {
+        for (var x = 0; x < list.length; x++) {
+          if (instant) list[x].style.transition = 'none';
+          list[x].classList.toggle('on', x === i);
+        }
+      });
+      if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () {
+        [slides, bands].forEach(function (list) { for (var x = 0; x < list.length; x++) list[x].style.transition = ''; });
+      }); });
+      cur = i;
+    }
+    function next(instant) { if (!bag.length) refill(); show(bag.shift(), instant); }
+    next(true);
+    setInterval(next, 30000);
+  })();
+</script>
 </body>
 </html>
