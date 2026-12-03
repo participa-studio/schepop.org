@@ -369,7 +369,7 @@
   })();
 </script>
 <script>
-  /* Place each section title so its baseline sits 14 px above its first pill, measured in the visitor's own browser,
+  /* Place each section title so its baseline sits 3 px above its first pill, measured in the visitor's own browser,
      so the joins between the small letters are never hidden. Only the big capitals hang over the pill. */
   (function () {
     function place() {
@@ -380,7 +380,7 @@
         h.appendChild(probe);
         var gap = h.getBoundingClientRect().bottom - probe.getBoundingClientRect().top;
         h.removeChild(probe);
-        h.style.marginBottom = (14 - gap) + 'px';
+        h.style.marginBottom = (3 - gap) + 'px';
       });
     }
     place();
