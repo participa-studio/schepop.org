@@ -142,10 +142,12 @@
   footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--soft); line-height: 1.7; }
   footer p { margin: 0; }
   footer a { color: inherit; }
+  #credit { transition: opacity 1.5s ease-in-out; }
+  #credit.out { opacity: 0; }
 </style>
 </head>
 <body>
-<div class="sea" aria-hidden="true"><div class="slide slide-1"></div><div class="slide slide-2"></div><div class="slide slide-3"></div><div class="slide slide-4"></div><div class="slide slide-5"></div><div class="slide slide-6"></div><div class="slide slide-7"></div></div>
+<div class="sea" aria-hidden="true"><div class="slide slide-1" data-credit="Irina Grotkjaer" data-url="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g"></div><div class="slide slide-2" data-credit="Regine Tholen" data-url="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4"></div><div class="slide slide-3" data-credit="Filippo Cesarini" data-url="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw"></div><div class="slide slide-4" data-credit="Daniel Fatnes" data-url="https://unsplash.com/photos/person-in-red-jacket-walking-on-snow-covered-field-during-daytime-MDgUeT-sf0c"></div><div class="slide slide-5" data-credit="Jonathan Ybema" data-url="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0"></div><div class="slide slide-6" data-credit="Serge Taeymans" data-url="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk"></div><div class="slide slide-7" data-credit="Jo Sorgenfri" data-url="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
@@ -225,7 +227,7 @@
 
   <footer>
     <p>schepop.org · since 2003</p>
-    <p>Photos: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a>, <a href="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4">Regine Tholen</a>, <a href="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw">Filippo Cesarini</a>, <a href="https://unsplash.com/photos/person-in-red-jacket-walking-on-snow-covered-field-during-daytime-MDgUeT-sf0c">Daniel Fatnes</a>, <a href="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0">Jonathan Ybema</a>, <a href="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk">Serge Taeymans</a> and <a href="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk">Jo Sorgenfri</a> on Unsplash</p>
+    <p id="credit">Photo: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a> on Unsplash</p>
   </footer>
 </main>
 <script>
@@ -253,6 +255,11 @@
         [slides, bands].forEach(function (list) { for (var x = 0; x < list.length; x++) list[x].style.transition = ''; });
       }); });
       cur = i;
+      var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
+      if (link) {
+        var set = function () { link.textContent = slides[i].dataset.credit; link.href = slides[i].dataset.url; credit.classList.remove('out'); };
+        if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
+      }
     }
     function next(instant) { if (!bag.length) refill(); show(bag.shift(), instant); }
     next(true);
