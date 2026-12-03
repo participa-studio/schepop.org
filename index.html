@@ -16,9 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Link pills: same finish as the glass card behind the name. Adjust these */
-    --pill-blur: 18px;                              /* how frosted: 8px light, 18px now, 30px very thick */
-    --pill-tint: rgba(18, 26, 40, 0.55);            /* the dark-blue glass colour, same as the name card; last number = strength */
+    /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
     --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
@@ -46,24 +44,21 @@
   .band-bg .b2 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/sea2-blur.jpg"); }
   .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/forest-1200.jpg"); }
   .band-bg .b3 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/forest-blur.jpg"); }
-  .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.62), rgba(12,18,30,0.62)), url("images/snow-1200.jpg"); }
-  .band-bg .b4 { background-image: linear-gradient(rgba(18,26,40,0.7), rgba(18,26,40,0.7)), url("images/snow-blur.jpg"); }
-  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.5), rgba(12,18,30,0.5)), url("images/ice-1200.jpg"); }
-  .band-bg .b5 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/ice-blur.jpg"); }
-  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.55), rgba(12,18,30,0.55)), url("images/berg-1200.jpg"); }
-  .band-bg .b6 { background-image: linear-gradient(rgba(18,26,40,0.66), rgba(18,26,40,0.66)), url("images/berg-blur.jpg"); }
-  .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/deep-1200.jpg"); }
-  .band-bg .b7 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/deep-blur.jpg"); }
+  .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.5), rgba(12,18,30,0.5)), url("images/ice-1200.jpg"); }
+  .band-bg .b4 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/ice-blur.jpg"); }
+  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.55), rgba(12,18,30,0.55)), url("images/berg-1200.jpg"); }
+  .band-bg .b5 { background-image: linear-gradient(rgba(18,26,40,0.66), rgba(18,26,40,0.66)), url("images/berg-blur.jpg"); }
+  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/deep-1200.jpg"); }
+  .band-bg .b6 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/deep-blur.jpg"); }
   @media (min-width: 900px) {
     .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/sea.jpg"); }
     .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/sea2.jpg"); }
     .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/forest.jpg"); }
-    .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.62), rgba(12,18,30,0.62)), url("images/snow.jpg"); }
-    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.5), rgba(12,18,30,0.5)), url("images/ice.jpg"); }
-    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.55), rgba(12,18,30,0.55)), url("images/berg.jpg"); }
-    .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/deep.jpg"); }
+    .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.5), rgba(12,18,30,0.5)), url("images/ice.jpg"); }
+    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.55), rgba(12,18,30,0.55)), url("images/berg.jpg"); }
+    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/deep.jpg"); }
   }
-  /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
+  /* 6 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
   .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
   .slide.on, .band-bg i.on { opacity: 1; }
   html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
@@ -125,17 +120,17 @@
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .text { flex: 1 1 auto; }
   a.row {
+    position: relative; isolation: isolate; overflow: hidden;
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--pill-tint);
+    background: var(--deep);
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
-    -webkit-backdrop-filter: blur(var(--pill-blur));
-    backdrop-filter: blur(var(--pill-blur));
-    transition: background .25s;
   }
-  a.row:hover, a.row:focus-visible { background: rgba(18, 26, 40, 0.30); outline: none; }
+  a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
+  a.row:focus-visible { outline: none; }
   .icon { flex: 0 0 22px; width: 22px; height: 22px; }
   .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
@@ -156,7 +151,7 @@
 </style>
 </head>
 <body>
-<div class="sea" aria-hidden="true"><div class="slide slide-1" data-credit="Irina Grotkjaer" data-url="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g"></div><div class="slide slide-2" data-credit="Regine Tholen" data-url="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4"></div><div class="slide slide-3" data-credit="Filippo Cesarini" data-url="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw"></div><div class="slide slide-4" data-credit="Daniel Fatnes" data-url="https://unsplash.com/photos/person-in-red-jacket-walking-on-snow-covered-field-during-daytime-MDgUeT-sf0c"></div><div class="slide slide-5" data-credit="Jonathan Ybema" data-url="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0"></div><div class="slide slide-6" data-credit="Serge Taeymans" data-url="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk"></div><div class="slide slide-7" data-credit="Jo Sorgenfri" data-url="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk"></div></div>
+<div class="sea" aria-hidden="true"><div class="slide slide-1" data-credit="Irina Grotkjaer" data-url="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g"></div><div class="slide slide-2" data-credit="Regine Tholen" data-url="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4"></div><div class="slide slide-3" data-credit="Filippo Cesarini" data-url="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw"></div><div class="slide slide-4" data-credit="Jonathan Ybema" data-url="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0"></div><div class="slide slide-5" data-credit="Serge Taeymans" data-url="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk"></div><div class="slide slide-6" data-credit="Jo Sorgenfri" data-url="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
@@ -167,7 +162,7 @@
 
 
 <header class="band" aria-labelledby="name">
-  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
+  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
@@ -181,15 +176,19 @@
     <h2 id="h-work">Work</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat Earth Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
     </ul>
@@ -199,15 +198,19 @@
     <h2 id="h-ocean">Ocean</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when? 🦑</span><span class="meta">Instagram · 🐋 @be.come.ocean 🐟</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · Her social snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
@@ -218,12 +221,15 @@
     <h2 id="h-personal">Personal</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
@@ -257,7 +263,7 @@
       [slides, bands].forEach(function (list) {
         for (var x = 0; x < list.length; x++) {
           if (instant) list[x].style.transition = 'none';
-          list[x].classList.toggle('on', x === i);
+          list[x].classList.toggle('on', (list === bands ? x % n : x) === i);
         }
       });
       if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () {
