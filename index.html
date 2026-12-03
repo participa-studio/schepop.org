@@ -16,14 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Link pills, "thick old glass": adjust these */
-    --pill-blur: 18px;                              /* how frosted: 8px light, 18px thick, 30px very thick */
-    --pill-tint: rgba(200, 225, 215, 0.10);         /* glass colour; a faint green-grey like old window glass. Last number = strength */
-    --pill-brightness: 1.05;                        /* light through the glass: 1 = same, 0.9 = darker, 1.15 = lighter */
-    --pill-saturation: 0.75;                        /* colour of what is behind: 1 = same, 0.7 = muted, as old glass */
-    --pill-edge: rgba(255, 255, 255, 0.35);         /* the thin outline */
-    --pill-highlight: rgba(255, 255, 255, 0.28);    /* light caught on the top inner edge, gives thickness */
-    --pill-depth: rgba(0, 0, 0, 0.22);              /* shade on the bottom inner edge, gives thickness */
+    /* Link pills: same finish as the glass card behind the name. Adjust these */
+    --pill-blur: 18px;                              /* how frosted: 8px light, 18px now, 30px very thick */
+    --pill-tint: rgba(18, 26, 40, 0.55);            /* the dark-blue glass colour, same as the name card; last number = strength */
+    --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
     --panel: rgba(18, 26, 40, 0.42);
@@ -135,16 +131,11 @@
     background: var(--pill-tint);
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
-    -webkit-backdrop-filter: blur(var(--pill-blur)) brightness(var(--pill-brightness)) saturate(var(--pill-saturation));
-    backdrop-filter: blur(var(--pill-blur)) brightness(var(--pill-brightness)) saturate(var(--pill-saturation));
-    box-shadow:
-      inset 0 1.5px 0 var(--pill-highlight),
-      inset 0 -2px 6px var(--pill-depth),
-      0 4px 14px rgba(0, 0, 0, 0.18);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(var(--pill-blur));
+    backdrop-filter: blur(var(--pill-blur));
     transition: background .25s;
   }
-  a.row:hover, a.row:focus-visible { background: rgba(255, 255, 255, 0.16); outline: none; }
+  a.row:hover, a.row:focus-visible { background: rgba(18, 26, 40, 0.30); outline: none; }
   .icon { flex: 0 0 22px; width: 22px; height: 22px; }
   .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
