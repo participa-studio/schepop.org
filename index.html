@@ -79,19 +79,20 @@
       var(--deep) url("images/sea-blur.jpg") center / cover no-repeat;
     border: 1px solid rgba(255, 255, 255, 0.28); border-top: 0;
     text-align: center;
-    /* half circle hanging from the top edge */
-    width: 150vw; margin-left: -25vw;
-    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    /* a pill as wide as the link pills, its top running off the top of the window */
+    width: calc(100% - 32px); max-width: calc(28rem - 32px);
+    margin: -200px auto 0; padding-top: 200px;
+    border-radius: 0 0 999px 999px;
     overflow: hidden;
   }
-  @media (min-width: 700px) { .band { width: 900px; margin: 0 auto; } }
   .band::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background:
       linear-gradient(rgba(18, 26, 40, 0.62), rgba(18, 26, 40, 0.62)),
       var(--deep) url("images/sea2-blur.jpg") center / cover no-repeat;
   }
-  .band-inner { max-width: 28rem; margin: 0 auto; padding: 36px 16px 72px; }
+  .band-inner { margin: 0 auto; padding: 40px 20px 96px; }
+  @media (min-width: 480px) { .band-inner { padding-bottom: 72px; } }
   .band .portrait { position: static; transform: none; margin: 0 auto 20px; }
   h1, h2 {
     font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
@@ -100,7 +101,7 @@
   h1 { font-size: clamp(32px, 8.6vw, 40px); line-height: 1.1; white-space: nowrap; }
   h2 { font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
 
-  .role { margin: 12px 0 0; color: var(--soft); font-size: 16px; }
+  .role { margin: 12px 0 0; color: var(--soft); font-size: 15px; }
   .handle { display: inline-block; margin-top: 14px; color: var(--ink); font-size: 15px; text-decoration: none; }
   .handle:hover, .handle:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
 
