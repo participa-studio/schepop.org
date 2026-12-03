@@ -126,7 +126,8 @@
   section.group + .dots { margin-top: 30px; }
   .panel + .dots { margin-top: 30px; }
   section.group h2 { text-align: center; margin-bottom: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .text { flex: 1 1 auto; }
   a.row {
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
@@ -148,6 +149,8 @@
   .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
   .label { font-weight: 600; line-height: 1.3; }
+  .label, .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 400px) { a.row { padding: 10px 18px; gap: 14px; } }
   .meta { font-size: 14px; color: var(--soft); line-height: 1.35; }
   .lock { width: 14px; height: 14px; vertical-align: -2px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pair > .dots { margin-top: 30px; }
@@ -206,13 +209,13 @@
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
-        <span class="text"><span class="label">Become Ocean · 🌊 If not now, when? 🦑</span><span class="meta">Instagram · 🐋 @be.come.ocean 🐟</span></span></a></li>
+        <span class="text"><span class="label">Become Ocean · If not now, when? 🦑</span><span class="meta">Instagram · 🐋 @be.come.ocean 🐟</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
-        <span class="text"><span class="label">Red Seal · 🦊 vd Stadt Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
+        <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
-        <span class="text"><span class="label">Red Seal · 🌊 Her social snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
+        <span class="text"><span class="label">Red Seal · Her social snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
@@ -231,7 +234,7 @@
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
-        <span class="text"><span class="label">🐻 Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
+        <span class="text"><span class="label">🐻 Be.Schepop 🔒 Private ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
     <p class="note">My personal Instagram is private. I accept people I have met and shaken hands with in person.</p>
   </section>
@@ -279,6 +282,26 @@
     function next(instant) { if (!bag.length) refill(); show(bag.shift(), instant); }
     next(true);
     setInterval(next, 30000);
+  })();
+</script>
+<script>
+  /* Keep every pill on one line: if any title (or second line) is too wide for its pill,
+     shrink all titles (or all second lines) together, by the same small step, so they stay uniform. */
+  (function () {
+    function fit(selector, min) {
+      var els = document.querySelectorAll(selector), scale = 1;
+      els.forEach(function (e) { e.style.fontSize = ''; });
+      var base = parseFloat(getComputedStyle(els[0]).fontSize);
+      while (scale > min) {
+        var over = false;
+        els.forEach(function (e) { e.style.fontSize = (base * scale) + 'px'; if (e.scrollWidth > e.clientWidth + 1) over = true; });
+        if (!over) break;
+        scale -= 0.02;
+      }
+    }
+    function run() { fit('a.row .label', 0.82); fit('a.row .meta', 0.82); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+    window.addEventListener('resize', run);
   })();
 </script>
 </body>
