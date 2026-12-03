@@ -16,10 +16,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Site-wide glass layer between the photos and the content: adjust these three */
-    --glass-blur: 4px;                         /* 0px = sharp photo; 8px+ = strongly frosted */
-    --glass-tint: rgba(12, 18, 30, 0.12);      /* colour over the photo; last number 0 = none, 0.3 = darker */
-    --glass-saturation: 1.1;                   /* 1 = original colour; below 1 = greyer; above 1 = richer */
+    /* Link pills, "thick old glass": adjust these */
+    --pill-blur: 18px;                              /* how frosted: 8px light, 18px thick, 30px very thick */
+    --pill-tint: rgba(200, 225, 215, 0.10);         /* glass colour; a faint green-grey like old window glass. Last number = strength */
+    --pill-brightness: 1.05;                        /* light through the glass: 1 = same, 0.9 = darker, 1.15 = lighter */
+    --pill-saturation: 0.75;                        /* colour of what is behind: 1 = same, 0.7 = muted, as old glass */
+    --pill-edge: rgba(255, 255, 255, 0.35);         /* the thin outline */
+    --pill-highlight: rgba(255, 255, 255, 0.28);    /* light caught on the top inner edge, gives thickness */
+    --pill-depth: rgba(0, 0, 0, 0.22);              /* shade on the bottom inner edge, gives thickness */
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
     --panel: rgba(18, 26, 40, 0.42);
@@ -67,13 +71,6 @@
   .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
   .slide.on, .band-bg i.on { opacity: 1; }
   html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
-
-  .glass {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: var(--glass-tint);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
 
@@ -133,13 +130,20 @@
   a.row {
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
-    background: rgba(18, 26, 40, 0.42); color: var(--ink); text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.40);
+    color: var(--ink); text-decoration: none;
+    background: var(--pill-tint);
+    border: 1px solid var(--pill-edge);
     border-radius: 999px;
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(var(--pill-blur)) brightness(var(--pill-brightness)) saturate(var(--pill-saturation));
+    backdrop-filter: blur(var(--pill-blur)) brightness(var(--pill-brightness)) saturate(var(--pill-saturation));
+    box-shadow:
+      inset 0 1.5px 0 var(--pill-highlight),
+      inset 0 -2px 6px var(--pill-depth),
+      0 4px 14px rgba(0, 0, 0, 0.18);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     transition: background .25s;
   }
-  a.row:hover, a.row:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+  a.row:hover, a.row:focus-visible { background: rgba(255, 255, 255, 0.16); outline: none; }
   .icon { flex: 0 0 22px; width: 22px; height: 22px; }
   .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
@@ -159,7 +163,6 @@
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="slide slide-1" data-credit="Irina Grotkjaer" data-url="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g"></div><div class="slide slide-2" data-credit="Regine Tholen" data-url="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4"></div><div class="slide slide-3" data-credit="Filippo Cesarini" data-url="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw"></div><div class="slide slide-4" data-credit="Daniel Fatnes" data-url="https://unsplash.com/photos/person-in-red-jacket-walking-on-snow-covered-field-during-daytime-MDgUeT-sf0c"></div><div class="slide slide-5" data-credit="Jonathan Ybema" data-url="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0"></div><div class="slide slide-6" data-credit="Serge Taeymans" data-url="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk"></div><div class="slide slide-7" data-credit="Jo Sorgenfri" data-url="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk"></div></div>
-<div class="glass" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
