@@ -35,19 +35,27 @@
     -webkit-font-smoothing: antialiased;
   }
   .sea { position: fixed; inset: 0; z-index: -1; background: var(--deep); }
-  .slide { position: absolute; inset: 0; background: center / cover no-repeat; }
-  .slide-1 { background-image: linear-gradient(rgba(12,18,30,.30), rgba(12,18,30,.30)), url("images/sea-1200.jpg"); }
-  .slide-2 { background-image: linear-gradient(rgba(12,18,30,.45), rgba(12,18,30,.45)), url("images/sea2-1200.jpg"); }
+  .slide, .band-bg i { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/sea-1200.jpg"); }
+  .band-bg .b1 { background-image: linear-gradient(rgba(18,26,40,0.55), rgba(18,26,40,0.55)), url("images/sea-blur.jpg"); }
+  .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/sea2-1200.jpg"); }
+  .band-bg .b2 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/sea2-blur.jpg"); }
+  .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/forest-1200.jpg"); }
+  .band-bg .b3 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/forest-blur.jpg"); }
   @media (min-width: 900px) {
-    .slide-1 { background-image: linear-gradient(rgba(12,18,30,.30), rgba(12,18,30,.30)), url("images/sea.jpg"); }
-    .slide-2 { background-image: linear-gradient(rgba(12,18,30,.45), rgba(12,18,30,.45)), url("images/sea2.jpg"); }
+    .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/sea.jpg"); }
+    .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/sea2.jpg"); }
+    .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/forest.jpg"); }
   }
-  /* 20 s cycle: each photo holds about 7 s, then a 3 s fade; opacity only, so it stays on for reduced-motion settings too */
-  .slide-2, .band::after { opacity: 0; animation: seafade 20s ease-in-out infinite; }
-  @keyframes seafade {
-    0%, 35% { opacity: 0; }
-    50%, 85% { opacity: 1; }
-    100% { opacity: 0; }
+  /* 3 photos, 30 s cycle: each holds 7 s, then a 3 s crossfade into the next. Opacity only. */
+  .slide, .band-bg i { opacity: 0; animation: rotate 30s ease-in-out infinite; }
+  .slide-1, .band-bg .b1 { animation-delay: 0s; }
+  .slide-2, .band-bg .b2 { animation-delay: -20s; }
+  .slide-3, .band-bg .b3 { animation-delay: -10s; }
+  @keyframes rotate {
+    0%, 23.33% { opacity: 1; }
+    33.33%, 90.00% { opacity: 0; }
+    100% { opacity: 1; }
   }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
@@ -76,20 +84,12 @@
     position: relative; isolation: isolate;
     width: calc(100% - 32px); max-width: calc(28rem - 32px);
     margin: 158px auto 0;
-    background:
-      linear-gradient(rgba(18, 26, 40, 0.55), rgba(18, 26, 40, 0.55)),
-      var(--deep) url("images/sea-blur.jpg") center / cover no-repeat;
+    background: var(--deep);
     border: 1px solid rgba(255, 255, 255, 0.40);
     border-radius: 30px;
     text-align: center;
   }
-  .band::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(rgba(18, 26, 40, 0.62), rgba(18, 26, 40, 0.62)),
-      var(--deep) url("images/sea2-blur.jpg") center / cover no-repeat;
-    border-radius: inherit;
-  }
+  .band-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
   .band-inner { margin: 0 auto; padding: 0 20px 30px; }
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
   h1, h2 {
@@ -139,7 +139,7 @@
 </style>
 </head>
 <body>
-<div class="sea" aria-hidden="true"><div class="slide slide-1"></div><div class="slide slide-2"></div></div>
+<div class="sea" aria-hidden="true"><div class="slide slide-1"></div><div class="slide slide-2"></div><div class="slide slide-3"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
@@ -150,6 +150,7 @@
 
 
 <header class="band" aria-labelledby="name">
+  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
@@ -218,7 +219,7 @@
 
   <footer>
     <p>schepop.org · since 2003</p>
-    <p>Photos: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a> and <a href="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4">Regine Tholen</a> on Unsplash</p>
+    <p>Photos: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a>, <a href="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4">Regine Tholen</a> and <a href="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw">Filippo Cesarini</a> on Unsplash</p>
   </footer>
 </main>
 </body>
