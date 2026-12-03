@@ -42,14 +42,13 @@
     .slide-1 { background-image: linear-gradient(rgba(12,18,30,.30), rgba(12,18,30,.30)), url("images/sea.jpg"); }
     .slide-2 { background-image: linear-gradient(rgba(12,18,30,.45), rgba(12,18,30,.45)), url("images/sea2.jpg"); }
   }
-  /* 24 s cycle: each photo holds about 9 s, then a 3 s fade */
-  .slide-2, .band::after { opacity: 0; animation: seafade 24s ease-in-out infinite; }
+  /* 20 s cycle: each photo holds about 7 s, then a 3 s fade; opacity only, so it stays on for reduced-motion settings too */
+  .slide-2, .band::after { opacity: 0; animation: seafade 20s ease-in-out infinite; }
   @keyframes seafade {
-    0%, 37.5% { opacity: 0; }
-    50%, 87.5% { opacity: 1; }
+    0%, 35% { opacity: 0; }
+    50%, 85% { opacity: 1; }
     100% { opacity: 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .slide-2, .band::after { animation: none; } }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
 
