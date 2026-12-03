@@ -17,7 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
+    /* Glass of the name card and the pills: adjust these two */
+    --glass-blur: 18px;                       /* how frosted */
+    --glass-tint: rgba(18, 26, 40, 0.55);     /* dark-blue glass; last number = darkness */
+    /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
@@ -41,8 +44,8 @@
   /* Background: two layers that crossfade. Only the photo on screen and the next one are loaded,
      which keeps Safari on iPhone within its memory limits. */
   .sea { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; background: var(--deep); }
-  .layer, .band-bg i { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 3s ease-in-out; }
-  .layer.on, .band-bg i.on { opacity: 1; }
+  .layer { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 3s ease-in-out; }
+  .layer.on { opacity: 1; }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
 
@@ -70,12 +73,12 @@
     position: relative; isolation: isolate;
     width: calc(100% - 32px); max-width: calc(28rem - 32px);
     margin: 158px auto 0;
-    background: var(--deep);
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
     border: 1px solid rgba(255, 255, 255, 0.40);
     border-radius: 30px;
     text-align: center;
   }
-  .band-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
   .band-inner { margin: 0 auto; padding: 0 20px 30px; }
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
   h1, h2 {
@@ -116,7 +119,8 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--deep);
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
   }
@@ -155,7 +159,6 @@
 
 
 <header class="band" aria-labelledby="name">
-  <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
@@ -169,19 +172,15 @@
     <h2 id="h-work">Work</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat Earth Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
     </ul>
@@ -191,19 +190,15 @@
     <h2 id="h-ocean">Ocean</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
@@ -214,15 +209,12 @@
     <h2 id="h-personal">Personal</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
-        <div class="band-bg" aria-hidden="true"><i class="on" style="background-image:linear-gradient(rgba(18,26,40,.55),rgba(18,26,40,.55)),url(images/sea-blur.jpg)"></i><i></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
@@ -246,7 +238,6 @@
     document.documentElement.classList.add('js');
     var photos = [].slice.call(document.querySelectorAll('#photos i'));
     var layers = document.querySelectorAll('.sea .layer');
-    var glass = [].slice.call(document.querySelectorAll('.band-bg'));
     var big = window.matchMedia('(min-width: 900px)').matches;
     var cur = -1, front = 0, bags = {}, group = null, groups = {};
     photos.forEach(function (p, i) { var k = p.dataset.group; (groups[k] = groups[k] || []).push(i); });
@@ -262,32 +253,21 @@
       return bag.shift();
     }
     function tint(a) { return 'linear-gradient(rgba(12,18,30,' + a + '),rgba(12,18,30,' + a + '))'; }
-    function glassTint(a) { return 'linear-gradient(rgba(18,26,40,' + a + '),rgba(18,26,40,' + a + '))'; }
     function show(i, instant) {
       var p = photos[i], d = p.dataset;
       var src = 'images/' + d.name + (big ? '.jpg' : '-1200.jpg');
-      var blur = 'images/' + d.name + '-blur.jpg';
-      var loaded = 0;
       function ready() {
-        if (++loaded < 2) return;
         var back = 1 - front;
         var L = layers[back];
         L.style.transition = instant ? 'none' : '';
         L.style.backgroundImage = tint(d.t) + ',url(' + src + ')';
         L.style.backgroundPosition = d.focus;
-        glass.forEach(function (g) {
-          var gi = g.children[back];
-          gi.style.transition = instant ? 'none' : '';
-          gi.style.backgroundImage = glassTint(d.bt) + ',url(' + blur + ')';
-        });
         void L.offsetWidth;
         layers[back].classList.add('on'); layers[front].classList.remove('on');
-        glass.forEach(function (g) { g.children[back].classList.add('on'); g.children[front].classList.remove('on'); });
         front = back; cur = i;
         /* Safari on iPhone fills the strips under the clock and the browser bar with a plain colour.
            Match it to the edges of the photo on screen. */
         document.documentElement.style.backgroundColor = d.bottom;
-        document.body.style.backgroundColor = d.bottom;
         var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', d.top);
         var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
         if (link) {
@@ -295,7 +275,7 @@
           if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
         }
       }
-      [src, blur].forEach(function (u) { var im = new Image(); im.onload = im.onerror = ready; im.src = u; });
+      var im = new Image(); im.onload = im.onerror = ready; im.src = src;
     }
     function next(instant) {
       if (group === null) group = names[Math.floor(Math.random() * names.length)];
