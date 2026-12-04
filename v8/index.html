@@ -371,7 +371,7 @@
 </main>
 </div>
 <footer class="outside">
-    <p class="fern">No Ferns Were Harmed in the Making of This Glasshouse</p>
+    <p class="fern">No Ferns Were Harmed<br>in the Making of This Glasshouse</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
   </footer>
@@ -469,11 +469,12 @@
       var p = ink('Personal', 100), size = 100 * inner / (p.l + p.r);
       document.querySelectorAll('section.group h2').forEach(function (h) {
         var sec = h.parentNode;
-        h.style.fontSize = size + 'px';
+        var k0 = ink('k', size), fsz = h.textContent === 'Work' ? size * (1 + 2 / (k0.a + k0.d)) : size;   /* Work grows 2px in k-height, so its k meets both bars */
+        h.style.fontSize = fsz + 'px';
         h.style.transform = '';
         sec.style.marginTop = '0px';
         h.style.marginBottom = '0px';
-        var m = ink(h.textContent, size);
+        var m = ink(h.textContent, fsz);
         /* centre the ink, not the letter box, so a swash does not push the word off centre */
         var shift = m.adv / 2 - (m.r - m.l) / 2;
         h.style.transform = 'translateX(' + (shift) + 'px)';
@@ -485,7 +486,7 @@
         var gap = h.getBoundingClientRect().bottom - base;
         h.removeChild(probe);
         /* "Work" sits right on the bar below and its k reaches the bar above, so the word meets the frame top and bottom */
-        var isWork = h.textContent === 'Work', kk = ink('k', size), lift = isWork ? kk.d : 3;   /* Work is set by its k: the k's two feet rest on the bar below and its top touches the bar above; the W may run behind the bars */
+        var isWork = h.textContent === 'Work', kk = ink('k', fsz), lift = isWork ? kk.d : 3;   /* Work is set by its k: the k's two feet rest on the bar below and its top touches the bar above; the W may run behind the bars */
         h.style.marginBottom = (lift - gap) + 'px';
         /* the tallest stroke touches the steel bar above */
         /* the steel bar above: the bottom of the name card or of the previous run of windows */
