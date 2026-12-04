@@ -639,16 +639,19 @@
       for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; A.push([acx + ix * Math.cos(th), acy - iy * Math.sin(th)]); }
       for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; B.push([bcx + bx * Math.cos(th2), bcy - by * Math.sin(th2)]); }
       /* v8: the lowest pane on the right has lost its bottom tip; the glass above the break casts a soft shade down into the opening */
-      var cut = acy - 58, edge = null, gap = null;   /* how far up the missing V-shaped tip reaches */
-      function cross(P, Q) { var t = (cut - P[1]) / (Q[1] - P[1]); return [P[0] + (Q[0] - P[0]) * t, cut]; }
-      var a1 = A.length - 1; while (a1 > 0 && A[a1 - 1][1] > cut) a1--;          /* first arch point below the cut on the right */
-      var b1 = 0; while (b1 < B.length - 1 && B[b1 + 1][1] > cut) b1++;           /* last band point below the cut on the right */
-      if (a1 > 0 && b1 < B.length - 1 && A[a1][0] > acx && B[b1][0] > acx) {
-        var pa = cross(A[a1 - 1], A[a1]), pb = cross(B[b1], B[b1 + 1]), span = pa[0] - pb[0];
-        /* a jagged break running from the band side up across to the arch side */
-        edge = [pb, [pb[0] + span * 0.3, cut - 5], [pb[0] + span * 0.55, cut + 3], [pb[0] + span * 0.78, cut - 6], pa];
-        gap = edge.concat(A.slice(a1)).concat(B.slice(0, b1 + 1));
-        A = A.slice(0, a1).concat(edge.slice().reverse()); B = B.slice(b1 + 1);
+      /* one straight break: it leaves the name card's arch along its tangent and runs straight to the large arch; the tip below it is gone */
+      var edge = null, gap = null, jb = 0;
+      while (jb < B.length - 2 && B[jb][1] > acy - 46) jb++;                    /* point on the name card's arch, 46px above where its sides turn straight */
+      if (jb > 0 && B[jb][0] > acx) {
+        var pb = B[jb], dx = B[jb - 1][0] - B[jb + 1][0], dy = B[jb - 1][1] - B[jb + 1][1], dl = Math.hypot(dx, dy); dx /= dl; dy /= dl;
+        var pa = null;
+        for (var st = 1; st < 400; st++) { var qx = pb[0] + dx * st, qy = pb[1] + dy * st, u = (qx - acx) / ix, v = (qy - acy) / iy; if (u * u + v * v >= 1) { pa = [qx, qy]; break; } }
+        if (pa) {
+          var a1 = A.length; while (a1 > 0 && A[a1 - 1][1] > pa[1] && A[a1 - 1][0] > acx) a1--;
+          edge = [pb, pa];
+          gap = [pa].concat(A.slice(a1)).concat(B.slice(0, jb)).concat([pb]);
+          A = A.slice(0, a1).concat([pa, pb]); B = B.slice(jb + 1);
+        }
       }
       A.concat(B).forEach(function (q) { pts.push(q[0].toFixed(1) + 'px ' + (q[1] + 400).toFixed(1) + 'px'); });
       var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
