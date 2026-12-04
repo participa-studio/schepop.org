@@ -340,6 +340,9 @@
   a.row .label, a.row .meta, header.band .role { color: var(--rust-black); }   /* the button text and the tagline in the frame colour */
   footer .ornament, footer, footer a { color: var(--rust-black) !important; }   /* the Z, the footer line and the photo credit in the grey-green of the button text */
   header.band img.portrait { padding: 2px; background: var(--verdigris); }   /* a thin patina green ring inside the frame ring, in the colour of the titles */
+  /* hover, the same on every version, as on v7: the pane stays still and its glass only darkens a little */
+  a.row:hover, a.row:focus-visible { transform: none !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.16) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>

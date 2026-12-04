@@ -239,6 +239,9 @@
   /* every corner below the arch rounded 5 px: the bottom of the name card and the corners of the buttons */
   header.band { border-bottom-left-radius: 5px !important; border-bottom-right-radius: 5px !important; }
   section.group a.row { border-radius: 5px !important; }
+  /* hover, the same on every version, as on v7: the pane stays still and its glass only darkens a little */
+  a.row:hover, a.row:focus-visible { transform: none !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.16) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
