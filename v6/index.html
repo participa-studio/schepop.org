@@ -168,9 +168,13 @@
     position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
     margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
     color: var(--rust-black);                  /* same colour as the frames */
-    text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40);   /* a 3px drop shade: a steel cut-out welded to the frame, standing off the glass */
+    text-shadow: none;                         /* the shade is drawn by a copy below (h2.shade), so it falls on the glass only */
   }
   section.group ul { position: relative; z-index: 1; }
+  /* the title's 3px drop shade: a copy of the title with see-through letters, cut to the glass only,
+     so the shade falls on the panes but never on the bars, and the letters merge into the frame */
+  section.group h2.shade { position: absolute; margin: 0; color: transparent; text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40); z-index: 2; pointer-events: none; }
+  section.group h2:not(.shade) { z-index: 3; }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
   section.group { position: relative; }
   section.group::before {
@@ -443,9 +447,28 @@
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
+          shade(sec, h, above, f);
         }
       });
       if (window.__posts) window.__posts();
+    }
+    function shade(sec, h, above, f) {
+      var c = sec.querySelector('h2.shade');
+      if (!c) { c = h.cloneNode(true); c.removeAttribute('id'); c.className = 'shade'; c.setAttribute('aria-hidden', 'true'); sec.insertBefore(c, h); }
+      c.style.fontSize = h.style.fontSize; c.style.transform = h.style.transform;
+      c.style.left = h.offsetLeft + 'px'; c.style.top = h.offsetTop + 'px'; c.style.width = h.offsetWidth + 'px'; c.style.height = h.offsetHeight + 'px';
+      var cr = c.getBoundingClientRect(), sr = sec.getBoundingClientRect(), ut = sec.querySelector('ul').getBoundingClientRect().top;
+      /* glass only: the title pane, and the inside of each window below it */
+      var rects = [[sr.left + f, above, sr.right - f, ut]];
+      sec.querySelectorAll('a.row').forEach(function (a) {
+        var r = a.getBoundingClientRect(), st = getComputedStyle(a);
+        rects.push([r.left + parseFloat(st.borderLeftWidth), r.top + parseFloat(st.borderTopWidth), r.right - parseFloat(st.borderRightWidth), r.bottom - parseFloat(st.borderBottomWidth)]);
+      });
+      var d = rects.map(function (q) {
+        var x0 = q[0] - cr.left, y0 = q[1] - cr.top, x1 = q[2] - cr.left, y1 = q[3] - cr.top;
+        return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'H' + x1.toFixed(1) + 'V' + y1.toFixed(1) + 'H' + x0.toFixed(1) + 'Z';
+      }).join('');
+      c.style.clipPath = c.style.webkitClipPath = 'path("' + d + '")';
     }
 
     place();
