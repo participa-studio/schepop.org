@@ -238,6 +238,8 @@
      Multiply, so it deepens the photo's own colours rather than covering them in black */
   .sea::after { content: ""; position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
     background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(255,255,255,0) 0%, rgba(120,150,125,0.35) 45%, rgba(40,70,48,0.8) 80%, rgba(14,36,22,0.95) 100%); }
+  /* icons and text start at the same place on every version: icon 26 px inside the window edge */
+  section.group a.row { padding-left: 20px !important; padding-right: 20px !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -528,6 +530,21 @@
     }
     gap30(); window.addEventListener('load', gap30); window.addEventListener('resize', gap30);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(gap30);
+  })();
+</script>
+<script>
+  /* centre each title by its ink, not its letter box, so a swash does not pull the word off centre (as on the other versions) */
+  (function () {
+    function centre() {
+      var c = document.createElement('canvas').getContext('2d');
+      [].slice.call(document.querySelectorAll('section.group h2:not(.shade)')).forEach(function (h) {
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var m = c.measureText(h.textContent);
+        h.style.transform = 'translateX(' + (m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) + 'px)';
+      });
+    }
+    centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
   })();
 </script>
 </body>
