@@ -476,7 +476,7 @@
         var m = ink(h.textContent, size);
         /* centre the ink, not the letter box, so a swash does not push the word off centre */
         var shift = m.adv / 2 - (m.r - m.l) / 2;
-        h.style.transform = 'translateX(' + (shift) + 'px)';
+        h.style.transform = 'translateX(' + (shift) + 'px)' + (h.textContent === 'Work' ? ' translateY(-3px)' : '');   /* Work: lifted 3px, so it rests just above the bar below and runs into the bar above */
         /* baseline 3 px above the first window */
         var probe = document.createElement('span');
         probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
