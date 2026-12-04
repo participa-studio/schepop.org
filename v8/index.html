@@ -26,7 +26,7 @@
     --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
-    --glass-tex: url(images/condensation.png) var(--tx, 0px) var(--ty, 0px) / var(--ts, 210px) auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
+    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
     --flute-width: 8px;                        /* fluted glass behind the name, as on v4: width of each vertical rib */
     --flute-light: 0.05;
     --flute-shade: 0.08;
@@ -218,6 +218,9 @@
   .band { --ts: 260px; }
   /* one older pane: more milky film and a faint brown stain from the putty */
   a.row.aged { background: radial-gradient(120% 90% at 85% 110%, rgba(120, 96, 60, 0.22), rgba(120, 96, 60, 0) 60%), var(--glass-tex), rgba(128, 138, 130, 0.42); }
+  /* each pane's own offset and scale for the condensation, set per pane by the script (written here, on each pane, so it is read per pane) */
+  .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
+  a.row.aged { background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: auto, var(--ts, 210px) auto, auto; }
   /* one cracked pane: a small see-through crack across its top-right corner */
   a.row.cracked::before {
     content: ""; position: absolute; right: 0; top: 0; width: 96px; height: 60px; pointer-events: none; z-index: -1;
