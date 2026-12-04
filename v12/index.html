@@ -203,6 +203,8 @@
   .gh-lines { stroke: #FFFFFF; }
   .gh-lines .gold { stroke: #B39A62; }
   header.band { border-color: #FFFFFF; }
+  /* the band between the portrait's white ring and its gold ring is opaque, so nothing shows through it */
+  header.band img.portrait { background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, #18211F 70px); }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -492,6 +494,9 @@
       out += '<path class="gold" d="M' + (d + 0.5) + ' ' + base.toFixed(1) + ' A' + (arx - d).toFixed(1) + ' ' + (ary - d).toFixed(1) + ' 0 0 1 ' + (W - d - 0.5).toFixed(1) + ' ' + base.toFixed(1) +
         ' L' + (W - d - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - 30).toFixed(1) + ' ' + (Hb - d).toFixed(1) +
         ' L30 ' + (Hb - d).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (d + 0.5) + ' ' + (Hb - 30).toFixed(1) + ' Z"/>';
+      /* the lines never pass over the portrait: a mask cuts out its circle */
+      var mr = pr.width / 2;
+      out = '<defs><mask id="gh-mask" maskUnits="userSpaceOnUse"><rect x="-50" y="-50" width="' + (W + 100) + '" height="' + (H + 100) + '" fill="#fff"/><circle cx="' + pcx.toFixed(1) + '" cy="' + pcy.toFixed(1) + '" r="' + mr.toFixed(1) + '" fill="#000"/></mask></defs><g mask="url(#gh-mask)">' + out + '</g>';
       g.querySelector('.gh-lines').innerHTML = out;
       g.querySelector('.gh-fan').style.setProperty('--fan-h', (base + 1) + 'px');
       /* fanlight glass: inside the large arch, outside the card's arched top */
