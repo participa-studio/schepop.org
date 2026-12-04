@@ -211,6 +211,9 @@
   .gh-lines { stroke: rgba(255, 255, 255, 0.40); }
   .gh-lines .outer { stroke: #FFFFFF; }
   .gh-lines .gold { stroke: #B39A62; }
+  /* every white line in the see-through white of the pill outlines; no line crosses another, so nothing doubles up */
+  .gh-lines .outer { stroke: rgba(255, 255, 255, 0.40) !important; }
+  header.band img.portrait { border-color: rgba(255, 255, 255, 0.40) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -480,7 +483,7 @@
       var arx = W / 2 - 0.5, ary = base - (pr.top + sy - top) - 0.5;          /* large arch: from the top of the portrait down to where the card's sides turn straight */
       var crx = W / 2 - 0.5, cry = 70 - 0.5;                                  /* the name card's arched top */
       var pcx = pr.left + sx - left + pr.width / 2, pcy = pr.top + sy - top + pr.height / 2, pR = pr.width / 2 - 0.5;
-      var out = '<path class="outer" d="M0.5 ' + base.toFixed(1) + ' A' + arx.toFixed(1) + ' ' + ary.toFixed(1) + ' 0 0 1 ' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + '"/>';
+      var out = '';   /* the outer line is drawn further down as one closed path, so no joins overlap */
       function onCard(x, y) { var u = (x - cx) / crx, v = (y - base) / cry; return u * u + v * v; }
       var best = null, err = 1e9;
       for (var a = 0; a <= Math.PI / 2; a += 0.002) { var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a); var e = Math.abs(onCard(x, y) - 1); if (y < base && e < err) { err = e; best = [x, y]; } }
@@ -499,7 +502,7 @@
       var ex = d + 0.5, ey = base - cry * Math.sqrt(Math.max(0, 1 - Math.pow((cx - ex) / crx, 2)));
       out += '<path d="M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' A' + crx.toFixed(1) + ' ' + cry.toFixed(1) + ' 0 0 1 ' + (W - ex).toFixed(1) + ' ' + ey.toFixed(1) + '"/>';
       /* the outer line of the whole frame in solid white: the arch above, then down the card's sides and along its bottom */
-      out += '<path class="outer" d="M0.5 ' + base.toFixed(1) + ' L0.5 ' + (Hb - 30).toFixed(1) + ' A29.5 29.5 0 0 0 30 ' + Hb.toFixed(1) + ' L' + (W - 30).toFixed(1) + ' ' + Hb.toFixed(1) + ' A29.5 29.5 0 0 0 ' + (W - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' L' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + '"/>';
+      out += '<path class="outer" d="M' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + ' A' + arx.toFixed(1) + ' ' + ary.toFixed(1) + ' 0 0 0 0.5 ' + base.toFixed(1) + ' L0.5 ' + (Hb - 30).toFixed(1) + ' A29.5 29.5 0 0 0 30 ' + Hb.toFixed(1) + ' L' + (W - 30).toFixed(1) + ' ' + Hb.toFixed(1) + ' A29.5 29.5 0 0 0 ' + (W - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' L' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + ' Z"/>';
       out += '<path class="gold" d="M' + (d + 0.5) + ' ' + base.toFixed(1) + ' A' + (arx - d).toFixed(1) + ' ' + (ary - d).toFixed(1) + ' 0 0 1 ' + (W - d - 0.5).toFixed(1) + ' ' + base.toFixed(1) +
         ' L' + (W - d - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - 30).toFixed(1) + ' ' + (Hb - d).toFixed(1) +
         ' L30 ' + (Hb - d).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (d + 0.5) + ' ' + (Hb - 30).toFixed(1) + ' Z"/>';
