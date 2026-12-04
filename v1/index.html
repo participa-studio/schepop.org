@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<base href="/">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,21 +40,14 @@
   }
   /* reaches well past the top and bottom of the screen, so the photo also fills the areas behind the phone status bar and browser bar */
   .sea { position: fixed; left: 0; right: 0; top: -30vh; height: 160vh; z-index: -1; background: var(--deep); }
-  .slide, .band-bg i { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .slide { position: absolute; inset: 0; background: center / cover no-repeat; }
   .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy-1200.jpg"); }
-  .band-bg .b1 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("images/canopy-blur.jpg"); }
   .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms-1200.jpg"); }
-  .band-bg .b2 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("images/palms-blur.jpg"); }
   .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/fern-1200.jpg"); }
-  .band-bg .b3 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("images/fern-blur.jpg"); }
   .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/leaf-1200.jpg"); }
-  .band-bg .b4 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("images/leaf-blur.jpg"); }
   .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/rae-1200.jpg"); }
-  .band-bg .b5 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("images/rae-blur.jpg"); }
   .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/glasshouse-1200.jpg"); }
-  .band-bg .b6 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("images/glasshouse-blur.jpg"); }
   .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants-1200.jpg"); }
-  .band-bg .b7 { background-image: linear-gradient(rgba(18,26,40,0.55), rgba(18,26,40,0.55)), url("images/plants-blur.jpg"); }
   @media (min-width: 900px) {
     .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy.jpg"); }
     .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms.jpg"); }
@@ -64,9 +58,9 @@
     .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants.jpg"); }
   }
   /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
-  .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
-  .slide.on, .band-bg i.on { opacity: 1; }
-  html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
+  .slide { opacity: 0; transition: opacity 3s ease-in-out; }
+  .slide.on { opacity: 1; }
+  html:not(.js) .slide-1 { opacity: 1; }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
 
@@ -94,12 +88,11 @@
     position: relative; isolation: isolate;
     width: calc(100% - 32px); max-width: calc(28rem - 32px);
     margin: 158px auto 0;
-    background: var(--deep);
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
     border: 1px solid rgba(255, 255, 255, 0.40);
     border-radius: 30px;
     text-align: center;
   }
-  .band-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
   .band-inner { margin: 0 auto; padding: 0 20px 30px; }
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
   h1, h2 {
@@ -140,7 +133,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--deep);
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
   }
@@ -178,7 +171,6 @@
 
 
 <header class="band" aria-labelledby="name">
-  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
@@ -192,19 +184,15 @@
     <h2 id="h-work">Work</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
     </ul>
@@ -214,19 +202,15 @@
     <h2 id="h-ocean">Ocean</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
@@ -237,15 +221,12 @@
     <h2 id="h-personal">Personal</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
