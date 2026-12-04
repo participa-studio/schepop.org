@@ -246,8 +246,10 @@
   .band h1, section.group h2:not(.shade) { color: var(--prussian); }
   .icon { color: var(--prussian); }   /* the icons in the dusty Prussian blue of the titles */
   /* the fern line, as on v8: just below the window, in Fleur De Leah, in the Prussian blue of the titles */
-  footer .fern { margin: -14px 0 22px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: var(--prussian);
+  footer .fern { margin: -14px 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: var(--prussian);
     text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+  /* the Z ornament under the fern line, as on v8, in the frame colour */
+  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--rust-black); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -337,6 +339,7 @@
 </div>
 <footer class="outside">
     <p class="fern">No Ferns Were Harmed in<br>the Making of This Glasshouse</p>
+    <p class="ornament" aria-hidden="true">Z</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
   </footer>
