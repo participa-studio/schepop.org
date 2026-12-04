@@ -22,8 +22,9 @@
     --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
     --fog-blur: 14px;
     /* Glass of the name card and the pills: adjust these */
-    --glass-blur: 14px;                         /* how frosted (v1 used 18px) */
-    --glass-tint: rgba(18, 26, 40, 0.42);       /* dark-blue glass, as in v1; last number = darkness */
+    --glass-blur: 9px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
+    --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
+    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat fixed;   /* condensation runs, specks and an uneven film */
     --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
@@ -75,7 +76,7 @@
   /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
   .window > .fan {
     position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
-    background: var(--glass-tint);
+    background: var(--glass-tex), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     clip-path: var(--fan-clip, inset(100%));
   }
@@ -116,7 +117,7 @@
     position: relative; isolation: isolate;
     width: 100%;
     margin: 120px 0 0;
-    background: var(--glass-tint);
+    background: var(--glass-tex), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--rust-black);
@@ -163,7 +164,7 @@
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--glass-tint);
+    background: var(--glass-tex), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
   }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -174,7 +175,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 16px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--glass-tint);
+    background: var(--glass-tex), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--pill-edge);
