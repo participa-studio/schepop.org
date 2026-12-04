@@ -22,11 +22,12 @@
     --glass-tint: rgba(18, 26, 40, 0.22);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
     --glass-saturation: 1.4;                    /* colour of the photo through the glass: 1 = same, higher = livelier */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
-    --flute-width: 12px;                        /* fluted (reeded) glass: width of each vertical rib */
+    --flute-width: 20px;                        /* fluted (reeded) glass: width of each vertical rib */
     --flute-light: 0.10;                        /* how bright the lit side of each rib is */
     --flute-shade: 0.16;                        /* how dark the shaded side of each rib is */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
-    --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
+    --rust-black: #2E211B;                          /* rusty black: a warm, iron-oxide black for every outline */
+    --pill-edge: var(--rust-black);
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
     --panel: rgba(18, 26, 40, 0.42);
@@ -69,7 +70,7 @@
   .portrait {
     position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
     width: 148px; height: 148px; border-radius: 50%;
-    border: 3px solid #FFFFFF; object-fit: cover; display: block;
+    border: 3px solid var(--rust-black); object-fit: cover; display: block;
     background: var(--deep);
   }
 
@@ -81,7 +82,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
     box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: 1px solid rgba(255, 255, 255, 0.40);
+    border: 3px solid var(--rust-black);
     border-radius: 30px;
     text-align: center;
   }
@@ -129,7 +130,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
     box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: 1px solid var(--pill-edge);
+    border: 3px solid var(--pill-edge);
     border-radius: 999px;
   }
   /* fluted glass (vidro canelado): fine vertical ribs, each with a lit side and a shaded side, like old shop windows */
