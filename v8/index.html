@@ -103,7 +103,7 @@
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;   /* a half-ellipse, not a perfect circle */
   }
   main { max-width: none; margin: 0; padding: 12px 0 0; }
-  footer .joke { font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
+  footer .joke { font-size: min(15px, 3.6vw); white-space: nowrap; line-height: 1.2; margin: -18px 0 32px; }   /* larger, tucked close under the window's bottom bar, with space before the footer */
   footer.outside { max-width: 28rem; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
 
   .panel {
