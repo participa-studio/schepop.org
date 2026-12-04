@@ -288,6 +288,19 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* the Personal title pane alone is a sheet of fine fluted glass (vidro canelado), as on the name card */
+  section.group:last-of-type::before {
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width)),
+      var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
+    background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0, 0 0;
+    background-size: auto, var(--ts, 210px) auto, auto, auto;
+  }
 </style>
 </head>
 <body>
