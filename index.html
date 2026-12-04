@@ -124,8 +124,8 @@
   /* section titles: a clean grotesque, all capitals, widely spaced */
   section.group h2 {
     font-family: "Inter", system-ui, sans-serif; font-style: normal; font-weight: 600;
-    font-size: min(40px, calc((min(100vw, 28rem) - 32px) / 9.6)); line-height: 1; letter-spacing: 0.32em; text-transform: uppercase;   /* about 2.5 times larger; shrinks so PERSONAL always fits */
-    padding-left: 0.32em;                      /* balances the spacing after the last letter, so the word sits centred */
+    font-size: 16px; line-height: 1; letter-spacing: 0.42em; text-transform: uppercase;   /* small capitals with a dot between letters; a script below spreads each title across the width of the pills */
+    padding-left: 0;                      /* balances the spacing after the last letter, so the word sits centred */
     margin: 0 0 6px; text-shadow: 0 1px 10px rgba(0,0,0,.5);   /* close to its first link, so the title clearly belongs to its group */
   }
   section.group ul { position: relative; z-index: 1; }
@@ -185,7 +185,7 @@
 <main>
   <div class="pair">
   <section class="group" aria-labelledby="h-work">
-    <h2 id="h-work">Work</h2>
+    <h2 id="h-work" aria-label="Work">W·O·R·K</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
         <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
@@ -207,7 +207,7 @@
   </section>
 
   <section class="group" aria-labelledby="h-ocean">
-    <h2 id="h-ocean">Ocean</h2>
+    <h2 id="h-ocean" aria-label="Ocean">O·C·E·A·N</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
         <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
@@ -230,7 +230,7 @@
   </div>
 
   <section class="group" aria-labelledby="h-personal">
-    <h2 id="h-personal">Personal</h2>
+    <h2 id="h-personal" aria-label="Personal">P·E·R·S·O·N·A·L</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
         <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
@@ -343,7 +343,20 @@
         h.style.marginBottom = (3 - gap) + 'px';
       });
     }
-    /* not used with the grotesque titles */
+    /* spread each title evenly across the width of a pill, inside its rounded ends */
+    function spread() {
+      var pill = document.querySelector('a.row'); if (!pill) return;
+      var target = pill.getBoundingClientRect().width - 56;
+      document.querySelectorAll('section.group h2').forEach(function (h) {
+        var t = h.textContent, n = t.length;
+        h.style.letterSpacing = '0px'; h.style.paddingLeft = '0px';
+        var r = document.createRange(); r.selectNodeContents(h); var w = r.getBoundingClientRect().width;
+        var ls = Math.max(0, (target - w) / (n - 1));
+        h.style.letterSpacing = ls + 'px'; h.style.paddingLeft = ls + 'px';   /* the last letter also carries spacing; this keeps the word centred */
+      });
+    }
+    spread(); window.addEventListener('resize', spread); window.addEventListener('load', spread);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(spread);
   })();
 </script>
 </body>
