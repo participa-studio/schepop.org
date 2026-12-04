@@ -374,15 +374,49 @@
      so the joins between the small letters are never hidden. Only the big capitals hang over the pill. */
   (function () {
     function place() {
+      var w = document.querySelector('.window');
+      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
+      var inner = w.clientWidth - 2 * f;                    /* the glass between the two steel posts */
+      var c = document.createElement('canvas').getContext('2d');
+      function ink(text, size) { c.font = size + 'px Ballet'; var m = c.measureText(text);
+        return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, adv: m.width }; }
+      /* one size for all titles: "Personal", the widest, spans the full width between the posts */
+      var p = ink('Personal', 100), size = 100 * inner / (p.l + p.r);
       document.querySelectorAll('section.group h2').forEach(function (h) {
+        var sec = h.parentNode;
+        h.style.fontSize = size + 'px';
+        h.style.transform = '';
+        sec.style.marginTop = '0px';
         h.style.marginBottom = '0px';
+        var m = ink(h.textContent, size);
+        /* centre the ink, not the letter box, so a swash does not push the word off centre */
+        var shift = m.adv / 2 - (m.r - m.l) / 2;
+        h.style.transform = 'translateX(' + (shift) + 'px)';
+        /* baseline 3 px above the first window */
         var probe = document.createElement('span');
         probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
         h.appendChild(probe);
-        var gap = h.getBoundingClientRect().bottom - probe.getBoundingClientRect().top;
+        var base = probe.getBoundingClientRect().top;
+        var gap = h.getBoundingClientRect().bottom - base;
         h.removeChild(probe);
         h.style.marginBottom = (3 - gap) + 'px';
+        /* the tallest stroke touches the steel bar above */
+        /* the steel bar above: the bottom of the name card or of the previous run of windows */
+        var myList = sec.querySelector('ul').getBoundingClientRect().top, above = null;
+        [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
+          var bt = el.getBoundingClientRect().bottom;
+          if (bt < myList - 1 && (above === null || bt > above)) above = bt;
+        });
+        if (above !== null) {
+          base = h.getBoundingClientRect().bottom + (3 - gap) - 3;
+          var top = h.getBoundingClientRect().top;
+          var probe2 = document.createElement('span'); probe2.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          h.appendChild(probe2); var b2 = probe2.getBoundingClientRect().top; h.removeChild(probe2);
+          var inkTop = b2 - m.a;
+          sec.style.marginTop = (above - inkTop) + 'px';
+        }
       });
+      if (window.__posts) window.__posts();
     }
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
@@ -435,6 +469,7 @@
       });
       svg.innerHTML = out;
     }
+    window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
   })();
