@@ -302,7 +302,7 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(26, 34, 30, 0.62); --gold: #B39A62; }   /* darker grey-green film; last number = how dark */
+  :root { --glass-tint: rgba(26, 34, 30, 0.62); --gold: #8A9A5B;   /* v11: the moss green of v8 in place of gold (the variable name is kept) */ }   /* darker grey-green film; last number = how dark */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -326,7 +326,7 @@
   .sea::after { content: ""; position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
     background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(140,165,145,0.40) 0%, rgba(105,135,110,0.55) 35%, rgba(40,70,48,0.85) 75%, rgba(14,36,22,0.95) 100%); }   /* reaches into the centre too, for more contrast behind the titles */
   header.band .role { color: #EFE6CC; }   /* the tagline in the same cream as the button text */
-  header.band img.portrait { padding: 2px; background: #B39A62; }   /* a thin gold ring inside the steel ring, as on v3 */
+  header.band img.portrait { padding: 2px; background: var(--gold); }   /* a thin moss green ring inside the frame ring */
   footer .ornament, footer, footer a { color: #EFE6CC !important; }   /* the Z, the footer line and the photo credit in the cream of the button text */
   :root { --flute-light: 0; --flute-shade: 0; }   /* no fluted glass on v7: the ribs are switched off on the name card and the Personal title pane */
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
