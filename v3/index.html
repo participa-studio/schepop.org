@@ -75,7 +75,7 @@
   /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
   .window > .fan {
     position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
-    background: var(--glass-tint);
+    background: linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     clip-path: var(--fan-clip, inset(100%));
   }
@@ -116,7 +116,7 @@
     position: relative; isolation: isolate;
     width: 100%;
     margin: 120px 0 0;
-    background: var(--glass-tint);
+    background: linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--rust-black);
@@ -168,7 +168,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 16px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--glass-tint);
+    background: linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--pill-edge);
@@ -509,6 +509,23 @@
     window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
+  })();
+</script>
+<script>
+  /* each pane is a slightly different sheet of glass, as on v8: a little greener, greyer, warmer, lighter or darker,
+     some catching more light at one edge than the other. Fixed seed, so the panes keep the same shades on every visit. */
+  (function () {
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var panes = [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('a.row, .window > .fan')));
+    var tints = [[150, 175, 150], [120, 130, 128], [190, 180, 150], [235, 240, 235], [20, 30, 26], [140, 165, 170], [30, 40, 36]];
+    panes.forEach(function (el) { if (!el) return;
+      if (rnd() < 0.7) {
+        var t = tints[Math.floor(rnd() * tints.length)], a1 = (0.04 + rnd() * 0.10), a2 = a1 * (0.3 + rnd() * 0.9);
+        el.style.setProperty('--tw', 'rgba(' + t.join(',') + ',' + a1.toFixed(3) + ')');
+        el.style.setProperty('--tw2', 'rgba(' + t.join(',') + ',' + a2.toFixed(3) + ')');
+        el.style.setProperty('--tw-dir', Math.round(rnd() * 360) + 'deg');
+      }
+    });
   })();
 </script>
 <script>
