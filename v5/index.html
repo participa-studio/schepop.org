@@ -252,6 +252,9 @@
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--rust-black); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
   footer .ornament, footer, footer a { color: var(--rust-black) !important; }   /* the Z, the footer line and the photo credit in the aged white of the button text */
   header.band img.portrait { padding: 2px; background: var(--prussian); }   /* a thin Prussian blue ring inside the frame ring, in the colour of the titles */
+  /* quarter-circle arcs in the corners of each title pane, as on v8 */
+  section.group .arches { position: absolute; z-index: 3; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: visible; }
+  section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -435,6 +438,18 @@
     function place() {
       var w = document.querySelector('.window');
       var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
+      function arches(sec, W, H) {
+        var el = sec.querySelector('.arches');
+        if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
+        /* v7: a single quarter circle in the top-left corner of each title pane */
+        /* a quarter of a circle whose diameter is the pane's full height, as Victorian glazing would draw it:
+           the circle would touch the bar above, the bar below and the post. The quarter runs from the post at half height up into the bar above.
+           The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
+        var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H * 0.62 + k, c = R - k;   /* centre at (c, c); a little larger than half the height, so the arc reads as reaching halfway down */
+        var L = 'M' + (-k) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + c.toFixed(2) + ' ' + (-k);
+        var Rt = 'M' + (W + k).toFixed(2) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - c).toFixed(2) + ' ' + (-k);
+        el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
+      }
       var inner = w.clientWidth - 2 * f;                    /* the glass between the two steel posts */
       var c = document.createElement('canvas').getContext('2d');
       function ink(text, size) { c.font = size + 'px Ballet'; var m = c.measureText(text);
@@ -476,6 +491,7 @@
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
+          arches(sec, inner, ut - above);   /* the quarter-circle arcs in the corners of the title pane, as on v8 */
         }
       });
       if (window.__posts) window.__posts();
