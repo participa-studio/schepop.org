@@ -26,7 +26,7 @@
     --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
-    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat fixed;   /* condensation runs, specks and an uneven film */
+    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* each pane has its own drips, which scroll with it */   /* condensation runs, specks and an uneven film */
     --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
@@ -266,6 +266,8 @@
   /* the fern line and the Z ornament, as on v8: the fern line in gold, and the Z in the frame colour */
   footer .fern { margin: -14px 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--rust-black); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
+  /* each pane of glass is its own piece: its own drip offset and scale, so the water stops at the bars and moves with the pane */
+  .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -606,6 +608,17 @@
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
     matchFern(); window.addEventListener('resize', matchFern); window.addEventListener('load', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
+  })();
+</script>
+<script>
+  /* a fixed seed, so every pane keeps the same drips on every visit */
+  (function () {
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group, a.row, .window > .fan'))).forEach(function (el) { if (!el) return;
+      el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
+      el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
+      el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+    });
   })();
 </script>
 </body>
