@@ -461,10 +461,12 @@
       var el = sec.querySelector('.arches');
       if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
       /* v7: a single quarter circle in the top-left corner of each title pane */
-      /* starts halfway down the left post and runs into the top bar; drawn half a bar into the post and the bar so it joins them */
-      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t, R = H / 2;   /* a full bar's width into the post and the bar, so no gap shows at either end */
-      var q = 'M' + (-k) + ' ' + (R - k).toFixed(1) + ' A' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 0 1 ' + (R - k).toFixed(1) + ' ' + (-k);
-      el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + q + '"/></svg>';
+      /* a quarter of a true circle in each top corner: tangent to the post at half the pane's height and tangent to the bar above.
+         The line's centre runs half a bar inside the frame, so its inner edge is flush with the post and the bar. */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H / 2 + k;
+      var L = 'M' + (-k) + ' ' + (R - k).toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + (R - k).toFixed(2) + ' ' + (-k);
+      var Rt = 'M' + (W + k).toFixed(2) + ' ' + (R - k).toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - R + k).toFixed(2) + ' ' + (-k);
+      el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
     }
     function shade(sec, h, above, f) {
       var c = sec.querySelector('h2.shade');
