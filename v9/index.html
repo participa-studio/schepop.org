@@ -185,7 +185,7 @@
   }
   section.group ul { position: relative; z-index: 1; }
   section.group .arches { position: absolute; z-index: 3;   /* above the title's shade, below the title: the arcs are frame, so the shade falls under them */ pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: visible; }
-  section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
+  section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-group); }   /* as thick as the bar above the title */
   /* the title's 3px drop shade: a copy of the title with see-through letters, cut to the glass only,
      so the shade falls on the panes but never on the bars, and the letters merge into the frame */
   section.group h2.shade { position: absolute; margin: 0; color: transparent; text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40); z-index: 2; pointer-events: none; }
@@ -536,7 +536,7 @@
       /* a quarter of a circle whose diameter is the pane's full height, as Victorian glazing would draw it:
          the circle would touch the bar above, the bar below and the post. The quarter runs from the post at half height up into the bar above.
          The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
-      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H * 0.62 + k, c = R - k;   /* centre at (c, c); a little larger than half the height, so the arc reads as reaching halfway down */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-group')) || 5, k = t / 2, R = H * 0.62 + k, c = R - k;   /* centre at (c, c); a little larger than half the height, so the arc reads as reaching halfway down */
       var L = 'M' + (-k) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + c.toFixed(2) + ' ' + (-k);
       var Rt = 'M' + (W + k).toFixed(2) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - c).toFixed(2) + ' ' + (-k);
       el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
