@@ -260,10 +260,10 @@
   section.group:last-of-type li:last-child a.row { border-radius: 3px 3px 7px 7px; }
   .window::before { border-bottom-left-radius: 7px; }
   .window::after { border-bottom-right-radius: 7px; }
-  /* basculante: on hover a window tilts open from its bottom hinge */
-  a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
-  a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
-  @media (prefers-reduced-motion: reduce) { a.row:hover, a.row:focus-visible { transform: none; } }
+  /* no tilt on hover; the glass only brightens slightly (a.row:hover::after) */
+
+
+
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
   a.row:focus-visible { outline: none; }
