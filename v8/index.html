@@ -221,10 +221,15 @@
   /* each pane's own offset and scale for the condensation, set per pane by the script (written here, on each pane, so it is read per pane) */
   .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
   a.row.aged { background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: auto, var(--ts, 210px) auto, auto; }
-  /* one cracked pane: a small see-through crack across its top-right corner */
+  /* one broken pane: a piece of glass has fallen out of its top-right corner, and the plants show straight through, with no edge or tint */
+  a.row.cracked { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   a.row.cracked::before {
-    content: ""; position: absolute; right: 0; top: 0; width: 96px; height: 60px; pointer-events: none; z-index: -1;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 60'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M96 7 L78 16 L66 14 L52 27 L41 30 L30 44' stroke='rgba(0,0,0,0.35)' stroke-width='1.6'/><path d='M96 7 L78 16 L66 14 L52 27 L41 30 L30 44' stroke='rgba(240,246,242,0.75)' stroke-width='0.8'/><path d='M66 14 L70 4 L69 0' stroke='rgba(240,246,242,0.6)' stroke-width='0.7'/><path d='M52 27 L58 38 L56 47' stroke='rgba(240,246,242,0.55)' stroke-width='0.6'/><path d='M78 16 L86 26' stroke='rgba(240,246,242,0.5)' stroke-width='0.6'/></g></svg>") no-repeat right top / 100% 100%;
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+    background: var(--glass-tex), var(--glass-tint);
+    background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    box-shadow: var(--recess);
+    clip-path: polygon(0 0, calc(100% - 96px) 0, calc(100% - 81px) 9px, calc(100% - 74px) 7px, calc(100% - 60px) 19px, calc(100% - 47px) 21px, calc(100% - 38px) 30px, calc(100% - 21px) 31px, calc(100% - 12px) 40px, 100% 43px, 100% 100%, 0 100%);
   }
   /* a run of windows: neighbouring frames share one steel bar */
   ul li + li a.row { margin-top: calc(var(--frame-bar) * -1); }
