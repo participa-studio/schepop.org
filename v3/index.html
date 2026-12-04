@@ -81,7 +81,9 @@
   }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
+  .window > svg.rays line { stroke: #B39A62; stroke-width: var(--frame); stroke-linecap: butt; }   /* fan rays in aged gold */
+  .window > svg.card-arch-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .window > svg.card-arch-layer path.card-arch { fill: none; stroke: #B39A62; stroke-width: var(--frame); }   /* the name card's arch, in aged gold */
   /* the large arch: from the top of the portrait down to the straight sides of the name card */
   .window > .arch {
     position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
@@ -208,6 +210,8 @@
   /* v3: the lines between buttons are 2px; the bars at the top and bottom of each block keep the frame thickness */
   section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
   ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
+  /* a 1px aged-gold line around the portrait's steel ring */
+  .band .portrait { box-shadow: 0 0 0 1px #B39A62; }
 </style>
 </head>
 <body>
@@ -493,7 +497,14 @@
           out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/>';
         });
       });
+      /* the curve below the fan: the name card's arch, drawn in gold over its steel border */
       svg.innerHTML = out;
+      /* drawn on its own layer above the name card, with the portrait cut out so the photo stays on top */
+      var ga = w.querySelector('svg.card-arch-layer');
+      if (!ga) { ga = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ga.setAttribute('class', 'card-arch-layer'); ga.setAttribute('aria-hidden', 'true'); w.appendChild(ga); }
+      var hole = pR + f / 2 + 1;
+      ga.innerHTML = '<defs><mask id="archmask"><rect x="-50" y="-50" width="' + (W + 100) + '" height="' + (bcy + 200) + '" fill="white"/><circle cx="' + pcx.toFixed(1) + '" cy="' + pcy.toFixed(1) + '" r="' + hole.toFixed(1) + '" fill="black"/></mask></defs>' +
+        '<path class="card-arch" mask="url(#archmask)" d="M' + (bcx - brx).toFixed(1) + ' ' + bcy.toFixed(1) + ' A' + brx.toFixed(1) + ' ' + bry.toFixed(1) + ' 0 0 1 ' + (bcx + brx).toFixed(1) + ' ' + bcy.toFixed(1) + '"/>';
       /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
       var pts = [], N = 48, ix = arx - f / 2, iy = ary - f / 2, bx = brx + f / 2, by = bry + f / 2;
       for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
