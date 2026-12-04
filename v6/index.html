@@ -254,7 +254,7 @@
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="163" height="163">
     <h1 id="name">Bernardo vd Schepop</h1>
-    <p class="role">Designer, maker and sailor · Haarlem, NL</p>
+    <p class="role">Designer, maker and sailor · Haarlem</p>
   </div>
 </header>
 
@@ -485,6 +485,17 @@
     }
 
     place();
+    /* the line under the name is set to exactly the width of the name, as a justified block */
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      /* measured on the page itself, a few rounds, because the typeface changes its shapes slightly with size */
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener('load', place);
     window.addEventListener('resize', place);
