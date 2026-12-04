@@ -268,6 +268,9 @@
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--rust-black); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
   /* each pane of glass is its own piece: its own drip offset and scale, so the water stops at the bars and moves with the pane */
   .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
+  /* every corner below the arch rounded 5 px: the bottom of the name card and the corners of the buttons */
+  header.band { border-bottom-left-radius: 5px !important; border-bottom-right-radius: 5px !important; }
+  section.group a.row { border-radius: 5px !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
