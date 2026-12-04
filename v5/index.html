@@ -130,9 +130,9 @@
     border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
     text-align: center;
   }
-  .band-inner { margin: 0 auto; padding: 0 12px 12px; }
+  .band-inner { margin: 0 auto; padding: 0 12px 4px; }   /* the name block sits lower, close to the bottom bar */
   .band .role { white-space: nowrap; font-size: clamp(13px, 3.8vw, 16px); }
-  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 38px; }   /* name and line sit low in the pane; band height unchanged */
+  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 46px; }   /* name and line sit low in the pane; band height unchanged */
   h1, h2 {
     font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
     margin: 0; letter-spacing: -0.01em;
@@ -502,6 +502,20 @@
     window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
+  })();
+</script>
+<script>
+  /* the line under the name is set to exactly the width of the name, as one block */
+  (function () {
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole); window.addEventListener('load', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
   })();
 </script>
 </body>
