@@ -300,6 +300,10 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   section.group li:first-child a.row { border-top-width: var(--frame-group); }   /* the bar under each title, 6 px like the bar above it */
+  /* the name block spaced exactly as on v3: portrait to the name's baseline 95 px, name to the line under it 30.7 px, that line to the bottom of the card 24.7 px */
+  header.band img.portrait { margin-bottom: 49.5px !important; }   /* v8 keeps its larger portrait, so 7.5 px less here puts the name at the same height as on the others */
+  header.band .role { margin-top: -1.2px !important; }
+  header.band .band-inner { padding-bottom: 10.3px !important; }
 </style>
 </head>
 <body>
