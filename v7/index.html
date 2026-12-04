@@ -259,9 +259,9 @@
      the bar under the title stays thin, so the title reads as part of its own windows */
   section.group li:last-child a.row { border-bottom-width: var(--frame-group); }
   /* the window's bottom sill is as heavy as its sides */
-  section.group:last-of-type li:last-child a.row { border-bottom-width: var(--frame-main); }
+  section.group[aria-labelledby="h-personal"] li:last-child a.row { border-bottom-width: var(--frame-main); }
   /* the window's two outer bottom corners are softly rounded on the outside only; the glass corners stay square */
-  section.group:last-of-type li:last-child a.row { border-radius: 3px 3px 7px 7px; }
+  section.group[aria-labelledby="h-personal"] li:last-child a.row { border-radius: 3px 3px 7px 7px; }
   .window::before { border-bottom-left-radius: 7px; }
   .window::after { border-bottom-right-radius: 7px; }
   /* no tilt on hover; the glass darkens slightly (a.row:hover::after) */
@@ -289,7 +289,7 @@
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
   /* the Personal title pane alone is a sheet of fine fluted glass (vidro canelado), as on the name card */
-  section.group:last-of-type::before {
+  section.group[aria-labelledby="h-personal"]::before {
     background: repeating-linear-gradient(90deg,
       rgba(255,255,255,0) 0,
       rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
@@ -617,7 +617,7 @@
     function matchFern() {
       var n = document.querySelector('.window'), f = document.querySelector('footer .fern'); if (!n || !f) return;
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
-      var pane = document.querySelector('section.group:last-of-type li:last-child a.row');
+      var pane = document.querySelector('section.group[aria-labelledby="h-personal"] li:last-child a.row');
       f.style.fontSize = '12px'; var target = pane ? pane.clientWidth - 16 : n.getBoundingClientRect().width - 36;   /* within the width of the glass in the window above, with a little air */
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
