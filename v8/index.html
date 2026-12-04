@@ -639,14 +639,14 @@
       for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; A.push([acx + ix * Math.cos(th), acy - iy * Math.sin(th)]); }
       for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; B.push([bcx + bx * Math.cos(th2), bcy - by * Math.sin(th2)]); }
       /* v8: the lowest pane on the right has lost its bottom tip; the glass above the break casts a soft shade down into the opening */
-      var cut = acy - 26, edge = null, gap = null;
+      var cut = acy - 58, edge = null, gap = null;   /* how far up the missing V-shaped tip reaches */
       function cross(P, Q) { var t = (cut - P[1]) / (Q[1] - P[1]); return [P[0] + (Q[0] - P[0]) * t, cut]; }
       var a1 = A.length - 1; while (a1 > 0 && A[a1 - 1][1] > cut) a1--;          /* first arch point below the cut on the right */
       var b1 = 0; while (b1 < B.length - 1 && B[b1 + 1][1] > cut) b1++;           /* last band point below the cut on the right */
       if (a1 > 0 && b1 < B.length - 1 && A[a1][0] > acx && B[b1][0] > acx) {
         var pa = cross(A[a1 - 1], A[a1]), pb = cross(B[b1], B[b1 + 1]), span = pa[0] - pb[0];
         /* a jagged break running from the band side up across to the arch side */
-        edge = [pb, [pb[0] + span * 0.28, cut - 3], [pb[0] + span * 0.45, cut + 2], [pb[0] + span * 0.66, cut - 4], [pb[0] + span * 0.82, cut + 1], pa];
+        edge = [pb, [pb[0] + span * 0.3, cut - 5], [pb[0] + span * 0.55, cut + 3], [pb[0] + span * 0.78, cut - 6], pa];
         gap = edge.concat(A.slice(a1)).concat(B.slice(0, b1 + 1));
         A = A.slice(0, a1).concat(edge.slice().reverse()); B = B.slice(b1 + 1);
       }
