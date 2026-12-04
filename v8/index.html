@@ -322,9 +322,9 @@
   header.band .role { color: var(--ink); }   /* the tagline in the same white as the button labels */
   .icon { color: var(--moss); }   /* the icons in the moss green of the titles */
   header.band img.portrait { padding: 2px; background: var(--moss); }   /* a thin moss green ring inside the frame ring, in the colour of the titles */
-  /* hover, the same on every version, as on v7: the pane stays still and its glass only darkens a little */
+  /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
-  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.16) !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
