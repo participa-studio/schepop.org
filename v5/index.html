@@ -255,9 +255,9 @@
   /* quarter-circle arcs in the corners of each title pane, as on v8 */
   section.group .arches { position: absolute; z-index: 3; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: visible; }
   section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-group); }   /* as thick as the bar above the title, as on v8 and v9 */
-  /* hover, the same on every version: the pane stays still and its glass brightens a little */
+  /* hover: the pane stays still; this glass is already bright, so it darkens instead */
   a.row:hover, a.row:focus-visible { transform: none !important; }
-  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10) !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.18) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
