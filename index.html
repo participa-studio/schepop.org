@@ -17,21 +17,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
-    --fog-blur: 14px;
     /* Glass of the name card and the pills: adjust these */
     --glass-blur: 8px;                          /* how frosted: 4px nearly clear, 8px light glass, 18px milky */
-    --glass-tint: rgba(18, 26, 40, 0.40);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
+    --glass-tint: rgba(18, 26, 40, 0.22);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
     --glass-saturation: 1.4;                    /* colour of the photo through the glass: 1 = same, higher = livelier */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
-    --flute-width: 8px;                        /* fluted (reeded) glass: width of each vertical rib */
-    --flute-light: 0.05;                        /* how bright the lit side of each rib is */
-    --flute-shade: 0.08;                        /* how dark the shaded side of each rib is */
+    --flute-width: 20px;                        /* fluted (reeded) glass: width of each vertical rib */
+    --flute-light: 0.10;                        /* how bright the lit side of each rib is */
+    --flute-shade: 0.16;                        /* how dark the shaded side of each rib is */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --frame: 6px;                                   /* thickness of the steel window frames */
-    --rust-black: #121212;                          /* steel black (name kept for the existing rules) */
-    --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
-    --window-frame: 8px;                            /* the outer frame of the floating window */
+    --rust-black: #222426;                          /* steel black: a dark grey-black, like the painted frame of an old steel greenhouse */
     --pill-edge: var(--rust-black);
     --ink: #FFFFFF;
     --soft: rgba(255, 255, 255, 0.78);
@@ -58,33 +54,7 @@
   .layer { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 3s ease-in-out; }
   .layer.on { opacity: 1; }
 
-  /* the floating window: one steel frame with an arched top, standing in the photo like a greenhouse front */
-  /* no frame around everything: two steel posts run down both sides,
-     joining the name card and every run of windows, and stop before the footer */
-  .window {
-    position: relative;
-    width: min(calc(100% - 32px), calc(28rem - 32px)); margin: 72px auto 0;
-    padding: 0 0 4px;
-  }
-  .window::before, .window::after {
-    content: ""; position: absolute; top: var(--posts-top, 230px); bottom: 0; width: var(--frame);
-    background: var(--rust-black); z-index: 0;
-  }
-  .window::before { left: 0; }
-  .window::after { right: 0; }
-  .window > * { position: relative; z-index: 1; }
-  /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
-  .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
-  /* the large arch: from the top of the portrait down to the straight sides of the name card */
-  .window > .arch {
-    position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
-    top: var(--arch-top, 0px); height: var(--arch-h, 200px);
-    border: var(--frame) solid var(--rust-black); border-bottom: 0;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;   /* a half-ellipse, not a perfect circle */
-  }
-  main { max-width: none; margin: 0; padding: 12px 0 0; }
-  footer.outside { max-width: 28rem; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
+  main { max-width: 28rem; margin: 0 auto; padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
 
   .panel {
     position: relative;
@@ -101,24 +71,23 @@
   .portrait {
     position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
     width: 148px; height: 148px; border-radius: 50%;
-    border: var(--frame) solid var(--rust-black); object-fit: cover; display: block;
+    border: 3px solid var(--rust-black); object-fit: cover; display: block;
     background: var(--deep);
   }
 
   /* the band is one of the link pills, made tall; its top edge runs through the middle of the portrait */
   .band {
     position: relative; isolation: isolate;
-    width: 100%;
-    margin: 120px 0 0;
+    width: calc(100% - 32px); max-width: calc(28rem - 32px);
+    margin: 158px auto 0;
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--rust-black);
-    border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
+    border-radius: 3px;
     text-align: center;
   }
-  .band-inner { margin: 0 auto; padding: 0 12px 30px; }
-  .band .role { white-space: nowrap; font-size: clamp(13px, 3.8vw, 16px); }
+  .band-inner { margin: 0 auto; padding: 0 20px 30px; }
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
   h1, h2 {
     font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
@@ -139,7 +108,7 @@
   section.group { margin-top: 40px; }
   section.group + .dots { margin-top: 30px; }
   .panel + .dots { margin-top: 30px; }
-  section.group h2 { text-align: center; margin-bottom: 14px; }
+  section.group h2 { text-align: center; margin-bottom: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
   /* section titles in Ballet, a flowing calligraphic script */
   section.group h2 {
     font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
@@ -148,28 +117,19 @@
     font-size: calc((min(100vw, 28rem) - 32px - 62px) / 3.91); line-height: 1;
     position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
     margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
-    color: var(--rust-black);                  /* same steel as the frames */
-    text-shadow: none;
+    text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
   }
   section.group ul { position: relative; z-index: 1; }
-  /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
-  section.group { position: relative; }
-  section.group::before {
-    content: ""; position: absolute; z-index: 0; pointer-events: none;
-    left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--fog);
-    -webkit-backdrop-filter: blur(var(--fog-blur)); backdrop-filter: blur(var(--fog-blur));
-  }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .text { flex: 1 1 auto; }
   a.row {
     position: relative; isolation: isolate; overflow: hidden;
     display: flex; align-items: center; gap: 16px;
-    padding: 10px 16px; min-height: 60px;
+    padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--pill-edge);
     border-radius: 3px;
@@ -199,7 +159,7 @@
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
   .label { font-weight: 600; line-height: 1.3; }
   .label, .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 400px) { a.row { padding: 10px 12px; gap: 12px; } }
+  @media (max-width: 400px) { a.row { padding: 10px 18px; gap: 14px; } }
   .meta { font-size: 14px; color: var(--soft); line-height: 1.35; }
   .lock { width: 14px; height: 14px; vertical-align: -2px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pair > .dots { margin-top: 30px; }
@@ -225,9 +185,6 @@
 </svg>
 
 
-<div class="window">
-<div class="arch" aria-hidden="true"></div>
-<svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
@@ -294,12 +251,11 @@
       <li><a class="row" rel="me" href="https://mastodon.social/@schepop"> … @schepop@mastodon.social</a></li>
   -->
 
-</main>
-</div>
-<footer class="outside">
+  <footer>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g">Irina Grotkjaer</a> on Unsplash</p>
   </footer>
+</main>
 <script>
   /* Random background: every 30 s fade to another photo, alternating blue (sea, ice) and green (forest).
      Within each colour the order is random, and every photo is shown before any repeats.
@@ -384,107 +340,20 @@
      so the joins between the small letters are never hidden. Only the big capitals hang over the pill. */
   (function () {
     function place() {
-      var w = document.querySelector('.window');
-      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
-      var inner = w.clientWidth - 2 * f;                    /* the glass between the two steel posts */
-      var c = document.createElement('canvas').getContext('2d');
-      function ink(text, size) { c.font = size + 'px Ballet'; var m = c.measureText(text);
-        return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, adv: m.width }; }
-      /* one size for all titles: "Personal", the widest, spans the full width between the posts */
-      var p = ink('Personal', 100), size = 100 * inner / (p.l + p.r);
       document.querySelectorAll('section.group h2').forEach(function (h) {
-        var sec = h.parentNode;
-        h.style.fontSize = size + 'px';
-        h.style.transform = '';
-        sec.style.marginTop = '0px';
         h.style.marginBottom = '0px';
-        var m = ink(h.textContent, size);
-        /* centre the ink, not the letter box, so a swash does not push the word off centre */
-        var shift = m.adv / 2 - (m.r - m.l) / 2;
-        h.style.transform = 'translateX(' + (shift) + 'px)';
-        /* baseline 3 px above the first window */
         var probe = document.createElement('span');
         probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
         h.appendChild(probe);
-        var base = probe.getBoundingClientRect().top;
-        var gap = h.getBoundingClientRect().bottom - base;
+        var gap = h.getBoundingClientRect().bottom - probe.getBoundingClientRect().top;
         h.removeChild(probe);
         h.style.marginBottom = (3 - gap) + 'px';
-        /* the tallest stroke touches the steel bar above */
-        /* the steel bar above: the bottom of the name card or of the previous run of windows */
-        var myList = sec.querySelector('ul').getBoundingClientRect().top, above = null;
-        [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
-          var bt = el.getBoundingClientRect().bottom;
-          if (bt < myList - 1 && (above === null || bt > above)) above = bt;
-        });
-        if (above !== null) {
-          base = h.getBoundingClientRect().bottom + (3 - gap) - 3;
-          var top = h.getBoundingClientRect().top;
-          var probe2 = document.createElement('span'); probe2.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-          h.appendChild(probe2); var b2 = probe2.getBoundingClientRect().top; h.removeChild(probe2);
-          var inkTop = b2 - m.a;
-          sec.style.marginTop = (above - inkTop) + 'px';
-          var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
-          sec.style.setProperty('--pane-top', (above - st) + 'px');
-          sec.style.setProperty('--pane-h', (ut - above) + 'px');
-        }
       });
-      if (window.__posts) window.__posts();
     }
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener('load', place);
     window.addEventListener('resize', place);
-  })();
-</script>
-<script>
-  /* start the steel posts exactly at the bottom of the name card */
-  (function () {
-    function posts() { var w = document.querySelector('.window'), b = document.querySelector('.band'); if (!w || !b) return;
-      w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px');
-      var p = b.querySelector('.portrait'); if (!p) return;
-      var wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
-      var top = pr.top - wr.top;                       /* top of the portrait */
-      var sides = b.offsetTop + 70;                    /* where the name card's sides turn straight */
-      w.style.setProperty('--arch-top', top + 'px');
-      w.style.setProperty('--arch-h', (sides - top) + 'px');
-      rays(w, b, p, top, sides); }
-    function rays(w, b, p, archTop, sides) {
-      var svg = w.querySelector('svg.rays'); if (!svg) return;
-      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
-      var W = w.clientWidth, wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
-      var pcx = pr.left - wr.left + pr.width / 2, pcy = pr.top - wr.top + pr.height / 2, pR = pr.width / 2 - f / 2;
-      /* name card arch: centre line of its top border */
-      var bcx = W / 2, bcy = b.offsetTop + 70, brx = W / 2 - f / 2, bry = 70 - f / 2;
-      /* large arch: centre line of its border */
-      var acx = W / 2, acy = sides, arx = W / 2 - f / 2, ary = sides - archTop - f / 2;
-      function inBand(x, y) { var dx = (x - bcx) / brx, dy = (y - bcy) / bry; return dx * dx + dy * dy; }
-      /* find where the portrait ring crosses the name card arch, on the right; mirror for the left */
-      var best = null, bestErr = 1e9;
-      for (var a = 0; a <= Math.PI / 2; a += 0.002) {
-        var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a);
-        var e = Math.abs(inBand(x, y) - 1);
-        if (y < bcy && e < bestErr) { bestErr = e; best = [x, y]; }
-      }
-      if (!best) return;
-      var out = '';
-      [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
-        var sx = side[1], sy = best[1], dir = side[0];
-        [24, 58].forEach(function (deg) {
-          var t = deg * Math.PI / 180, dx = Math.cos(t) * dir, dy = -Math.sin(t), x = sx, y = sy, ex = sx, ey = sy;
-          for (var k = 0; k < 2000; k++) {
-            x += dx; y += dy;
-            var u = (x - acx) / arx, v = (y - acy) / ary;
-            if (u * u + v * v >= 1 || y >= acy) { ex = x; ey = y; break; }
-          }
-          out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/>';
-        });
-      });
-      svg.innerHTML = out;
-    }
-    window.__posts = posts;
-    posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
   })();
 </script>
 </body>
