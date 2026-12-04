@@ -28,7 +28,11 @@
     --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
-    --frame: 6px;                                   /* thickness of the steel window frames */
+    /* frame thickness by role, heaviest first: the structure carries, the glazing bars only hold glass */
+    --frame-main: 10px;                             /* structure: the two posts and the large arch */
+    --frame-card: 6px;                              /* the name card's arch and the ring around the portrait */
+    --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
+    --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --rust-black: #C6C0B2;                          /* aged white paint on iron, greyed and stained by weather (name kept for the existing rules) */
     --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
     --window-frame: 8px;                            /* the outer frame of the floating window */
@@ -82,12 +86,12 @@
   }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
+  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame-bar); stroke-linecap: butt; }
   /* the large arch: from the top of the portrait down to the straight sides of the name card */
   .window > .arch {
     position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
     top: var(--arch-top, 0px); height: var(--arch-h, 200px);
-    border: var(--frame) solid var(--rust-black); border-bottom: 0;
+    border: var(--frame-main) solid var(--rust-black); border-bottom: 0;
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;   /* a half-ellipse, not a perfect circle */
   }
   main { max-width: none; margin: 0; padding: 12px 0 0; }
@@ -108,7 +112,7 @@
   .portrait {
     position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
     width: 148px; height: 148px; border-radius: 50%;
-    border: var(--frame) solid var(--rust-black); object-fit: cover; display: block;
+    border: var(--frame-card) solid var(--rust-black); object-fit: cover; display: block;
     background: var(--deep);
   }
 
@@ -120,7 +124,8 @@
     background: var(--glass-tex), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: var(--frame) solid var(--rust-black);
+    border: var(--frame-card) solid var(--rust-black);
+    border-width: var(--frame-card) var(--frame-main) var(--frame-bar);   /* arched top as the card, sides as the posts, bottom as a glazing bar */
     border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
     text-align: center;
   }
@@ -178,11 +183,12 @@
     background: var(--glass-tex), var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: var(--frame) solid var(--pill-edge);
+    border: var(--frame-bar) solid var(--pill-edge);
+    border-left-width: var(--frame-main); border-right-width: var(--frame-main);   /* sides continue the posts */
     border-radius: 3px;
   }
   /* a run of windows: neighbouring frames share one steel bar */
-  ul li + li a.row { margin-top: calc(var(--frame) * -1); }
+  ul li + li a.row { margin-top: calc(var(--frame-bar) * -1); }
   /* basculante: on hover a window tilts open from its bottom hinge */
   a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
   a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
@@ -448,13 +454,13 @@
       rays(w, b, p, top, sides); }
     function rays(w, b, p, archTop, sides) {
       var svg = w.querySelector('svg.rays'); if (!svg) return;
-      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
+      var cs = getComputedStyle(w), fm = parseFloat(cs.getPropertyValue('--frame-main')) || 10, fc = parseFloat(cs.getPropertyValue('--frame-card')) || 6;
       var W = w.clientWidth, wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
-      var pcx = pr.left - wr.left + pr.width / 2, pcy = pr.top - wr.top + pr.height / 2, pR = pr.width / 2 - f / 2;
+      var pcx = pr.left - wr.left + pr.width / 2, pcy = pr.top - wr.top + pr.height / 2, pR = pr.width / 2 - fc / 2;
       /* name card arch: centre line of its top border */
-      var bcx = W / 2, bcy = b.offsetTop + 70, brx = W / 2 - f / 2, bry = 70 - f / 2;
+      var bcx = W / 2, bcy = b.offsetTop + 70, brx = W / 2 - fm / 2, bry = 70 - fc / 2;
       /* large arch: centre line of its border */
-      var acx = W / 2, acy = sides, arx = W / 2 - f / 2, ary = sides - archTop - f / 2;
+      var acx = W / 2, acy = sides, arx = W / 2 - fm / 2, ary = sides - archTop - fm / 2;
       function inBand(x, y) { var dx = (x - bcx) / brx, dy = (y - bcy) / bry; return dx * dx + dy * dy; }
       /* find where the portrait ring crosses the name card arch, on the right; mirror for the left */
       var best = null, bestErr = 1e9;
@@ -479,7 +485,7 @@
       });
       svg.innerHTML = out;
       /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
-      var pts = [], N = 48, ix = arx - f / 2, iy = ary - f / 2, bx = brx + f / 2, by = bry + f / 2;
+      var pts = [], N = 48, ix = arx - fm / 2, iy = ary - fm / 2, bx = brx + fm / 2, by = bry + fc / 2;
       for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
       for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
       var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
