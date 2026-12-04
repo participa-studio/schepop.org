@@ -311,6 +311,9 @@
       rgba(0,0,0,0) var(--flute-width));
   }
   .window > .fan::before { z-index: 0; }
+  /* v9: the bars between buttons are thinner than the other glazing bars */
+  section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
+  ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
 </style>
 </head>
 <body>
