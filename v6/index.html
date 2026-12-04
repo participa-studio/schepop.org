@@ -168,8 +168,8 @@
     font-size: calc((min(100vw, 28rem) - 32px - 62px) / 3.91); line-height: 1;
     position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
     margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
-    color: var(--rust-black);                  /* same aged white as the frames */
-    text-shadow: none;
+    color: var(--rust-black);                  /* same colour as the frames */
+    text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40);   /* a 3px drop shade: a steel cut-out welded to the frame, standing off the glass */
   }
   section.group ul { position: relative; z-index: 1; }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
