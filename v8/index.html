@@ -222,15 +222,17 @@
   .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
   a.row.aged { background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: auto, var(--ts, 210px) auto, auto; }
   /* one broken pane: a piece of glass has fallen out of its top-right corner, and the plants show straight through, with no edge or tint */
-  a.row.cracked { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-  a.row.cracked::before {
+  a.row.cracked, a.row.chipped { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  a.row.cracked::before, a.row.chipped::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
     background: var(--glass-tex), var(--glass-tint);
     background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     box-shadow: var(--recess);
-    clip-path: polygon(0 0, calc(100% - 96px) 0, calc(100% - 81px) 9px, calc(100% - 74px) 7px, calc(100% - 60px) 19px, calc(100% - 47px) 21px, calc(100% - 38px) 30px, calc(100% - 21px) 31px, calc(100% - 12px) 40px, 100% 43px, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - 30px) 0, calc(100% - 13px) 11px, 100% 21px, 100% 100%, 0 100%);   /* a small triangle missing from the corner */
   }
+  /* and a tinier chip off the bottom-left corner of another pane */
+  a.row.chipped::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 8px calc(100% - 6px), 0 calc(100% - 14px)); }
   /* a run of windows: neighbouring frames share one steel bar */
   ul li + li a.row { margin-top: calc(var(--frame-bar) * -1); }
   /* each block (title and its windows) is closed by a heavier bar above the title and below the last window;
@@ -245,8 +247,8 @@
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
   a.row:focus-visible { outline: none; }
-  .icon { flex: 0 0 22px; width: 22px; height: 22px; }
-  .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .icon { flex: 0 0 32px; width: 32px; height: 32px; color: var(--rust-black); }   /* larger, in the frame colour */
+  .icon svg { width: 32px; height: 32px; display: block; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
   .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
   .label { font-weight: 600; line-height: 1.3; }
   .label, .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -320,7 +322,7 @@
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
-      <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
+      <li><a class="row chipped" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
