@@ -32,7 +32,6 @@
     --frame-main: 10px;                             /* structure: the two posts and the large arch */
     --frame-card: 6px;                              /* the name card's arch and the ring around the portrait */
     --frame-group: 6px;                             /* bars that close a group: above each title and below its last window */
-    --frame-fine: 1.5px;                            /* tracery: the small arcs above the titles */
     --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
     --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --rust-black: #C6C0B2;                          /* aged white paint on iron, greyed and stained by weather (name kept for the existing rules) */
@@ -167,8 +166,6 @@
     text-shadow: none;
   }
   section.group ul { position: relative; z-index: 1; }
-  section.group .scallops { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); overflow: hidden; }
-  section.group .scallops svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-fine); }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
   section.group { position: relative; }
   section.group::before {
@@ -438,23 +435,11 @@
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
-          scallops(sec, inner);
         }
       });
       if (window.__posts) window.__posts();
     }
-    /* a row of small overlapping arcs hanging from the bar above each title, behind the lettering,
-       as in the tracery of old greenhouse windows; the bays are counted to fit exactly between the posts */
-    function scallops(sec, inner) {
-      var el = sec.querySelector('.scallops');
-      if (!el) { el = document.createElement('div'); el.className = 'scallops'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
-      var n = Math.max(6, Math.round(inner / 30)), u = inner / n, d = u * 0.9, out = '';
-      for (var i = -1; i < n; i++) {
-        var x0 = i * u, x2 = (i + 2) * u;
-        out += '<path d="M' + x0.toFixed(1) + ' 0 A' + u.toFixed(1) + ' ' + d.toFixed(1) + ' 0 0 0 ' + x2.toFixed(1) + ' 0"/>';
-      }
-      el.innerHTML = '<svg width="' + inner + '" height="' + (d + 3).toFixed(1) + '" viewBox="0 0 ' + inner + ' ' + (d + 3).toFixed(1) + '">' + out + '</svg>';
-    }
+
     place();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener('load', place);
