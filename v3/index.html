@@ -200,8 +200,11 @@
   /* the outer corners of each box are just softened, no sharp 90-degree points */
   section.group li:first-child a.row { border-top-left-radius: 5px; border-top-right-radius: 5px; }
   section.group li:last-child a.row { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
-  /* v3: the buttons have no side lines; only the bars above and below each one remain */
-  a.row { border-left-width: 0; border-right-width: 0; }
+  /* v3: each block of buttons has only a bar above and a bar below; no side lines, no lines between buttons */
+  a.row { border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; }
+  ul li + li a.row { margin-top: 0; }
+  section.group li:first-child a.row { border-top-width: var(--frame); }
+  section.group li:last-child a.row { border-bottom-width: var(--frame); }
   .window::before, .window::after { display: none; }
 </style>
 </head>
