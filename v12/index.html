@@ -197,6 +197,8 @@
   /* the portrait's outer ring in solid white, so the rays meet it cleanly; the other lines stay see-through */
   header.band img.portrait { border-color: #FFFFFF; }
   .gh-lines .outer { stroke: #FFFFFF; }   /* the outer line of the whole top frame in solid white */
+  /* v12: a darker vignette, still dark green and still multiply */
+  .sea::after { background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(110, 135, 115, 0.55) 0%, rgba(80, 110, 88, 0.70) 35%, rgba(28, 54, 36, 0.92) 75%, rgba(8, 26, 15, 0.98) 100%) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
