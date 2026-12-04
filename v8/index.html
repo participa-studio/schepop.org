@@ -226,8 +226,8 @@
   .band, a.row, .window > .fan, section.group::before { background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto; }
   a.row.aged { background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: auto, var(--ts, 210px) auto, auto; }
   /* one broken pane: a piece of glass has fallen out of its top-right corner, and the plants show straight through, with no edge or tint */
-  a.row.cracked, a.row.chipped { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-  a.row.cracked::before, a.row.chipped::before {
+  a.row.cracked, a.row.chipped, a.row.shattered { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  a.row.cracked::before, a.row.chipped::before, a.row.shattered::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
     background: var(--glass-tex), var(--glass-tint);
     background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto;
@@ -239,6 +239,10 @@
      where the glass sits above an opening (the YouTube pane), its broken edge also casts a soft shade down into it */
   a.row.cracked { box-shadow: var(--recess); }
   a.row.chipped { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'><defs><clipPath id='g'><polygon points='0,0 9,6 18,15 31,19 44,28 0,28'/></clipPath><filter id='b' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='1.6'/></filter></defs><g clip-path='url(%23g)'><polyline points='45,29 31,19 18,15 9,6 -1,-1' fill='none' stroke='rgba(0,0,0,0.55)' stroke-width='5' filter='url(%23b)'/></g></svg>") left bottom / 44px 28px no-repeat; box-shadow: var(--recess); }
+  /* a longer break in the last pane: from the bottom bar below the "&", up and round in an irregular curve, and back down */
+  a.row.shattered { box-shadow: var(--recess); }
+  a.row.shattered::before { clip-path: var(--shatter-clip, none); }
+  a.row.shattered .shatter { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   /* and a tinier chip off the bottom-left corner of another pane */
   a.row.chipped::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 31px calc(100% - 9px), 18px calc(100% - 13px), 9px calc(100% - 22px), 0 calc(100% - 28px)); }
   /* a run of windows: neighbouring frames share one steel bar */
@@ -343,10 +347,10 @@
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
-      <li><a class="row cracked" href="https://www.instagram.com/be.spoke.crafts/">
+      <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
-      <li><a class="row" href="https://www.instagram.com/schepop/">
+      <li><a class="row shattered" href="https://www.instagram.com/schepop/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
@@ -529,6 +533,26 @@
     }
 
     place();
+    /* the break in the last pane, placed from where the "&" sits */
+    function shatter() {
+      var a = document.querySelector('a.row.shattered'); if (!a) return;
+      var lab = a.querySelector('.label'), tn = null;
+      (function find(n) { if (tn) return; if (n.nodeType === 3 && n.data.indexOf('&') > -1) tn = n; else for (var c = n.firstChild; c; c = c.nextSibling) find(c); })(lab);
+      if (!tn) return;
+      var r = document.createRange(), k = tn.data.indexOf('&'); r.setStart(tn, k); r.setEnd(tn, k + 1);
+      var ar = a.getBoundingClientRect(), st = getComputedStyle(a), bl = parseFloat(st.borderLeftWidth), bt = parseFloat(st.borderTopWidth), bb = parseFloat(st.borderBottomWidth);
+      var W = ar.width - bl - parseFloat(st.borderRightWidth), H = ar.height - bt - bb, x0 = r.getBoundingClientRect().left + r.getBoundingClientRect().width / 2 - ar.left - bl;
+      /* the edge of the break, as fractions of the pane height from the bottom, running left to right */
+      var e = [[x0 - 4, H + 2], [x0 - 2, H - 9], [x0 + 3, H - 17], [x0 + 1, H - 24], [x0 + 9, H - 31], [x0 + 22, H - 34], [x0 + 31, H - 29], [x0 + 36, H - 33], [x0 + 47, H - 27], [x0 + 52, H - 18], [x0 + 61, H - 14], [x0 + 66, H - 6], [x0 + 78, H + 2]];
+      var poly = ['0 0', W + 'px 0', W + 'px ' + H + 'px'].concat(e.slice().reverse().map(function (q) { return q[0].toFixed(1) + 'px ' + Math.min(H, q[1]).toFixed(1) + 'px'; })).concat(['0 ' + H + 'px']);
+      a.style.setProperty('--shatter-clip', 'polygon(' + poly.join(',') + ')');
+      var pts = e.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+      var sv = a.querySelector('.shatter'); if (!sv) { sv = document.createElement('span'); sv.className = 'shatter'; sv.setAttribute('aria-hidden', 'true'); a.appendChild(sv); }
+      sv.style.left = bl + 'px'; sv.style.top = bt + 'px'; sv.style.right = 'auto'; sv.style.bottom = 'auto'; sv.style.width = W + 'px'; sv.style.height = H + 'px';
+      sv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;overflow:visible"><defs><clipPath id="shgap"><polygon points="' + pts + '"/></clipPath><filter id="shblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
+        '<g clip-path="url(#shgap)"><polyline points="' + pts + '" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="5" filter="url(#shblur)"/></g></svg>';
+    }
+    shatter(); window.addEventListener('resize', shatter); if (document.fonts && document.fonts.ready) document.fonts.ready.then(shatter);
     /* each pane of glass is its own piece: its own drip pattern (offset and scale), so the water never runs across a bar */
     (function () {
       var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -602,28 +626,29 @@
       svg.innerHTML = out;
       /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
       var pts = [], N = 48, ix = arx - fm / 2, iy = ary - fm / 2, bx = brx + fm / 2, by = bry + fc / 2;
-      /* v8: a chip of glass is missing from the middle pane on the right, against the arch; the plants show through */
-      var angs = ends.map(function (e) { return Math.atan2((acy - e[1]) / iy, (e[0] - acx) / ix); });
-      var chip = angs.length === 2 ? (angs[0] + angs[1]) / 2 : null;
-      var ths = []; for (var i = 0; i <= N; i++) ths.push(Math.PI - Math.PI * i / N);
-      if (chip !== null) ths = ths.filter(function (a) { return Math.abs(a - chip) > 0.075; });
-      ths.forEach(function (th) {
-        if (chip !== null && th < chip && !ths.done) {
-          ths.done = true;
-          /* the break: in from the arch at one side, a jagged edge, and back out to the arch */
-          [[chip + 0.07, 0], [chip + 0.03, 9], [chip + 0.005, 14], [chip - 0.025, 8], [chip - 0.045, 11], [chip - 0.07, 0]].forEach(function (q) {
-            var rx = ix - q[1], ry = iy - q[1];
-            pts.push((acx + rx * Math.cos(q[0])).toFixed(1) + 'px ' + (acy - ry * Math.sin(q[0]) + 400).toFixed(1) + 'px');
-          });
-        }
-        pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px');
-      });
-      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
+      /* both edges of the fanlight as points: along the large arch (left to right), then back along the name card's arch (right to left) */
+      var A = [], B = [];
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; A.push([acx + ix * Math.cos(th), acy - iy * Math.sin(th)]); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; B.push([bcx + bx * Math.cos(th2), bcy - by * Math.sin(th2)]); }
+      /* v8: the lowest pane on the right has lost its bottom tip; the glass above the break casts a soft shade down into the opening */
+      var cut = acy - 26, edge = null, gap = null;
+      function cross(P, Q) { var t = (cut - P[1]) / (Q[1] - P[1]); return [P[0] + (Q[0] - P[0]) * t, cut]; }
+      var a1 = A.length - 1; while (a1 > 0 && A[a1 - 1][1] > cut) a1--;          /* first arch point below the cut on the right */
+      var b1 = 0; while (b1 < B.length - 1 && B[b1 + 1][1] > cut) b1++;           /* last band point below the cut on the right */
+      if (a1 > 0 && b1 < B.length - 1 && A[a1][0] > acx && B[b1][0] > acx) {
+        var pa = cross(A[a1 - 1], A[a1]), pb = cross(B[b1], B[b1 + 1]), span = pa[0] - pb[0];
+        /* a jagged break running from the band side up across to the arch side */
+        edge = [pb, [pb[0] + span * 0.28, cut - 3], [pb[0] + span * 0.45, cut + 2], [pb[0] + span * 0.66, cut - 4], [pb[0] + span * 0.82, cut + 1], pa];
+        gap = edge.concat(A.slice(a1)).concat(B.slice(0, b1 + 1));
+        A = A.slice(0, a1).concat(edge.slice().reverse()); B = B.slice(b1 + 1);
+      }
+      A.concat(B).forEach(function (q) { pts.push(q[0].toFixed(1) + 'px ' + (q[1] + 400).toFixed(1) + 'px'); });
       var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
-      if (chip !== null) {
-        var e = [[chip + 0.07, 0], [chip + 0.03, 9], [chip + 0.005, 14], [chip - 0.025, 8], [chip - 0.045, 11], [chip - 0.07, 0]].map(function (q) {
-          return (acx + (ix - q[1]) * Math.cos(q[0])).toFixed(1) + ',' + (acy - (iy - q[1]) * Math.sin(q[0])).toFixed(1); });
-        /* no shade along this break: the glass is below the opening, and the arch above already casts its shade into it */
+      if (edge) {
+        var e = edge.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+        var g = gap.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+        svg.insertAdjacentHTML('beforeend', '<defs><clipPath id="chipgap"><polygon points="' + g + '"/></clipPath><filter id="chipblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
+          '<g clip-path="url(#chipgap)"><polyline points="' + e + '" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="5" filter="url(#chipblur)"/></g>');
       }
     }
     window.__posts = posts;
