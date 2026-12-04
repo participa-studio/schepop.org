@@ -131,7 +131,7 @@
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-card) solid var(--rust-black);
     border-width: var(--frame-card) var(--frame-main) var(--frame-group);   /* arched top as the card, sides as the posts, bottom closes the group */
-    border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
+    border-radius: 50% 50% 5px 5px / 70px 70px 5px 5px;     /* the arched top pane */
     text-align: center;
   }
   .band-inner { margin: 0 auto; padding: 0 12px 12px; }
@@ -232,6 +232,17 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* v6, closer to v3: titles float in gold over the photo; open-sided button blocks */
+  section.group::before { display: none; }                         /* no glass behind the titles */
+  section.group .arches, section.group h2.shade { display: none; } /* no arcs, no shade copies */
+  .window::before, .window::after { display: none; }               /* no side posts */
+  section.group h2:not(.shade) { color: #B39A62; text-shadow: none; }
+  .band h1, .band .role { color: #B39A62; }
+  a.row { border-left-width: 0; border-right-width: 0; }
+  section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
+  ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
+  section.group li:first-child a.row { border-top-width: var(--frame-group); }
+  section.group li:last-child a.row, section.group:last-of-type li:last-child a.row { border-bottom-width: var(--frame-group); }
 </style>
 </head>
 <body>
@@ -242,6 +253,7 @@
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.6 1-2.8 2.5-2.8s2.5 1.1 2.5 2.8V17"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 
@@ -252,7 +264,7 @@
 <svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
-    <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="163" height="163">
+    <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="163" height="163">
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem</p>
   </div>
@@ -269,12 +281,15 @@
       <li><a class="row" href="https://participa.studio/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
-      <li><a class="row" href="https://refloat.earth/">
-        <span class="icon"><svg><use href="#i-globe"/></svg></span>
-        <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
+      <li><a class="row" href="https://www.linkedin.com/in/schepop/">
+        <span class="icon"><svg><use href="#i-in"/></svg></span>
+        <span class="text"><span class="label">LinkedIn</span><span class="meta">Professional profile · in/schepop</span></span></a></li>
+      <li><a class="row" href="https://refloat.earth/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
     </ul>
   </section>
 
@@ -449,8 +464,6 @@
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
-          arches(sec, inner, ut - above);
-          shade(sec, h, above, f);
         }
       });
       if (window.__posts) window.__posts();
