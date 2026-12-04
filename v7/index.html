@@ -171,7 +171,7 @@
     text-shadow: none;                         /* the shade is drawn by a copy below (h2.shade), so it falls on the glass only */
   }
   section.group ul { position: relative; z-index: 1; }
-  section.group .arches { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: hidden; }
+  section.group .arches { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: visible; }
   section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
   /* the title's 3px drop shade: a copy of the title with see-through letters, cut to the glass only,
      so the shade falls on the panes but never on the bars, and the letters merge into the frame */
@@ -460,9 +460,11 @@
     function arches(sec, W, H) {
       var el = sec.querySelector('.arches');
       if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
-      /* v7: a single quarter circle in the top-left corner, rising from the bottom of the left post and curving over to the top bar */
-      var R = H, q = 'M0 ' + H.toFixed(1) + ' A' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 0 1 ' + R.toFixed(1) + ' 0';
-      el.innerHTML = '<svg width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + q + '"/></svg>';
+      /* v7: a single quarter circle in the top-left corner of each title pane */
+      /* starts halfway down the left post and runs into the top bar; drawn half a bar into the post and the bar so it joins them */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t, R = H / 2;   /* a full bar's width into the post and the bar, so no gap shows at either end */
+      var q = 'M' + (-k) + ' ' + (R - k).toFixed(1) + ' A' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 0 1 ' + (R - k).toFixed(1) + ' ' + (-k);
+      el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + q + '"/></svg>';
     }
     function shade(sec, h, above, f) {
       var c = sec.querySelector('h2.shade');
