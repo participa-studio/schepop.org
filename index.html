@@ -22,6 +22,8 @@
     --glass-tint: rgba(18, 26, 40, 0.22);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
     --glass-saturation: 1.4;                    /* colour of the photo through the glass: 1 = same, higher = livelier */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
+    --drops: 0.85;                              /* water droplets on the glass: 0 = none, 1 = full */
+    --drops-size: 220px;                        /* size of the droplet pattern: smaller = finer drops */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
     --ink: #FFFFFF;
@@ -129,6 +131,13 @@
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
   }
+  /* water droplets on the glass: one small tile, repeated */
+  .band::before, a.row::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: url("images/drops.png") 0 0 / var(--drops-size) repeat;
+    opacity: var(--drops);
+  }
+  a.row:nth-child(odd)::before { background-position: 90px 40px; }
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
   a.row:focus-visible { outline: none; }
