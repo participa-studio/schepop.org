@@ -138,10 +138,10 @@
     border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
     text-align: center;
   }
-  .band-inner { margin: 0 auto; padding: 0 12px var(--fern-room, 60px); }
-  /* the fern line: set apart from the name, the width of the name, resting just above the name card's bottom bar */
-  .band .fern { position: absolute; left: 0; right: 0; bottom: 5px; margin: 0; white-space: nowrap; text-align: center; line-height: 1.2;
-    font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; font-style: normal; color: var(--rust-black); text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
+  .band-inner { margin: 0 auto; padding: 0 12px 12px; }
+  /* the fern line: just below the window, the full width of the window, in Fleur De Leah */
+  footer .fern { margin: -14px 0 30px; white-space: nowrap; line-height: 1.3;
+    font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: var(--rust-black); text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .band .role { white-space: nowrap; font-size: min(18px, calc((min(100vw, 28rem) - 76px) / 18.6)); font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }   /* same typeface as the name, upright */
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -125.5px auto 14px; }
   /* the ring casts the same tight shade inward onto the photo, as the frames do onto the glass */
@@ -307,7 +307,6 @@
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="163" height="163"><span class="portrait-shade" aria-hidden="true"></span>
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem</p>
-    <p class="fern">No Ferns Were Harmed<br>in the Making of This Glasshouse</p>
   </div>
 </header>
 
@@ -372,6 +371,7 @@
 </main>
 </div>
 <footer class="outside">
+    <p class="fern">No Ferns Were Harmed in the Making of This Glasshouse</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
   </footer>
@@ -592,11 +592,10 @@
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
     }
     function matchFern() {
-      var n = document.querySelector('.band h1'), f = document.querySelector('.band .fern'); if (!n || !f) return;
+      var n = document.querySelector('.window'), f = document.querySelector('footer .fern'); if (!n || !f) return;
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
-      f.style.fontSize = '12px'; var target = w(n);
+      f.style.fontSize = '12px'; var target = n.getBoundingClientRect().width - 8;
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
-      var bi = document.querySelector('.band-inner'); if (bi) bi.style.setProperty('--fern-room', (f.offsetHeight + 14) + 'px');   /* room for the two lines */
     }
     matchFern(); window.addEventListener('resize', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
     matchRole(); window.addEventListener('resize', matchRole);
