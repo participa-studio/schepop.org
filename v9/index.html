@@ -314,6 +314,9 @@
   /* v9: the bars between buttons are thinner than the other glazing bars */
   section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
   ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
+  /* trial: in the Work group only, the bars between buttons are 1px (Ocean and Personal keep 2px) */
+  section.group[aria-labelledby="h-work"] li:not(:last-child) a.row { border-bottom-width: 1px; }
+  section.group[aria-labelledby="h-work"] ul li + li a.row { border-top-width: 1px; margin-top: -1px; }
 </style>
 </head>
 <body>
