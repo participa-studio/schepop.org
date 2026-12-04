@@ -461,13 +461,12 @@
       var el = sec.querySelector('.arches');
       if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
       /* v7: a single quarter circle in the top-left corner of each title pane */
-      /* an arc of a true circle in each top corner: tangent to the bar above, and leaving the post visibly at half the pane's height.
-         Radius = the pane's height. The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
-      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H, cy = R - k;
-      var cx = Math.sqrt(R * R - Math.pow(cy - H / 2, 2));                 /* circle meets the post's inner edge at half height */
-      var sx = -t, sy = cy - Math.sqrt(R * R - Math.pow(sx - cx, 2));     /* start a little inside the post */
-      var L = 'M' + sx.toFixed(2) + ' ' + sy.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + cx.toFixed(2) + ' ' + (-k) + ' H' + (cx + 2).toFixed(2);
-      var Rt = 'M' + (W - sx).toFixed(2) + ' ' + sy.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - cx).toFixed(2) + ' ' + (-k) + ' H' + (W - cx - 2).toFixed(2);
+      /* a quarter of a circle whose diameter is the pane's full height, as Victorian glazing would draw it:
+         the circle would touch the bar above, the bar below and the post. The quarter runs from the post at half height up into the bar above.
+         The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H / 2 + k, c = R - k;   /* centre at (c, c) */
+      var L = 'M' + (-k) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + c.toFixed(2) + ' ' + (-k);
+      var Rt = 'M' + (W + k).toFixed(2) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - c).toFixed(2) + ' ' + (-k);
       el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
     }
     function shade(sec, h, above, f) {
