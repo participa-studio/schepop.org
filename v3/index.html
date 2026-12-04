@@ -205,8 +205,6 @@
   .window::before, .window::after { display: none; }
   /* v3: the name and the line under it in the aged gold of the titles */
   .band h1, .band .role { color: #B39A62; }
-  /* the longer name scales to fit the name card */
-  .band h1 { font-size: min(40px, calc((min(100vw, 28rem) - 72px) / 10)); }
   /* v3: the lines between buttons are 2px; the bars at the top and bottom of each block keep the frame thickness */
   section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
   ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
@@ -232,7 +230,7 @@
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
-    <h1 id="name">Bernardo van de Schepop</h1>
+    <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem, NL</p>
   </div>
 </header>
