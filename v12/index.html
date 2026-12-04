@@ -181,6 +181,12 @@
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
   header.band h1 { color: #B39A62; }   /* the name in the aged gold of v6 */
   .icon { color: #B39A62; }   /* the icons in the same aged gold */
+  /* the greenhouse top of v6, drawn as a thin wireframe: a large arch from the top of the portrait, the name card's arched top,
+     four rays between them, and glass in the fanlight. Every line is the same thin outline as the pills */
+  header.band { border-radius: 50% 50% 30px 30px / 70px 70px 30px 30px; }
+  .gh { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .gh-fan { position: absolute; inset: 0; background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: var(--fan-clip, inset(100%)); }
+  .gh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, 0.40); stroke-width: 1px; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -196,6 +202,7 @@
 </svg>
 
 
+<div class="gh" aria-hidden="true"><div class="gh-fan"></div><svg class="gh-lines"></svg></div>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
@@ -435,6 +442,42 @@
     }
     centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+  })();
+</script>
+<script>
+  /* draws the wireframe greenhouse top around the name card; recalculated on load and resize */
+  (function () {
+    function draw() {
+      var g = document.querySelector('.gh'), b = document.querySelector('header.band'), p = b && b.querySelector('.portrait'); if (!g || !p) return;
+      var br = b.getBoundingClientRect(), pr = p.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+      var top = pr.top + sy - 1, left = br.left + sx, W = br.width, H = (br.top + sy + 70) - top + 1;
+      g.style.left = left + 'px'; g.style.top = top + 'px'; g.style.width = W + 'px'; g.style.height = H + 'px';
+      var base = br.top + sy + 70 - top, cx = W / 2;
+      var arx = W / 2 - 0.5, ary = base - (pr.top + sy - top) - 0.5;          /* large arch: from the top of the portrait down to where the card's sides turn straight */
+      var crx = W / 2 - 0.5, cry = 70 - 0.5;                                  /* the name card's arched top */
+      var pcx = pr.left + sx - left + pr.width / 2, pcy = pr.top + sy - top + pr.height / 2, pR = pr.width / 2 - 0.5;
+      var out = '<path d="M0.5 ' + base.toFixed(1) + ' A' + arx.toFixed(1) + ' ' + ary.toFixed(1) + ' 0 0 1 ' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + '"/>';
+      function onCard(x, y) { var u = (x - cx) / crx, v = (y - base) / cry; return u * u + v * v; }
+      var best = null, err = 1e9;
+      for (var a = 0; a <= Math.PI / 2; a += 0.002) { var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a); var e = Math.abs(onCard(x, y) - 1); if (y < base && e < err) { err = e; best = [x, y]; } }
+      if (best) {
+        [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
+          [24, 58].forEach(function (deg) {
+            var t = deg * Math.PI / 180, dx = Math.cos(t) * side[0], dy = -Math.sin(t), x = side[1], y = best[1];
+            for (var k = 0; k < 3000; k++) { x += dx * 0.5; y += dy * 0.5; var u = (x - cx) / arx, v = (y - base) / ary; if (u * u + v * v >= 1) break; }
+            out += '<line x1="' + side[1].toFixed(1) + '" y1="' + best[1].toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+          });
+        });
+      }
+      g.querySelector('.gh-lines').innerHTML = out;
+      /* fanlight glass: inside the large arch, outside the card's arched top */
+      var pts = [], N = 60;
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((cx + arx * Math.cos(th)).toFixed(1) + 'px ' + (base - ary * Math.sin(th)).toFixed(1) + 'px'); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((cx + crx * Math.cos(th2)).toFixed(1) + 'px ' + (base - cry * Math.sin(th2)).toFixed(1) + 'px'); }
+      g.querySelector('.gh-fan').style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
+    }
+    draw(); window.addEventListener('load', draw); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   })();
 </script>
 </body>
