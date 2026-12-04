@@ -13,7 +13,7 @@
 <link rel="me" href="https://mastodon.social/@schepop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
@@ -38,34 +38,27 @@
   }
   /* reaches well past the top and bottom of the screen, so the photo also fills the areas behind the phone status bar and browser bar */
   .sea { position: fixed; left: 0; right: 0; top: -30vh; height: 160vh; z-index: -1; background: var(--deep); }
-  .slide, .band-bg i { position: absolute; inset: 0; background: center / cover no-repeat; }
-  .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/canopy-1200.jpg"); }
-  .band-bg .b1 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/canopy-blur.jpg"); }
-  .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/palms-1200.jpg"); }
-  .band-bg .b2 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/palms-blur.jpg"); }
-  .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/fern-1200.jpg"); }
-  .band-bg .b3 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/fern-blur.jpg"); }
-  .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/leaf-1200.jpg"); }
-  .band-bg .b4 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/leaf-blur.jpg"); }
-  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/rae-1200.jpg"); }
-  .band-bg .b5 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/rae-blur.jpg"); }
-  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("v1/images/glasshouse-1200.jpg"); }
-  .band-bg .b6 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("v1/images/glasshouse-blur.jpg"); }
-  .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("v1/images/plants-1200.jpg"); }
-  .band-bg .b7 { background-image: linear-gradient(rgba(18,26,40,0.55), rgba(18,26,40,0.55)), url("v1/images/plants-blur.jpg"); }
+  .slide { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy-1200.jpg"); }
+  .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms-1200.jpg"); }
+  .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/fern-1200.jpg"); }
+  .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/leaf-1200.jpg"); }
+  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/rae-1200.jpg"); }
+  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/glasshouse-1200.jpg"); }
+  .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants-1200.jpg"); }
   @media (min-width: 900px) {
-    .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/canopy.jpg"); }
-    .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/palms.jpg"); }
-    .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/fern.jpg"); }
-    .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/leaf.jpg"); }
-    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/rae.jpg"); }
-    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("v1/images/glasshouse.jpg"); }
-    .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("v1/images/plants.jpg"); }
+    .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy.jpg"); }
+    .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms.jpg"); }
+    .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/fern.jpg"); }
+    .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/leaf.jpg"); }
+    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/rae.jpg"); }
+    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/glasshouse.jpg"); }
+    .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants.jpg"); }
   }
   /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
-  .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
-  .slide.on, .band-bg i.on { opacity: 1; }
-  html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
+  .slide { opacity: 0; transition: opacity 3s ease-in-out; }
+  .slide.on { opacity: 1; }
+  html:not(.js) .slide-1 { opacity: 1; }
 
   main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
 
@@ -84,7 +77,7 @@
   .portrait {
     position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
     width: 148px; height: 148px; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.40); object-fit: cover; display: block;   /* same thin outline as the name card and the pills */
+    border: 1px solid var(--pill-edge);   /* same thin outline as the buttons and the name card */ object-fit: cover; display: block;
     background: var(--deep);
   }
 
@@ -93,14 +86,13 @@
     position: relative; isolation: isolate;
     width: calc(100% - 32px); max-width: calc(28rem - 32px);
     margin: 158px auto 0;
-    background: var(--deep);
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
     border: 1px solid rgba(255, 255, 255, 0.40);
     border-radius: 30px;
     text-align: center;
   }
-  .band-bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
   .band-inner { margin: 0 auto; padding: 0 20px 30px; }
-  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 45px; }   /* 50 px between the portrait and the top of the name */
+  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
   h1, h2 {
     font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
     margin: 0; letter-spacing: -0.01em;
@@ -108,7 +100,7 @@
   h1 { font-size: clamp(32px, 8.6vw, 40px); line-height: 1.1; white-space: nowrap; }
   h2 { font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
 
-  .role { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+  .role { margin: 12px 0 0; color: var(--soft); font-size: 15px; }
   .handle { display: inline-block; margin-top: 14px; color: var(--ink); font-size: 15px; text-decoration: none; }
   .handle:hover, .handle:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
 
@@ -121,12 +113,15 @@
   section.group + .dots { margin-top: 30px; }
   .panel + .dots { margin-top: 30px; }
   section.group h2 { text-align: center; margin-bottom: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
-  /* section titles: a clean grotesque, all capitals, widely spaced */
+  /* section titles in Ballet, a flowing calligraphic script */
   section.group h2 {
-    font-family: "Inter", system-ui, sans-serif; font-style: normal; font-weight: 600;
-    font-size: 16px; line-height: 1; letter-spacing: 0.42em; text-transform: uppercase;   /* small capitals with a dot between letters; a script below spreads each title across the width of the pills */
-    padding-left: 0;                      /* balances the spacing after the last letter, so the word sits centred */
-    margin: 0 0 6px; text-shadow: 0 1px 10px rgba(0,0,0,.5);   /* close to its first link, so the title clearly belongs to its group */
+    font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
+    /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
+       (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
+    font-size: calc(min(100vw, 28rem) * 0.214);   /* 92 px on a 430 px phone, the same on every version */ line-height: 1;
+    position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
+    margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
+    text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
   }
   section.group ul { position: relative; z-index: 1; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -136,7 +131,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 22px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--deep);
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
     border: 1px solid var(--pill-edge);
     border-radius: 999px;
   }
@@ -160,12 +155,28 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
+  header.band img.portrait { margin-bottom: 45px !important; }   /* 50 px between the portrait and the top of the name */
+  header.band .role { margin-top: 4px !important; }
+  header.band .band-inner { padding-bottom: 30px !important; }
+  header.band { margin-top: 158px !important; }   /* the portrait starts 41 px from the top, as on the live page */
+  /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
+  header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
   /* photos are fetched only for the slide on screen (.on) and the one fading in or out (.go) */
   html.js .slide:not(.on):not(.go), html.js .band-bg i:not(.on):not(.go) { background-image: none !important; }
+  /* spacing taken from the live page: the name at the live size, and more room above the portrait */
+  header.band h1 { font-size: clamp(32px, 8.6vw, 40px) !important; }
+  /* the line under the name exactly as on the live page: Inter, 15 px, its own width */
+  header.band .role { font-family: "Inter", system-ui, sans-serif !important; font-style: normal !important; font-size: 15px !important; white-space: nowrap; }
   /* a very dark green vignette over the photo, under everything else: clear in the middle, deepening towards the edges.
      Multiply, so it deepens the photo's own colours rather than covering them in black */
   .sea::after { content: ""; position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
     background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(140,165,145,0.40) 0%, rgba(105,135,110,0.55) 35%, rgba(40,70,48,0.85) 75%, rgba(14,36,22,0.95) 100%); }   /* reaches into the centre too, for more contrast behind the titles */
+  /* icons and text start at the same place on every version: icon 26 px inside the window edge */
+  section.group a.row { padding-left: 25px !important; padding-right: 25px !important; }
+  /* hover, the same on every version: the pane stays still and its glass brightens a little */
+  a.row:hover, a.row:focus-visible { transform: none !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -175,16 +186,15 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.6 1-2.8 2.5-2.8s2.5 1.1 2.5 2.8V17"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 
 
 <header class="band" aria-labelledby="name">
-  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
   <div class="band-inner">
-    <img class="portrait" src="v1/images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
+    <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem, NL</p>
   </div>
@@ -193,48 +203,39 @@
 <main>
   <div class="pair">
   <section class="group" aria-labelledby="h-work">
-    <h2 id="h-work" aria-label="Work">W·O·R·K</h2>
+    <h2 id="h-work">Work</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
       <li><a class="row" href="https://www.linkedin.com/in/schepop/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-in"/></svg></span>
         <span class="text"><span class="label">LinkedIn</span><span class="meta">Professional profile · in/schepop</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
     </ul>
   </section>
 
   <section class="group" aria-labelledby="h-ocean">
-    <h2 id="h-ocean" aria-label="Ocean">O·C·E·A·N</h2>
+    <h2 id="h-ocean">Ocean</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
@@ -242,18 +243,15 @@
   </div>
 
   <section class="group" aria-labelledby="h-personal">
-    <h2 id="h-personal" aria-label="Personal">P·E·R·S·O·N·A·L</h2>
+    <h2 id="h-personal">Personal</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
@@ -371,20 +369,68 @@
         h.style.marginBottom = (3 - gap) + 'px';
       });
     }
-    /* spread each title evenly across the width of a pill, inside its rounded ends */
-    function spread() {
-      var pill = document.querySelector('a.row'); if (!pill) return;
-      var target = pill.getBoundingClientRect().width - 56;
-      document.querySelectorAll('section.group h2').forEach(function (h) {
-        var t = h.textContent, n = t.length;
-        h.style.letterSpacing = '0px'; h.style.paddingLeft = '0px';
-        var r = document.createRange(); r.selectNodeContents(h); var w = r.getBoundingClientRect().width;
-        var ls = Math.max(0, Math.min((target - w) / (n - 1), 0.75 * parseFloat(getComputedStyle(h).fontSize)));   /* spread, but never wider than about two letter-widths between a letter and its dot */
-        h.style.letterSpacing = ls + 'px'; h.style.paddingLeft = ls + 'px';   /* the last letter also carries spacing; this keeps the word centred */
+    place();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place);
+  })();
+</script>
+<script>
+  /* 30 px between the block above and the top of each title's lettering, the same for every title */
+  (function () {
+    var busy = false;
+    function gap30() {
+      if (busy) return; busy = true;
+      var c = document.createElement('canvas').getContext('2d');
+      var first = document.querySelector('.band') || document.querySelector('.panel');
+      [].slice.call(document.querySelectorAll('section.group')).forEach(function (sec) {
+        var h = sec.querySelector('h2:not(.shade)'), ul = sec.querySelector('ul'); if (!h || !ul) return;
+        sec.style.marginTop = '0px';
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var a = c.measureText(h.textContent).actualBoundingBoxAscent;
+        var probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        h.appendChild(probe); var inkTop = probe.getBoundingClientRect().top - a; h.removeChild(probe);
+        var myTop = ul.getBoundingClientRect().top, above = null;
+        [first].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
+          if (!el) return; var bt = el.getBoundingClientRect().bottom;
+          if (bt < myTop - 1 && (above === null || bt > above)) above = bt;
+        });
+        if (above !== null) sec.style.marginTop = (above - inkTop + 30) + 'px';
+      });
+      busy = false;
+      if (window.__posts) window.__posts();
+    }
+    gap30(); window.addEventListener('load', gap30); window.addEventListener('resize', gap30);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(gap30);
+  })();
+</script>
+<script>
+  /* the line under the name is set to exactly the width of the name, as one block */
+  (function () {
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole); window.addEventListener('load', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
+  })();
+</script>
+<script>
+  /* centre each title by its ink, not its letter box, so a swash does not pull the word off centre (as on the other versions) */
+  (function () {
+    function centre() {
+      var c = document.createElement('canvas').getContext('2d');
+      [].slice.call(document.querySelectorAll('section.group h2:not(.shade)')).forEach(function (h) {
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var m = c.measureText(h.textContent);
+        h.style.transform = 'translateX(' + (m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) + 'px)';
       });
     }
-    spread(); window.addEventListener('resize', spread); window.addEventListener('load', spread);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(spread);
+    centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
   })();
 </script>
 </body>
