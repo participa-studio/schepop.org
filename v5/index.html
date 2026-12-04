@@ -22,13 +22,10 @@
     --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
     --fog-blur: 14px;
     /* Glass of the name card and the pills: adjust these */
-    --glass-blur: 8px;                          /* how frosted: 4px nearly clear, 8px light glass, 18px milky */
-    --glass-tint: rgba(18, 26, 40, 0.40);       /* dark-blue glass; last number = darkness (0.55 was the old, heavy look) */
-    --glass-saturation: 1.4;                    /* colour of the photo through the glass: 1 = same, higher = livelier */
+    --glass-blur: 18px;                         /* how frosted (v1 used 18px) */
+    --glass-tint: rgba(18, 26, 40, 0.55);       /* dark-blue glass, as in v1; last number = darkness */
+    --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
-    --flute-width: 8px;                        /* fluted (reeded) glass: width of each vertical rib */
-    --flute-light: 0.05;                        /* how bright the lit side of each rib is */
-    --flute-shade: 0.08;                        /* how dark the shaded side of each rib is */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --frame: 6px;                                   /* thickness of the steel window frames */
     --rust-black: #121212;                          /* steel black (name kept for the existing rules) */
@@ -75,6 +72,13 @@
   .window::before { left: 0; }
   .window::after { right: 0; }
   .window > * { position: relative; z-index: 1; }
+  /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
+  .window > .fan {
+    position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    clip-path: var(--fan-clip, inset(100%));
+  }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
   .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
@@ -112,7 +116,7 @@
     position: relative; isolation: isolate;
     width: 100%;
     margin: 120px 0 0;
-    background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
+    background: var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--rust-black);
@@ -170,22 +174,11 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 16px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
+    background: var(--glass-tint);
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--pill-edge);
     border-radius: 3px;
-  }
-  /* fluted glass (vidro canelado): fine vertical ribs, each with a lit side and a shaded side, like old shop windows */
-  .band::before, a.row::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-    background: repeating-linear-gradient(90deg,
-      rgba(255,255,255,0) 0,
-      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
-      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
-      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
-      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
-      rgba(0,0,0,0) var(--flute-width));
   }
   /* a run of windows: neighbouring frames share one steel bar */
   ul li + li a.row { margin-top: calc(var(--frame) * -1); }
@@ -229,6 +222,7 @@
 
 <div class="window">
 <div class="arch" aria-hidden="true"></div>
+<div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
@@ -483,6 +477,11 @@
         });
       });
       svg.innerHTML = out;
+      /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
+      var pts = [], N = 48, ix = arx - f / 2, iy = ary - f / 2, bx = brx + f / 2, by = bry + f / 2;
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
+      var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
     }
     window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
