@@ -476,7 +476,7 @@
         var m = ink(h.textContent, size);
         /* centre the ink, not the letter box, so a swash does not push the word off centre */
         var shift = m.adv / 2 - (m.r - m.l) / 2;
-        h.style.transform = 'translateX(' + (shift) + 'px)' + (h.textContent === 'Work' ? ' translateY(-3px)' : '');   /* Work: lifted 3px, so it rests just above the bar below and runs into the bar above */
+        h.style.transform = 'translateX(' + (shift) + 'px)';
         /* baseline 3 px above the first window */
         var probe = document.createElement('span');
         probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
@@ -485,7 +485,7 @@
         var gap = h.getBoundingClientRect().bottom - base;
         h.removeChild(probe);
         /* "Work" sits right on the bar below and its k reaches the bar above, so the word meets the frame top and bottom */
-        var isWork = h.textContent === 'Work', lift = isWork ? 0 : 3;
+        var isWork = h.textContent === 'Work', lift = isWork ? -2 : 3;   /* Work's baseline sinks 2px into the bar below, so the k meets both bars */
         h.style.marginBottom = (lift - gap) + 'px';
         /* the tallest stroke touches the steel bar above */
         /* the steel bar above: the bottom of the name card or of the previous run of windows */
