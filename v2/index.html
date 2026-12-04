@@ -166,8 +166,8 @@
   #credit.out { opacity: 0; }
   /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
   header.band img.portrait { margin-bottom: 20px !important; }
-  header.band .role { margin-top: 9px !important; }
-  header.band .band-inner { padding-bottom: 28.7px !important; }
+  header.band .role { margin-top: 12px !important; }
+  header.band .band-inner { padding-bottom: 30px !important; }
   header.band { margin-top: 158px !important; }   /* the portrait starts 41 px from the top, as on the live page */
   /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
   header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
@@ -175,6 +175,8 @@
   html:not(.js) .sea .layer.on { background-image:linear-gradient(rgba(12,18,30,.3),rgba(12,18,30,.3)),url(images/canopy-1200.jpg); }
   /* spacing taken from the live page: the name at the live size, and more room above the portrait */
   header.band h1 { font-size: clamp(32px, 8.6vw, 40px) !important; }
+  /* the line under the name exactly as on the live page: Inter, 15 px, its own width */
+  header.band .role { font-family: "Inter", system-ui, sans-serif !important; font-style: normal !important; font-size: 15px !important; white-space: nowrap; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -194,7 +196,7 @@
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
-    <p class="role">Designer, maker and sailor · Haarlem</p>
+    <p class="role">Designer, maker and sailor · Haarlem, NL</p>
   </div>
 </header>
 
