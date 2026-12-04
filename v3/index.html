@@ -158,14 +158,8 @@
     text-shadow: none;
   }
   section.group ul { position: relative; z-index: 1; }
-  /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
+  /* no glass behind the titles: the photo shows through between the bars */
   section.group { position: relative; }
-  section.group::before {
-    content: ""; position: absolute; z-index: 0; pointer-events: none;
-    left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--glass-tint);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .text { flex: 1 1 auto; }
@@ -182,10 +176,7 @@
   }
   /* a run of windows: neighbouring frames share one steel bar */
   ul li + li a.row { margin-top: calc(var(--frame) * -1); }
-  /* basculante: on hover a window tilts open from its bottom hinge */
-  a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
-  a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
-  @media (prefers-reduced-motion: reduce) { a.row:hover, a.row:focus-visible { transform: none; } }
+  /* on hover the glass only changes shade; nothing moves */
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
   a.row:focus-visible { outline: none; }
