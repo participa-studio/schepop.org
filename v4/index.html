@@ -158,7 +158,7 @@
     font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
     /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
        (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
-    font-size: calc((min(100vw, 28rem) - 32px - 62px) / 3.91); line-height: 1;
+    font-size: calc(min(100vw, 28rem) * 0.214);   /* 92 px on a 430 px phone, the same on every version */ line-height: 1;
     position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
     margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
     color: #FFFFFF;
