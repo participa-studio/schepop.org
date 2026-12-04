@@ -165,7 +165,10 @@
   /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
   header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
   header.band h1 { font-size: min(44px, calc((min(100vw, 28rem) - 76px) / 8.3)); }   /* the name at the same size as on v5 to v10 */
+  /* photos are fetched only for the slide on screen (.on) and the one fading in or out (.go) */
+  html.js .slide:not(.on):not(.go), html.js .band-bg i:not(.on):not(.go) { background-image: none !important; }
 </style>
+<script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino"></div><div class="slide slide-2" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U"></div><div class="slide slide-3" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE"></div><div class="slide slide-4" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q"></div><div class="slide slide-5" data-group="forest" data-credit="sydney Rae" data-url="https://unsplash.com/photos/closeup-photo-of-green-leafed-plants-wf6hq1VDMTo"></div><div class="slide slide-6" data-group="forest" data-credit="Giovanna Oliveira Silva" data-url="https://unsplash.com/photos/green-palm-tree-inside-greenhouse-JvY1LlITBRA"></div><div class="slide slide-7" data-group="forest" data-credit="Jay Patel" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-plants-fIcR7y0f2GE"></div></div>
@@ -272,22 +275,38 @@
       }
       return bag.shift();
     }
+    /* only the photo on screen, and the one fading in, carry a background image: the others are never fetched.
+       The next photo is loaded first, then faded in; the old one keeps its image until its fade has finished. */
+    function src(el) { var m = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/); return m ? m[1] : null; }
+    function members(i) { var out = [slides[i]]; for (var x = 0; x < bands.length; x++) if (x % n === i) out.push(bands[x]); return out; }
     function show(i, instant) {
-      [slides, bands].forEach(function (list) {
-        for (var x = 0; x < list.length; x++) {
-          if (instant) list[x].style.transition = 'none';
-          list[x].classList.toggle('on', (list === bands ? x % n : x) === i);
+      var prev = cur, incoming = members(i);
+      incoming.forEach(function (e) { e.classList.add('go'); });
+      var urls = []; [incoming[0], incoming[1]].forEach(function (e) { var u = e && src(e); if (u && urls.indexOf(u) < 0) urls.push(u); });
+      var left = urls.length;
+      function swap() {
+        var outgoing = prev >= 0 && prev !== i ? members(prev) : [];
+        outgoing.forEach(function (e) { e.classList.add('go'); });
+        [slides, bands].forEach(function (list) {
+          for (var x = 0; x < list.length; x++) {
+            if (instant) list[x].style.transition = 'none';
+            list[x].classList.toggle('on', (list === bands ? x % n : x) === i);
+          }
+        });
+        incoming.forEach(function (e) { e.classList.remove('go'); });
+        setTimeout(function () { outgoing.forEach(function (e) { if (!e.classList.contains('on')) e.classList.remove('go'); }); }, 3500);
+        if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () {
+          [slides, bands].forEach(function (list) { for (var x = 0; x < list.length; x++) list[x].style.transition = ''; });
+        }); });
+        cur = i;
+        var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
+        if (link) {
+          var set = function () { link.textContent = slides[i].dataset.credit; link.href = slides[i].dataset.url; credit.classList.remove('out'); };
+          if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
         }
-      });
-      if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () {
-        [slides, bands].forEach(function (list) { for (var x = 0; x < list.length; x++) list[x].style.transition = ''; });
-      }); });
-      cur = i;
-      var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
-      if (link) {
-        var set = function () { link.textContent = slides[i].dataset.credit; link.href = slides[i].dataset.url; credit.classList.remove('out'); };
-        if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
       }
+      if (!left) { swap(); return; }
+      urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) swap(); }; im.src = u; });
     }
     function next(instant) {
       if (group === null) group = names[Math.floor(Math.random() * names.length)];
