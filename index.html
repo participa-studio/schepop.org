@@ -47,13 +47,22 @@
   .band-bg .b3 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/fern-blur.jpg"); }
   .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/leaf-1200.jpg"); }
   .band-bg .b4 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/leaf-blur.jpg"); }
+  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/rae-1200.jpg"); }
+  .band-bg .b5 { background-image: linear-gradient(rgba(18,26,40,0.45), rgba(18,26,40,0.45)), url("v1/images/rae-blur.jpg"); }
+  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("v1/images/glasshouse-1200.jpg"); }
+  .band-bg .b6 { background-image: linear-gradient(rgba(18,26,40,0.62), rgba(18,26,40,0.62)), url("v1/images/glasshouse-blur.jpg"); }
+  .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("v1/images/plants-1200.jpg"); }
+  .band-bg .b7 { background-image: linear-gradient(rgba(18,26,40,0.55), rgba(18,26,40,0.55)), url("v1/images/plants-blur.jpg"); }
   @media (min-width: 900px) {
     .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/canopy.jpg"); }
     .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/palms.jpg"); }
     .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/fern.jpg"); }
     .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/leaf.jpg"); }
+    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("v1/images/rae.jpg"); }
+    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("v1/images/glasshouse.jpg"); }
+    .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("v1/images/plants.jpg"); }
   }
-  /* 4 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
+  /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
   .slide, .band-bg i { opacity: 0; transition: opacity 3s ease-in-out; }
   .slide.on, .band-bg i.on { opacity: 1; }
   html:not(.js) .slide-1, html:not(.js) .band-bg .b1 { opacity: 1; }
@@ -157,7 +166,7 @@
 </style>
 </head>
 <body>
-<div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino"></div><div class="slide slide-2" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U"></div><div class="slide slide-3" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE"></div><div class="slide slide-4" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q"></div></div>
+<div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino"></div><div class="slide slide-2" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U"></div><div class="slide slide-3" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE"></div><div class="slide slide-4" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q"></div><div class="slide slide-5" data-group="forest" data-credit="sydney Rae" data-url="https://unsplash.com/photos/closeup-photo-of-green-leafed-plants-wf6hq1VDMTo"></div><div class="slide slide-6" data-group="forest" data-credit="Giovanna Oliveira Silva" data-url="https://unsplash.com/photos/green-palm-tree-inside-greenhouse-JvY1LlITBRA"></div><div class="slide slide-7" data-group="forest" data-credit="Jay Patel" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-plants-fIcR7y0f2GE"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
   <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
@@ -168,7 +177,7 @@
 
 
 <header class="band" aria-labelledby="name">
-  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
   <div class="band-inner">
     <img class="portrait" src="v1/images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
@@ -182,19 +191,19 @@
     <h2 id="h-work">Work</h2>
     <ul>
       <li><a class="row" href="https://participa.design/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
     </ul>
@@ -204,19 +213,19 @@
     <h2 id="h-ocean">Ocean</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
       <li><a class="row" href="https://redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
@@ -227,15 +236,15 @@
     <h2 id="h-personal">Personal</h2>
     <ul>
       <li><a class="row" href="https://www.instagram.com/be.long.forest/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
-        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="band-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div>
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
