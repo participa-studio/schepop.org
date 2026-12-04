@@ -349,5 +349,34 @@
     window.addEventListener('resize', place);
   })();
 </script>
+<script>
+  /* 30 px between the block above and the top of each title's lettering, the same for every title */
+  (function () {
+    var busy = false;
+    function gap30() {
+      if (busy) return; busy = true;
+      var c = document.createElement('canvas').getContext('2d');
+      var first = document.querySelector('.band') || document.querySelector('.panel');
+      [].slice.call(document.querySelectorAll('section.group')).forEach(function (sec) {
+        var h = sec.querySelector('h2:not(.shade)'), ul = sec.querySelector('ul'); if (!h || !ul) return;
+        sec.style.marginTop = '0px';
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var a = c.measureText(h.textContent).actualBoundingBoxAscent;
+        var probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        h.appendChild(probe); var inkTop = probe.getBoundingClientRect().top - a; h.removeChild(probe);
+        var myTop = ul.getBoundingClientRect().top, above = null;
+        [first].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
+          if (!el) return; var bt = el.getBoundingClientRect().bottom;
+          if (bt < myTop - 1 && (above === null || bt > above)) above = bt;
+        });
+        if (above !== null) sec.style.marginTop = (above - inkTop + 30) + 'px';
+      });
+      busy = false;
+      if (window.__posts) window.__posts();
+    }
+    gap30(); window.addEventListener('load', gap30); window.addEventListener('resize', gap30);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(gap30);
+  })();
+</script>
 </body>
 </html>
