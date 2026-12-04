@@ -73,6 +73,19 @@
   .window::before { left: 0; }
   .window::after { right: 0; }
   .window > * { position: relative; z-index: 1; }
+  /* the fanlight panes: the same fluted glass as the windows, between the large arch and the name card's arch */
+  .window > .fan {
+    position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width)), var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    clip-path: var(--fan-clip, inset(100%));
+  }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
   .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
@@ -219,6 +232,7 @@
 
 <div class="window">
 <div class="arch" aria-hidden="true"></div>
+<div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
@@ -436,6 +450,11 @@
         });
       });
       svg.innerHTML = out;
+      /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
+      var pts = [], N = 48, ix = arx - f / 2, iy = ary - f / 2, bx = brx + f / 2, by = bry + f / 2;
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
+      var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
     }
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
