@@ -31,6 +31,7 @@
     /* frame thickness by role, heaviest first: the structure carries, the glazing bars only hold glass */
     --frame-main: 10px;                             /* structure: the two posts and the large arch */
     --frame-card: 6px;                              /* the name card's arch and the ring around the portrait */
+    --frame-group: 6px;                             /* bars that close a group: above and below each title */
     --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
     --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --rust-black: #C6C0B2;                          /* aged white paint on iron, greyed and stained by weather (name kept for the existing rules) */
@@ -125,7 +126,7 @@
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-card) solid var(--rust-black);
-    border-width: var(--frame-card) var(--frame-main) var(--frame-bar);   /* arched top as the card, sides as the posts, bottom as a glazing bar */
+    border-width: var(--frame-card) var(--frame-main) var(--frame-group);   /* arched top as the card, sides as the posts, bottom closes the group */
     border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
     text-align: center;
   }
@@ -189,6 +190,9 @@
   }
   /* a run of windows: neighbouring frames share one steel bar */
   ul li + li a.row { margin-top: calc(var(--frame-bar) * -1); }
+  /* each block of windows is closed top and bottom by a heavier bar, so the title sits between two of them */
+  section.group li:first-child a.row { border-top-width: var(--frame-group); }
+  section.group li:last-child a.row { border-bottom-width: var(--frame-group); }
   /* basculante: on hover a window tilts open from its bottom hinge */
   a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
   a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
