@@ -32,6 +32,7 @@
     --frame-main: 10px;                             /* structure: the two posts and the large arch */
     --frame-card: 6px;                              /* the name card's arch and the ring around the portrait */
     --frame-group: 6px;                             /* bars that close a group: above each title and below its last window */
+    --frame-fine: 1.5px;                            /* tracery: the small arcs above the titles */
     --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
     --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --rust-black: #C6C0B2;                          /* aged white paint on iron, greyed and stained by weather (name kept for the existing rules) */
@@ -167,7 +168,7 @@
   }
   section.group ul { position: relative; z-index: 1; }
   section.group .scallops { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); overflow: hidden; }
-  section.group .scallops svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
+  section.group .scallops svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-fine); }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
   section.group { position: relative; }
   section.group::before {
