@@ -171,21 +171,14 @@
     text-shadow: none;                         /* the shade is drawn by a copy below (h2.shade), so it falls on the glass only */
   }
   section.group ul { position: relative; z-index: 1; }
+  section.group .arches { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: hidden; }
+  section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
   /* the title's 3px drop shade: a copy of the title with see-through letters, cut to the glass only,
      so the shade falls on the panes but never on the bars, and the letters merge into the frame */
   section.group h2.shade { position: absolute; margin: 0; color: transparent; text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40); z-index: 2; pointer-events: none; }
   section.group h2:not(.shade) { z-index: 3; }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
   section.group { position: relative; }
-  /* the two upper corners of each title pane are filled by the frame with a quarter-round, an inner arc as on old glazing */
-  section.group::after {
-    content: ""; position: absolute; z-index: 1; pointer-events: none;
-    --r: 18px;
-    left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--r);
-    background:
-      radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.5px), var(--rust-black) var(--r)) left top / var(--r) var(--r) no-repeat,
-      radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), var(--rust-black) var(--r)) right top / var(--r) var(--r) no-repeat;
-  }
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
@@ -456,10 +449,21 @@
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
+          arches(sec, inner, ut - above);
           shade(sec, h, above, f);
         }
       });
       if (window.__posts) window.__posts();
+    }
+    /* two crossing arcs in each title pane, as in old greenhouse glazing: the left one rises from the bottom-left corner
+       and curves over to the top right; the right one mirrors it. They cross just under the top bar, in the middle. */
+    function arches(sec, W, H) {
+      var el = sec.querySelector('.arches');
+      if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
+      var cx = W * 0.7, ry = H * 0.92, y = H - ry * Math.sqrt(Math.max(0, 1 - Math.pow((W - cx) / cx, 2)));
+      var a = 'M0 ' + H + ' A' + cx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + W.toFixed(1) + ' ' + y.toFixed(1);
+      var b = 'M' + W.toFixed(1) + ' ' + H + ' A' + cx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 0 0 ' + y.toFixed(1);
+      el.innerHTML = '<svg width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + a + '"/><path d="' + b + '"/></svg>';
     }
     function shade(sec, h, above, f) {
       var c = sec.querySelector('h2.shade');
