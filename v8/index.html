@@ -577,7 +577,7 @@
         if (y < bcy && e < bestErr) { bestErr = e; best = [x, y]; }
       }
       if (!best) return;
-      var out = '';
+      var out = '', ends = [];
       [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
         var sx = side[1], sy = best[1], dir = side[0];
         [24, 58].forEach(function (deg) {
@@ -587,13 +587,29 @@
             var u = (x - acx) / arx, v = (y - acy) / ary;
             if (u * u + v * v >= 1 || y >= acy) { ex = x; ey = y; break; }
           }
+          if (dir === 1) ends.push([ex, ey]);
           out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/>';
         });
       });
       svg.innerHTML = out;
       /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
       var pts = [], N = 48, ix = arx - fm / 2, iy = ary - fm / 2, bx = brx + fm / 2, by = bry + fc / 2;
-      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
+      /* v8: a chip of glass is missing from the middle pane on the right, against the arch; the plants show through */
+      var angs = ends.map(function (e) { return Math.atan2((acy - e[1]) / iy, (e[0] - acx) / ix); });
+      var chip = angs.length === 2 ? (angs[0] + angs[1]) / 2 : null;
+      var ths = []; for (var i = 0; i <= N; i++) ths.push(Math.PI - Math.PI * i / N);
+      if (chip !== null) ths = ths.filter(function (a) { return Math.abs(a - chip) > 0.075; });
+      ths.forEach(function (th) {
+        if (chip !== null && th < chip && !ths.done) {
+          ths.done = true;
+          /* the break: in from the arch at one side, a jagged edge, and back out to the arch */
+          [[chip + 0.07, 0], [chip + 0.03, 9], [chip + 0.005, 14], [chip - 0.025, 8], [chip - 0.045, 11], [chip - 0.07, 0]].forEach(function (q) {
+            var rx = ix - q[1], ry = iy - q[1];
+            pts.push((acx + rx * Math.cos(q[0])).toFixed(1) + 'px ' + (acy - ry * Math.sin(q[0]) + 400).toFixed(1) + 'px');
+          });
+        }
+        pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px');
+      });
       for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
       var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
     }
