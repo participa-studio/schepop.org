@@ -185,8 +185,12 @@
      four rays between them, and glass in the fanlight. Every line is the same thin outline as the pills */
   header.band { border-radius: 50% 50% 30px 30px / 70px 70px 30px 30px; }
   .gh { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .gh-fan { z-index: 0; }                 /* the fanlight glass sits behind the portrait */
+  .gh-lines { z-index: 2; }               /* the lines sit above the name card, so they stay sharp */
   .gh-fan { position: absolute; inset: 0; background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: var(--fan-clip, inset(100%)); }
   .gh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, 0.40); stroke-width: 1px; }
+  .gh-lines .gold { stroke: #B39A62; }   /* the inner line of the double frame */
+  .gh-fan { bottom: auto; height: var(--fan-h, 0px); }
   section.group h2:not(.shade) { color: #B39A62; }   /* the titles in the same aged gold as the name and icons */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
@@ -451,7 +455,7 @@
     function draw() {
       var g = document.querySelector('.gh'), b = document.querySelector('header.band'), p = b && b.querySelector('.portrait'); if (!g || !p) return;
       var br = b.getBoundingClientRect(), pr = p.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
-      var top = pr.top + sy - 1, left = br.left + sx, W = br.width, H = (br.top + sy + 70) - top + 1;
+      var top = pr.top + sy - 1, left = br.left + sx, W = br.width, H = br.bottom + sy - top;   /* down to the bottom of the name card, for the inner gold line */
       g.style.left = left + 'px'; g.style.top = top + 'px'; g.style.width = W + 'px'; g.style.height = H + 'px';
       var base = br.top + sy + 70 - top, cx = W / 2;
       var arx = W / 2 - 0.5, ary = base - (pr.top + sy - top) - 0.5;          /* large arch: from the top of the portrait down to where the card's sides turn straight */
@@ -470,7 +474,13 @@
           });
         });
       }
+      /* the double frame: a thin gold line 4 px inside the outer line, round the arch, down the sides and along the bottom */
+      var d = 4, Hb = H - 0.5, r = 30 - d;
+      out += '<path class="gold" d="M' + (d + 0.5) + ' ' + base.toFixed(1) + ' A' + (arx - d).toFixed(1) + ' ' + (ary - d).toFixed(1) + ' 0 0 1 ' + (W - d - 0.5).toFixed(1) + ' ' + base.toFixed(1) +
+        ' L' + (W - d - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - 30).toFixed(1) + ' ' + (Hb - d).toFixed(1) +
+        ' L30 ' + (Hb - d).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (d + 0.5) + ' ' + (Hb - 30).toFixed(1) + ' Z"/>';
       g.querySelector('.gh-lines').innerHTML = out;
+      g.querySelector('.gh-fan').style.setProperty('--fan-h', (base + 1) + 'px');
       /* fanlight glass: inside the large arch, outside the card's arched top */
       var pts = [], N = 60;
       for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((cx + arx * Math.cos(th)).toFixed(1) + 'px ' + (base - ary * Math.sin(th)).toFixed(1) + 'px'); }
