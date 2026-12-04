@@ -351,7 +351,7 @@
         var t = h.textContent, n = t.length;
         h.style.letterSpacing = '0px'; h.style.paddingLeft = '0px';
         var r = document.createRange(); r.selectNodeContents(h); var w = r.getBoundingClientRect().width;
-        var ls = Math.max(0, (target - w) / (n - 1));
+        var ls = Math.max(0, Math.min((target - w) / (n - 1), 0.75 * parseFloat(getComputedStyle(h).fontSize)));   /* spread, but never wider than about two letter-widths between a letter and its dot */
         h.style.letterSpacing = ls + 'px'; h.style.paddingLeft = ls + 'px';   /* the last letter also carries spacing; this keeps the word centred */
       });
     }
