@@ -205,6 +205,12 @@
   header.band { border-color: #FFFFFF; }
   /* the band between the portrait's white ring and its gold ring is opaque, so nothing shows through it */
   header.band img.portrait { background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, #18211F 70px); }
+  /* the card's outline is drawn by the wireframe: solid white outside, gold inside, and the arched top only between the gold lines */
+  header.band { border-color: transparent !important; }
+  /* the construction lines (rays and the card's arched top) back to the see-through white of the pills; they no longer cross other lines */
+  .gh-lines { stroke: rgba(255, 255, 255, 0.40); }
+  .gh-lines .outer { stroke: #FFFFFF; }
+  .gh-lines .gold { stroke: #B39A62; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -482,13 +488,16 @@
         [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
           [24, 58].forEach(function (deg) {
             var t = deg * Math.PI / 180, dx = Math.cos(t) * side[0], dy = -Math.sin(t), x = side[1], y = best[1];
-            for (var k = 0; k < 3000; k++) { x += dx * 0.5; y += dy * 0.5; var u = (x - cx) / arx, v = (y - base) / ary; if (u * u + v * v >= 1) break; }
+            for (var k = 0; k < 3000; k++) { x += dx * 0.5; y += dy * 0.5; var u = (x - cx) / (arx - 4), v = (y - base) / (ary - 4); if (u * u + v * v >= 1) break; }   /* stop at the inner gold line */
             out += '<line x1="' + side[1].toFixed(1) + '" y1="' + best[1].toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
           });
         });
       }
       /* the double frame: a thin gold line 4 px inside the outer line, round the arch, down the sides and along the bottom */
       var d = 4, Hb = H - 0.5, r = 30 - d;
+      /* the name card's arched top, drawn here so it ends at the gold side lines instead of running out to the white edge */
+      var ex = d + 0.5, ey = base - cry * Math.sqrt(Math.max(0, 1 - Math.pow((cx - ex) / crx, 2)));
+      out += '<path d="M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' A' + crx.toFixed(1) + ' ' + cry.toFixed(1) + ' 0 0 1 ' + (W - ex).toFixed(1) + ' ' + ey.toFixed(1) + '"/>';
       /* the outer line of the whole frame in solid white: the arch above, then down the card's sides and along its bottom */
       out += '<path class="outer" d="M0.5 ' + base.toFixed(1) + ' L0.5 ' + (Hb - 30).toFixed(1) + ' A29.5 29.5 0 0 0 30 ' + Hb.toFixed(1) + ' L' + (W - 30).toFixed(1) + ' ' + Hb.toFixed(1) + ' A29.5 29.5 0 0 0 ' + (W - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' L' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + '"/>';
       out += '<path class="gold" d="M' + (d + 0.5) + ' ' + base.toFixed(1) + ' A' + (arx - d).toFixed(1) + ' ' + (ary - d).toFixed(1) + ' 0 0 1 ' + (W - d - 0.5).toFixed(1) + ' ' + base.toFixed(1) +
