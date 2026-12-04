@@ -25,7 +25,7 @@
     --glass-blur: 9px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
     --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
-    --recess: inset 0 5px 8px -3px rgba(0, 0, 0, 0.40), inset 4px 0 7px -4px rgba(0, 0, 0, 0.28), inset -4px 0 7px -4px rgba(0, 0, 0, 0.28), inset 0 -2px 4px -2px rgba(0, 0, 0, 0.18);
+    --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
     --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat fixed;   /* condensation runs, specks and an uneven film */
     --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
     --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
@@ -89,8 +89,9 @@
   }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-  /* the fanlight glass sits below the arch and the rays too: they cast the same soft shade onto it */
-  .window > .arch, .window > svg.rays { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35)); }
+  /* the fanlight glass sits below the arch too: it casts the same tight shade onto it */
+  .window > .arch { filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.38)); }
+  .window > svg.rays { display: none; }   /* v6: no rays in the fanlight */
   .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame-bar); stroke-linecap: butt; }
   /* the large arch: from the top of the portrait down to the straight sides of the name card */
   .window > .arch {
