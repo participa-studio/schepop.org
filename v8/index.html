@@ -521,7 +521,7 @@
           var probe2 = document.createElement('span'); probe2.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
           h.appendChild(probe2); var b2 = probe2.getBoundingClientRect().top; h.removeChild(probe2);
           var inkTop = b2 - m.a;
-          sec.style.marginTop = (above - inkTop) + 'px';
+          sec.style.marginTop = (above - inkTop + 14) + 'px';   /* 14 px of space between the bar above and the top of the title */
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
           sec.style.setProperty('--pane-h', (ut - above) + 'px');
