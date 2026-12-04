@@ -26,6 +26,7 @@
     --flute-light: 0.10;                        /* how bright the lit side of each rib is */
     --flute-shade: 0.16;                        /* how dark the shaded side of each rib is */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
+    --frame: 6px;                                   /* thickness of the steel window frames */
     --rust-black: #222426;                          /* steel black: a dark grey-black, like the painted frame of an old steel greenhouse */
     --pill-edge: var(--rust-black);
     --ink: #FFFFFF;
@@ -82,8 +83,8 @@
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
     box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: 3px solid var(--rust-black);
-    border-radius: 30px;
+    border: var(--frame) solid var(--rust-black);
+    border-radius: 3px;
     text-align: center;
   }
   .band-inner { margin: 0 auto; padding: 0 20px 30px; }
@@ -119,7 +120,7 @@
     text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
   }
   section.group ul { position: relative; z-index: 1; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .text { flex: 1 1 auto; }
   a.row {
@@ -130,8 +131,8 @@
     background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), var(--glass-tint);
     box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 20px rgba(0,0,0,0.18);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    border: 3px solid var(--pill-edge);
-    border-radius: 999px;
+    border: var(--frame) solid var(--pill-edge);
+    border-radius: 3px;
   }
   /* fluted glass (vidro canelado): fine vertical ribs, each with a lit side and a shaded side, like old shop windows */
   .band::before, a.row::before {
@@ -144,6 +145,12 @@
       rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
       rgba(0,0,0,0) var(--flute-width));
   }
+  /* a run of windows: neighbouring frames share one steel bar */
+  ul li + li a.row { margin-top: calc(var(--frame) * -1); }
+  /* basculante: on hover a window tilts open from its bottom hinge */
+  a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
+  a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
+  @media (prefers-reduced-motion: reduce) { a.row:hover, a.row:focus-visible { transform: none; } }
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
   a.row:focus-visible { outline: none; }
