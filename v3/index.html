@@ -81,7 +81,7 @@
   }
   /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
   .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-  .window > svg.rays line { stroke: #B39A62; stroke-width: 3px; stroke-linecap: butt; }   /* fan rays in aged gold */
+  .window > svg.rays line { stroke: var(--rust-black); stroke-width: 3px; stroke-linecap: butt; }   /* fan rays in aged gold */
   /* the large arch: from the top of the portrait down to the straight sides of the name card */
   .window > .arch {
     position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
@@ -125,7 +125,7 @@
   }
   .band-inner { margin: 0 auto; padding: 0 12px 12px; }   /* the name block sits low, close to the bottom bar */
   .band .role { white-space: nowrap; font-size: clamp(13px, 3.8vw, 16px); }
-  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 38px; }
+  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 62px; }
   h1, h2 {
     font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
     margin: 0; letter-spacing: -0.01em;
@@ -209,7 +209,7 @@
   section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
   ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
   /* a 3px aged-gold line around the portrait's steel ring */
-  .band .portrait { border: 3px solid #B39A62; box-shadow: none; }   /* the gold ring is the only outline */
+  .band .portrait { border: var(--frame) solid var(--rust-black); padding: 1px; background: #B39A62; box-shadow: none; }   /* thick steel ring, with a thin gold ring just inside it */
   /* the steel lies over the gold: the outer arch is drawn above the fan rays, so the rays end hidden beneath it */
   .window > .arch { z-index: 1; }
 </style>
