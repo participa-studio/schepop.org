@@ -22,8 +22,8 @@
     --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
     --fog-blur: 14px;
     /* Glass of the name card and the pills: adjust these */
-    --glass-blur: 9px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
-    --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
+    --glass-blur: 12px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
+    --glass-tint: rgba(196, 206, 199, 0.46);    /* lighter, milky grey-green film, the same glass in every pane */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
     --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
@@ -264,12 +264,12 @@
   section.group:last-of-type li:last-child a.row { border-radius: 3px 3px 7px 7px; }
   .window::before { border-bottom-left-radius: 7px; }
   .window::after { border-bottom-right-radius: 7px; }
-  /* no tilt on hover; the glass only brightens slightly (a.row:hover::after) */
+  /* no tilt on hover; the glass darkens slightly (a.row:hover::after) */
 
 
 
   a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
-  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.16); }
   a.row:focus-visible { outline: none; }
   .icon { flex: 0 0 22px; width: 22px; height: 22px; }
   .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
