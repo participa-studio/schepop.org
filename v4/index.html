@@ -73,6 +73,9 @@
   .window::before { left: 0; }
   .window::after { right: 0; }
   .window > * { position: relative; z-index: 1; }
+  /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
+  .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame); stroke-linecap: butt; }
   /* the large arch: from the top of the portrait down to the straight sides of the name card */
   .window > .arch {
     position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
@@ -216,6 +219,7 @@
 
 <div class="window">
 <div class="arch" aria-hidden="true"></div>
+<svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
@@ -399,7 +403,41 @@
       var top = pr.top - wr.top;                       /* top of the portrait */
       var sides = b.offsetTop + 70;                    /* where the name card's sides turn straight */
       w.style.setProperty('--arch-top', top + 'px');
-      w.style.setProperty('--arch-h', (sides - top) + 'px'); }
+      w.style.setProperty('--arch-h', (sides - top) + 'px');
+      rays(w, b, p, top, sides); }
+    function rays(w, b, p, archTop, sides) {
+      var svg = w.querySelector('svg.rays'); if (!svg) return;
+      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
+      var W = w.clientWidth, wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var pcx = pr.left - wr.left + pr.width / 2, pcy = pr.top - wr.top + pr.height / 2, pR = pr.width / 2 - f / 2;
+      /* name card arch: centre line of its top border */
+      var bcx = W / 2, bcy = b.offsetTop + 70, brx = W / 2 - f / 2, bry = 70 - f / 2;
+      /* large arch: centre line of its border */
+      var acx = W / 2, acy = sides, arx = W / 2 - f / 2, ary = sides - archTop - f / 2;
+      function inBand(x, y) { var dx = (x - bcx) / brx, dy = (y - bcy) / bry; return dx * dx + dy * dy; }
+      /* find where the portrait ring crosses the name card arch, on the right; mirror for the left */
+      var best = null, bestErr = 1e9;
+      for (var a = 0; a <= Math.PI / 2; a += 0.002) {
+        var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a);
+        var e = Math.abs(inBand(x, y) - 1);
+        if (y < bcy && e < bestErr) { bestErr = e; best = [x, y]; }
+      }
+      if (!best) return;
+      var out = '';
+      [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
+        var sx = side[1], sy = best[1], dir = side[0];
+        [24, 58].forEach(function (deg) {
+          var t = deg * Math.PI / 180, dx = Math.cos(t) * dir, dy = -Math.sin(t), x = sx, y = sy, ex = sx, ey = sy;
+          for (var k = 0; k < 2000; k++) {
+            x += dx; y += dy;
+            var u = (x - acx) / arx, v = (y - acy) / ary;
+            if (u * u + v * v >= 1 || y >= acy) { ex = x; ey = y; break; }
+          }
+          out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/>';
+        });
+      });
+      svg.innerHTML = out;
+    }
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
   })();
