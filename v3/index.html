@@ -241,7 +241,16 @@
   section.group a.row { border-radius: 5px !important; }
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
-  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(0, 0, 0, 0.18) !important; }   /* the glass is now bright, as on v6, so it darkens on hover as v6 does */
+  /* the glass finishing of v6: a misty grey-green film, lighter frosting, condensation drips per pane, and a soft shade where the frame overhangs the glass */
+  :root {
+    --glass-blur: 9px;
+    --glass-tint: rgba(104, 116, 112, 0.34);
+    --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
+    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;
+  }
+  .band, a.row, .window > .fan { background: var(--glass-tex), var(--glass-tint) !important; background-position: var(--tx, 0px) var(--ty, 0px), 0 0 !important; background-size: var(--ts, 210px) auto, auto !important; }
+  .band, a.row { box-shadow: var(--recess) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -586,6 +595,17 @@
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
     matchFern(); window.addEventListener('resize', matchFern); window.addEventListener('load', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
+  })();
+</script>
+<script>
+  /* drips per pane, as on v6: a fixed seed, so every pane keeps the same drips on every visit */
+  (function () {
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group, a.row, .window > .fan'))).forEach(function (el) { if (!el) return;
+      el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
+      el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
+      el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+    });
   })();
 </script>
 </body>
