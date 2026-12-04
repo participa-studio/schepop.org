@@ -163,8 +163,8 @@
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--fog);
-    -webkit-backdrop-filter: blur(var(--fog-blur)); backdrop-filter: blur(var(--fog-blur));
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
   }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
