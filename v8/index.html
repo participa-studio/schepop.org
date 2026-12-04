@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="theme-color" content="#141C2B">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bernardo vd Schepop</title>
+<meta name="description" content="Bernardo vd Schepop: designer, maker and sailor, based in Haarlem.">
+<link rel="canonical" href="https://schepop.org/">
+<meta property="og:title" content="Bernardo vd Schepop">
+<meta property="og:description" content="Designer, maker and sailor, based in Haarlem.">
+<meta property="og:url" content="https://schepop.org/">
+<meta property="og:image" content="https://schepop.org/images/portrait.jpg">
+<link rel="me" href="https://mastodon.social/@schepop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
+    --fog-blur: 14px;
+    /* Glass of the name card and the pills: adjust these */
+    --glass-blur: 9px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
+    --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
+    /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
+    --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
+    --glass-tex: url(images/condensation.png) var(--tx, 0px) var(--ty, 0px) / var(--ts, 210px) auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
+    --flute-width: 8px;                        /* fluted glass behind the name, as on v4: width of each vertical rib */
+    --flute-light: 0.05;
+    --flute-shade: 0.08;
+    --glass-saturation: 1;                      /* 1 = the photo's own colours, as in v1 */
+    --glass-shine: rgba(255, 255, 255, 0.18);   /* light caught on the top edge, which sells it as glass */
+    /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
+    /* frame thickness by role, heaviest first: the structure carries, the glazing bars only hold glass */
+    --frame-main: 10px;                             /* structure: the two posts and the large arch */
+    --frame-card: 6px;                              /* the name card's arch and the ring around the portrait */
+    --frame-group: 6px;                             /* bars that close a group: above each title and below its last window */
+    --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
+    --frame: var(--frame-main);                     /* used by the posts and the title panes */
+    --rust-black: #BCC8BD;                          /* old greenhouse white, gone pale grey-green with damp and age (name kept for the existing rules) */
+    --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
+    --window-frame: 8px;                            /* the outer frame of the floating window */
+    --pill-edge: var(--rust-black);
+    --ink: #FFFFFF;
+    --soft: rgba(255, 255, 255, 0.78);
+    --panel: rgba(18, 26, 40, 0.42);
+    --panel-edge: rgba(255, 255, 255, 0.32);
+    --pill: rgba(255, 255, 255, 0.80);
+    --pill-hover: #FFFFFF;
+    --pill-ink: #1B2333;
+    --deep: #141C2B;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--deep); transition: background-color 3s ease-in-out; overflow-x: hidden; }
+  body { overflow-x: hidden; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 400 16px/1.5 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* reaches well past the top and bottom of the screen, so the photo also fills the areas behind the phone status bar and browser bar */
+  /* Background: two layers that crossfade. Only the photo on screen and the next one are loaded,
+     which keeps Safari on iPhone within its memory limits. */
+  .sea { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; background: var(--deep); }
+  .layer { position: absolute; inset: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 3s ease-in-out; }
+  .layer.on { opacity: 1; }
+
+  /* the floating window: one steel frame with an arched top, standing in the photo like a greenhouse front */
+  /* no frame around everything: two steel posts run down both sides,
+     joining the name card and every run of windows, and stop before the footer */
+  .window {
+    position: relative;
+    width: min(calc(100% - 32px), calc(28rem - 32px)); margin: 80px auto 0;
+    padding: 0 0 4px;
+  }
+  .window::before, .window::after {
+    content: ""; position: absolute; top: var(--posts-top, 230px); bottom: 4px; width: var(--frame);
+    background: var(--rust-black); z-index: 0;
+  }
+  .window::before { left: 0; }
+  .window::after { right: 0; }
+  .window > * { position: relative; z-index: 1; }
+  /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
+  .window > .fan {
+    position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
+    background: var(--glass-tex), var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    clip-path: var(--fan-clip, inset(100%));
+  }
+  /* four bars fanning out from where the portrait meets the name card's arch, up to the large arch */
+  .window > svg.rays { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+  /* the fanlight glass sits below the arch too: it casts the same tight shade onto it */
+  .window > .arch { filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.38)); }
+  .window > svg.rays line { stroke: var(--rust-black); stroke-width: var(--frame-bar); stroke-linecap: butt; }
+  /* the large arch: from the top of the portrait down to the straight sides of the name card */
+  .window > .arch {
+    position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
+    top: var(--arch-top, 0px); height: var(--arch-h, 200px);
+    border: var(--frame-main) solid var(--rust-black); border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;   /* a half-ellipse, not a perfect circle */
+  }
+  main { max-width: none; margin: 0; padding: 12px 0 0; }
+  footer.outside { max-width: 28rem; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
+
+  .panel {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    padding: 32px 28px 32px;
+    text-align: center;
+  }
+  .panel.intro { padding: 88px 20px 28px; }
+  @media (min-width: 480px) { .panel.intro { padding-left: 28px; padding-right: 28px; } }
+
+  .portrait {
+    position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+    width: 163px; height: 163px; border-radius: 50%;
+    border: var(--frame-card) solid var(--rust-black); object-fit: cover; display: block;
+    background: var(--deep);
+  }
+
+  /* the band is one of the link pills, made tall; its top edge runs through the middle of the portrait */
+  .band {
+    position: relative; isolation: isolate;
+    width: 100%;
+    margin: 120px 0 0;
+    background: var(--glass-tex), var(--glass-tint);
+    box-shadow: var(--recess);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: var(--frame-card) solid var(--rust-black);
+    border-width: var(--frame-card) var(--frame-main) var(--frame-group);   /* arched top as the card, sides as the posts, bottom closes the group */
+    border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
+    text-align: center;
+  }
+  .band-inner { margin: 0 auto; padding: 0 12px 12px; }
+  .band .role { white-space: nowrap; font-size: min(18px, calc((min(100vw, 28rem) - 76px) / 18.6)); font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }   /* same typeface as the name, upright */
+  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -125.5px auto 40.5px; }   /* name and line sit low in the pane; band height unchanged */
+  h1, h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  h1 { font-size: min(44px, calc((min(100vw, 28rem) - 76px) / 8.3)); }   /* as large as the name card allows, on every screen */
+  h1 { line-height: 1.1; white-space: nowrap; }
+  .band h1, .band .role { color: var(--rust-black); }   /* the name and the line under it in the frame colour */
+  h2 { font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
+
+  .role { margin: 2px 0 0; color: var(--soft); font-size: 15px; }
+  .handle { display: inline-block; margin-top: 14px; color: var(--ink); font-size: 15px; text-decoration: none; }
+  .handle:hover, .handle:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+
+  .dots {
+    width: 62%; margin: 22px auto 0; height: 0;
+    border-top: 2px dotted rgba(255, 255, 255, 0.85);
+  }
+
+  section.group { margin-top: 40px; }
+  section.group + .dots { margin-top: 30px; }
+  .panel + .dots { margin-top: 30px; }
+  section.group h2 { text-align: center; margin-bottom: 14px; }
+  /* section titles in Ballet, a flowing calligraphic script */
+  section.group h2 {
+    font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
+    /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
+       (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
+    font-size: calc((min(100vw, 28rem) - 32px - 62px) / 3.91); line-height: 1;
+    position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
+    margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
+    color: var(--rust-black);                  /* same colour as the frames */
+    text-shadow: none;                         /* the shade is drawn by a copy below (h2.shade), so it falls on the glass only */
+  }
+  section.group ul { position: relative; z-index: 1; }
+  section.group .arches { position: absolute; z-index: 1; pointer-events: none; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); overflow: visible; }
+  section.group .arches svg { display: block; fill: none; stroke: var(--rust-black); stroke-width: var(--frame-bar); }
+  /* the title's 3px drop shade: a copy of the title with see-through letters, cut to the glass only,
+     so the shade falls on the panes but never on the bars, and the letters merge into the frame */
+  section.group h2.shade { position: absolute; margin: 0; color: transparent; text-shadow: 0 3px 3px rgba(0, 0, 0, 0.40); z-index: 2; pointer-events: none; }
+  section.group h2:not(.shade) { z-index: 3; }
+  /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
+  section.group { position: relative; }
+  section.group::before {
+    content: ""; position: absolute; z-index: 0; pointer-events: none;
+    left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
+    background: var(--glass-tex), var(--glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    box-shadow: var(--recess);
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
+  .text { flex: 1 1 auto; }
+  a.row {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 16px; min-height: 60px;
+    color: var(--ink); text-decoration: none;
+    background: var(--glass-tex), var(--glass-tint);
+    box-shadow: var(--recess);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: var(--frame-bar) solid var(--pill-edge);
+    border-left-width: var(--frame-main); border-right-width: var(--frame-main);   /* sides continue the posts */
+    border-radius: 3px;
+  }
+  /* v8: the name card is a single piece of fluted glass (vidro canelado), fine ribs as on v4 */
+  .band::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width));
+  }
+  .band { --ts: 260px; }
+  /* one older pane: more milky film and a faint brown stain from the putty */
+  a.row.aged { background: radial-gradient(120% 90% at 85% 110%, rgba(120, 96, 60, 0.22), rgba(120, 96, 60, 0) 60%), var(--glass-tex), rgba(128, 138, 130, 0.42); }
+  /* one cracked pane: a small see-through crack across its top-right corner */
+  a.row.cracked::before {
+    content: ""; position: absolute; right: 0; top: 0; width: 96px; height: 60px; pointer-events: none; z-index: -1;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 60'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M96 7 L78 16 L66 14 L52 27 L41 30 L30 44' stroke='rgba(0,0,0,0.35)' stroke-width='1.6'/><path d='M96 7 L78 16 L66 14 L52 27 L41 30 L30 44' stroke='rgba(240,246,242,0.75)' stroke-width='0.8'/><path d='M66 14 L70 4 L69 0' stroke='rgba(240,246,242,0.6)' stroke-width='0.7'/><path d='M52 27 L58 38 L56 47' stroke='rgba(240,246,242,0.55)' stroke-width='0.6'/><path d='M78 16 L86 26' stroke='rgba(240,246,242,0.5)' stroke-width='0.6'/></g></svg>") no-repeat right top / 100% 100%;
+  }
+  /* a run of windows: neighbouring frames share one steel bar */
+  ul li + li a.row { margin-top: calc(var(--frame-bar) * -1); }
+  /* each block (title and its windows) is closed by a heavier bar above the title and below the last window;
+     the bar under the title stays thin, so the title reads as part of its own windows */
+  section.group li:last-child a.row { border-bottom-width: var(--frame-group); }
+  /* the window's bottom sill is as heavy as its sides */
+  section.group:last-of-type li:last-child a.row { border-bottom-width: var(--frame-main); }
+  /* basculante: on hover a window tilts open from its bottom hinge */
+  a.row { transform-origin: 50% 100%; transition: transform .35s ease; }
+  a.row:hover, a.row:focus-visible { transform: perspective(700px) rotateX(9deg); z-index: 3; }
+  @media (prefers-reduced-motion: reduce) { a.row:hover, a.row:focus-visible { transform: none; } }
+  a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
+  a.row:focus-visible { outline: none; }
+  .icon { flex: 0 0 22px; width: 22px; height: 22px; }
+  .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+  .label { font-weight: 600; line-height: 1.3; }
+  .label, .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 400px) { a.row { padding: 10px 12px; gap: 12px; } }
+  .meta { font-size: 14px; color: var(--soft); line-height: 1.35; }
+  .lock { width: 14px; height: 14px; vertical-align: -2px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pair > .dots { margin-top: 30px; }
+  .pair + .dots { margin-top: 30px; }
+  .note { text-shadow: 0 1px 8px rgba(0,0,0,.5); font-size: 13px; color: var(--soft); margin: 14px 12px 0; line-height: 1.45; text-align: center; }
+
+  footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--soft); line-height: 1.7; }
+  footer p { margin: 0; }
+  footer a { color: inherit; }
+  #credit { transition: opacity 1.5s ease-in-out; }
+  #credit.out { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><div class="layer on" style="background-image:linear-gradient(rgba(12,18,30,.3),rgba(12,18,30,.3)),url(images/canopy-1200.jpg)"></div><div class="layer"></div></div>
+<div id="photos" hidden><i data-name="canopy" data-t="0.15" data-bt="0.45" data-focus="center" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino" data-top="#2f3424" data-bottom="#1b2511"></i><i data-name="palms" data-t="0.15" data-bt="0.45" data-focus="center" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U" data-top="#172e2a" data-bottom="#152a24"></i><i data-name="fern" data-t="0.15" data-bt="0.45" data-focus="center" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE" data-top="#1c231d" data-bottom="#242a1b"></i><i data-name="leaf" data-t="0.15" data-bt="0.45" data-focus="center" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q" data-top="#2d3524" data-bottom="#1a190f"></i><i data-name="rae" data-t="0.15" data-bt="0.45" data-focus="center" data-group="forest" data-credit="sydney Rae" data-url="https://unsplash.com/photos/closeup-photo-of-green-leafed-plants-wf6hq1VDMTo" data-top="#222f2d" data-bottom="#273134"></i><i data-name="glasshouse" data-t="0.45" data-bt="0.62" data-focus="center" data-group="forest" data-credit="Giovanna Oliveira Silva" data-url="https://unsplash.com/photos/green-palm-tree-inside-greenhouse-JvY1LlITBRA" data-top="#babeb2" data-bottom="#413f2a"></i><i data-name="plants" data-t="0.3" data-bt="0.55" data-focus="center" data-group="forest" data-credit="Jay Patel" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-plants-fIcR7y0f2GE" data-top="#6d807a" data-bottom="#1e2e0a"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+
+<div class="window">
+<div class="arch" aria-hidden="true"></div>
+<div class="fan" aria-hidden="true"></div>
+<svg class="rays" aria-hidden="true"></svg>
+<header class="band" aria-labelledby="name">
+  <div class="band-inner">
+    <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="163" height="163">
+    <h1 id="name">Bernardo vd Schepop</h1>
+    <p class="role">Designer, maker and sailor · Haarlem</p>
+  </div>
+</header>
+
+<main>
+  <div class="pair">
+  <section class="group" aria-labelledby="h-work">
+    <h2 id="h-work">Work</h2>
+    <ul>
+      <li><a class="row" href="https://participa.design/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
+      <li><a class="row" href="https://participa.studio/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
+      <li><a class="row" href="https://refloat.earth/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="h-ocean">
+    <h2 id="h-ocean">Ocean</h2>
+    <ul>
+      <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
+      <li><a class="row aged" href="https://redseal.life/">
+        <span class="icon"><svg><use href="#i-boat"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/redseal.life/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
+      <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
+        <span class="icon"><svg><use href="#i-play"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
+    </ul>
+  </section>
+  </div>
+
+  <section class="group" aria-labelledby="h-personal">
+    <h2 id="h-personal">Personal</h2>
+    <ul>
+      <li><a class="row" href="https://www.instagram.com/be.long.forest/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
+      <li><a class="row cracked" href="https://www.instagram.com/be.spoke.crafts/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/schepop/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- Mastodon, hidden for now:
+      <li><a class="row" rel="me" href="https://mastodon.social/@schepop"> … @schepop@mastodon.social</a></li>
+  -->
+
+</main>
+</div>
+<footer class="outside">
+    <p>schepop.org · since 2003</p>
+    <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
+  </footer>
+<script>
+  /* Random background: every 30 s fade to another photo, alternating blue (sea, ice) and green (forest).
+     Within each colour the order is random, and every photo is shown before any repeats.
+     Two layers crossfade (page and every glass panel); the next photo is loaded before it fades in. */
+  (function () {
+    document.documentElement.classList.add('js');
+    var photos = [].slice.call(document.querySelectorAll('#photos i'));
+    var layers = document.querySelectorAll('.sea .layer');
+    var big = window.matchMedia('(min-width: 900px)').matches;
+    var cur = -1, front = 0, bags = {}, group = null, groups = {};
+    photos.forEach(function (p, i) { var k = p.dataset.group; (groups[k] = groups[k] || []).push(i); });
+    var names = Object.keys(groups);
+    function pick(name) {
+      var bag = bags[name];
+      if (!bag || !bag.length) {
+        bag = groups[name].slice();
+        for (var j = bag.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var t = bag[j]; bag[j] = bag[r]; bag[r] = t; }
+        if (bag[0] === cur && bag.length > 1) bag.push(bag.shift());
+        bags[name] = bag;
+      }
+      return bag.shift();
+    }
+    function tint(a) { return 'linear-gradient(rgba(12,18,30,' + a + '),rgba(12,18,30,' + a + '))'; }
+    function show(i, instant) {
+      var p = photos[i], d = p.dataset;
+      var src = 'images/' + d.name + (big ? '.jpg' : '-1200.jpg');
+      function ready() {
+        var back = 1 - front;
+        var L = layers[back];
+        L.style.transition = instant ? 'none' : '';
+        L.style.backgroundImage = tint(d.t) + ',url(' + src + ')';
+        L.style.backgroundPosition = d.focus;
+        void L.offsetWidth;
+        layers[back].classList.add('on'); layers[front].classList.remove('on');
+        front = back; cur = i;
+        /* Safari on iPhone fills the strips under the clock and the browser bar with a plain colour.
+           Match it to the edges of the photo on screen. */
+        document.documentElement.style.backgroundColor = d.bottom;
+        var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', d.top);
+        var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
+        if (link) {
+          var set = function () { link.textContent = d.credit; link.href = d.url; credit.classList.remove('out'); };
+          if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
+        }
+      }
+      var im = new Image(); im.onload = im.onerror = ready; im.src = src;
+    }
+    function next(instant) {
+      if (group === null) group = names[Math.floor(Math.random() * names.length)];
+      else { var at = names.indexOf(group); group = names[(at + 1) % names.length]; }
+      show(pick(group), instant);
+    }
+    next(true);
+    setInterval(next, 30000);
+  })();
+</script>
+<script>
+  /* Keep every pill on one line: if any title (or second line) is too wide for its pill,
+     shrink all titles (or all second lines) together, by the same small step, so they stay uniform. */
+  (function () {
+    function fit(selector, min) {
+      var els = document.querySelectorAll(selector), scale = 1;
+      els.forEach(function (e) { e.style.fontSize = ''; });
+      var base = parseFloat(getComputedStyle(els[0]).fontSize);
+      while (scale > min) {
+        var over = false;
+        els.forEach(function (e) { e.style.fontSize = (base * scale) + 'px'; var r = document.createRange(); r.selectNodeContents(e); if (r.getBoundingClientRect().width > e.clientWidth + 0.5) over = true; });
+        if (!over) break;
+        scale -= 0.02;
+      }
+    }
+    function run() { fit('a.row .label', 0.82); fit('a.row .meta', 0.82); }
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.addEventListener('load', run);
+    setTimeout(run, 1500);
+    window.addEventListener('resize', run);
+  })();
+</script>
+<script>
+  /* Place each section title so its baseline sits 3 px above its first pill, measured in the visitor's own browser,
+     so the joins between the small letters are never hidden. Only the big capitals hang over the pill. */
+  (function () {
+    function place() {
+      var w = document.querySelector('.window');
+      var f = parseFloat(getComputedStyle(w).getPropertyValue('--frame')) || 6;
+      var inner = w.clientWidth - 2 * f;                    /* the glass between the two steel posts */
+      var c = document.createElement('canvas').getContext('2d');
+      function ink(text, size) { c.font = size + 'px Ballet'; var m = c.measureText(text);
+        return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, adv: m.width }; }
+      /* one size for all titles: "Personal", the widest, spans the full width between the posts */
+      var p = ink('Personal', 100), size = 100 * inner / (p.l + p.r);
+      document.querySelectorAll('section.group h2').forEach(function (h) {
+        var sec = h.parentNode;
+        h.style.fontSize = size + 'px';
+        h.style.transform = '';
+        sec.style.marginTop = '0px';
+        h.style.marginBottom = '0px';
+        var m = ink(h.textContent, size);
+        /* centre the ink, not the letter box, so a swash does not push the word off centre */
+        var shift = m.adv / 2 - (m.r - m.l) / 2;
+        h.style.transform = 'translateX(' + (shift) + 'px)';
+        /* baseline 3 px above the first window */
+        var probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        h.appendChild(probe);
+        var base = probe.getBoundingClientRect().top;
+        var gap = h.getBoundingClientRect().bottom - base;
+        h.removeChild(probe);
+        h.style.marginBottom = (3 - gap) + 'px';
+        /* the tallest stroke touches the steel bar above */
+        /* the steel bar above: the bottom of the name card or of the previous run of windows */
+        var myList = sec.querySelector('ul').getBoundingClientRect().top, above = null;
+        [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
+          var bt = el.getBoundingClientRect().bottom;
+          if (bt < myList - 1 && (above === null || bt > above)) above = bt;
+        });
+        if (above !== null) {
+          base = h.getBoundingClientRect().bottom + (3 - gap) - 3;
+          var top = h.getBoundingClientRect().top;
+          var probe2 = document.createElement('span'); probe2.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          h.appendChild(probe2); var b2 = probe2.getBoundingClientRect().top; h.removeChild(probe2);
+          var inkTop = b2 - m.a;
+          sec.style.marginTop = (above - inkTop) + 'px';
+          var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
+          sec.style.setProperty('--pane-top', (above - st) + 'px');
+          sec.style.setProperty('--pane-h', (ut - above) + 'px');
+          arches(sec, inner, ut - above);
+          shade(sec, h, above, f);
+        }
+      });
+      if (window.__posts) window.__posts();
+    }
+    /* two crossing arcs in each title pane, as in old greenhouse glazing: the left one rises from the bottom-left corner
+       and curves over to the top right; the right one mirrors it. They cross just under the top bar, in the middle. */
+    function arches(sec, W, H) {
+      var el = sec.querySelector('.arches');
+      if (!el) { el = document.createElement('div'); el.className = 'arches'; el.setAttribute('aria-hidden', 'true'); sec.insertBefore(el, sec.firstChild); }
+      /* v7: a single quarter circle in the top-left corner of each title pane */
+      /* a quarter of a circle whose diameter is the pane's full height, as Victorian glazing would draw it:
+         the circle would touch the bar above, the bar below and the post. The quarter runs from the post at half height up into the bar above.
+         The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H / 2 + k, c = R - k;   /* centre at (c, c) */
+      var L = 'M' + (-k) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + c.toFixed(2) + ' ' + (-k);
+      var Rt = 'M' + (W + k).toFixed(2) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - c).toFixed(2) + ' ' + (-k);
+      el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
+    }
+    function shade(sec, h, above, f) {
+      var c = sec.querySelector('h2.shade');
+      if (!c) { c = h.cloneNode(true); c.removeAttribute('id'); c.className = 'shade'; c.setAttribute('aria-hidden', 'true'); sec.insertBefore(c, h); }
+      c.style.fontSize = h.style.fontSize; c.style.transform = h.style.transform;
+      c.style.left = h.offsetLeft + 'px'; c.style.top = h.offsetTop + 'px'; c.style.width = h.offsetWidth + 'px'; c.style.height = h.offsetHeight + 'px';
+      var cr = c.getBoundingClientRect(), sr = sec.getBoundingClientRect(), ut = sec.querySelector('ul').getBoundingClientRect().top;
+      /* glass only: the title pane, and the inside of each window below it */
+      var rects = [[sr.left + f, above, sr.right - f, ut]];
+      sec.querySelectorAll('a.row').forEach(function (a) {
+        var r = a.getBoundingClientRect(), st = getComputedStyle(a);
+        rects.push([r.left + parseFloat(st.borderLeftWidth), r.top + parseFloat(st.borderTopWidth), r.right - parseFloat(st.borderRightWidth), r.bottom - parseFloat(st.borderBottomWidth)]);
+      });
+      var d = rects.map(function (q) {
+        var x0 = q[0] - cr.left, y0 = q[1] - cr.top, x1 = q[2] - cr.left, y1 = q[3] - cr.top;
+        return 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'H' + x1.toFixed(1) + 'V' + y1.toFixed(1) + 'H' + x0.toFixed(1) + 'Z';
+      }).join('');
+      c.style.clipPath = c.style.webkitClipPath = 'path("' + d + '")';
+    }
+
+    place();
+    /* each pane of glass is its own piece: its own drip pattern (offset and scale), so the water never runs across a bar */
+    (function () {
+      var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var panes = [document.querySelector('.band')].concat([].slice.call(document.querySelectorAll('section.group, a.row, .window > .fan')));
+      panes.forEach(function (el) { if (!el) return;
+        el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
+        el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
+        el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+      });
+    })();
+    /* the line under the name is set to exactly the width of the name, as a justified block */
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      /* measured on the page itself, a few rounds, because the typeface changes its shapes slightly with size */
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place);
+  })();
+</script>
+<script>
+  /* start the steel posts exactly at the bottom of the name card */
+  (function () {
+    function posts() { var w = document.querySelector('.window'), b = document.querySelector('.band'); if (!w || !b) return;
+      w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px');
+      var p = b.querySelector('.portrait'); if (!p) return;
+      var wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var top = pr.top - wr.top;                       /* top of the portrait */
+      var sides = b.offsetTop + 70;                    /* where the name card's sides turn straight */
+      w.style.setProperty('--arch-top', top + 'px');
+      w.style.setProperty('--arch-h', (sides - top) + 'px');
+      rays(w, b, p, top, sides); }
+    function rays(w, b, p, archTop, sides) {
+      var svg = w.querySelector('svg.rays'); if (!svg) return;
+      var cs = getComputedStyle(w), fm = parseFloat(cs.getPropertyValue('--frame-main')) || 10, fc = parseFloat(cs.getPropertyValue('--frame-card')) || 6;
+      var W = w.clientWidth, wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var pcx = pr.left - wr.left + pr.width / 2, pcy = pr.top - wr.top + pr.height / 2, pR = pr.width / 2 - fc / 2;
+      /* name card arch: centre line of its top border */
+      var bcx = W / 2, bcy = b.offsetTop + 70, brx = W / 2 - fm / 2, bry = 70 - fc / 2;
+      /* large arch: centre line of its border */
+      var acx = W / 2, acy = sides, arx = W / 2 - fm / 2, ary = sides - archTop - fm / 2;
+      function inBand(x, y) { var dx = (x - bcx) / brx, dy = (y - bcy) / bry; return dx * dx + dy * dy; }
+      /* find where the portrait ring crosses the name card arch, on the right; mirror for the left */
+      var best = null, bestErr = 1e9;
+      for (var a = 0; a <= Math.PI / 2; a += 0.002) {
+        var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a);
+        var e = Math.abs(inBand(x, y) - 1);
+        if (y < bcy && e < bestErr) { bestErr = e; best = [x, y]; }
+      }
+      if (!best) return;
+      var out = '';
+      [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
+        var sx = side[1], sy = best[1], dir = side[0];
+        [24, 58].forEach(function (deg) {
+          var t = deg * Math.PI / 180, dx = Math.cos(t) * dir, dy = -Math.sin(t), x = sx, y = sy, ex = sx, ey = sy;
+          for (var k = 0; k < 2000; k++) {
+            x += dx; y += dy;
+            var u = (x - acx) / arx, v = (y - acy) / ary;
+            if (u * u + v * v >= 1 || y >= acy) { ex = x; ey = y; break; }
+          }
+          out += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/>';
+        });
+      });
+      svg.innerHTML = out;
+      /* fanlight glass: along the inner edge of the large arch, then back along the top of the name card's arch */
+      var pts = [], N = 48, ix = arx - fm / 2, iy = ary - fm / 2, bx = brx + fm / 2, by = bry + fc / 2;
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((acx + ix * Math.cos(th)).toFixed(1) + 'px ' + (acy - iy * Math.sin(th) + 400).toFixed(1) + 'px'); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
+      var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
+    }
+    window.__posts = posts;
+    posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
+  })();
+</script>
+</body>
+</html>
