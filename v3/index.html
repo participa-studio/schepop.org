@@ -67,7 +67,7 @@
   }
   .window::before, .window::after {
     content: ""; position: absolute; top: var(--posts-top, 230px); bottom: 4px; width: var(--frame);
-    background: var(--rust-black); z-index: 0;
+    background: var(--posts-bg, var(--rust-black)); z-index: 0;   /* a script leaves gaps beside each title */
   }
   .window::before { left: 0; }
   .window::after { right: 0; }
@@ -429,6 +429,16 @@
   (function () {
     function posts() { var w = document.querySelector('.window'), b = document.querySelector('.band'); if (!w || !b) return;
       w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px');
+      /* no side lines beside the titles: the posts stop at the bar above each title and start again at its first window */
+      var pt = b.offsetTop + b.offsetHeight - 2, wr0 = w.getBoundingClientRect(), stops = [], col = getComputedStyle(w).getPropertyValue('--rust-black').trim() || '#121212';
+      document.querySelectorAll('section.group').forEach(function (sec) {
+        var st = sec.getBoundingClientRect().top - wr0.top, top = st + (parseFloat(getComputedStyle(sec).getPropertyValue('--pane-top')) || 0), h = parseFloat(getComputedStyle(sec).getPropertyValue('--pane-h')) || 0;
+        if (h > 0) stops.push([top - pt, top - pt + h]);
+      });
+      var g = [], last = 0;
+      stops.forEach(function (q) { g.push(col + ' ' + last + 'px', col + ' ' + q[0] + 'px', 'transparent ' + q[0] + 'px', 'transparent ' + q[1] + 'px'); last = q[1]; });
+      g.push(col + ' ' + last + 'px', col + ' 100%');
+      w.style.setProperty('--posts-bg', 'linear-gradient(to bottom, ' + g.join(', ') + ')');
       var p = b.querySelector('.portrait'); if (!p) return;
       var wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
       var top = pr.top - wr.top;                       /* top of the portrait */
