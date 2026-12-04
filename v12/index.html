@@ -192,6 +192,8 @@
   .gh-lines .gold { stroke: #B39A62; }   /* the inner line of the double frame */
   .gh-fan { bottom: auto; height: var(--fan-h, 0px); }
   section.group h2:not(.shade) { color: #B39A62; }   /* the titles in the same aged gold as the name and icons */
+  /* a thin gold ring inside the portrait, 4 px in from its outline, so it touches the gold line of the frame at the top */
+  header.band img.portrait { padding: 4px; background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, rgba(18, 26, 40, 0.45) 70px); }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
