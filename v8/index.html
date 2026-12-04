@@ -16,7 +16,7 @@
 <link rel="me" href="https://mastodon.social/@schepop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Fleur+De+Leah&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --fog: rgba(225, 230, 232, 0.30);           /* flat foggy glass behind the titles; last number = how milky */
@@ -138,10 +138,10 @@
     border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
     text-align: center;
   }
-  .band-inner { margin: 0 auto; padding: 0 12px 34px; }
+  .band-inner { margin: 0 auto; padding: 0 12px var(--fern-room, 60px); }
   /* the fern line: set apart from the name, the width of the name, resting just above the name card's bottom bar */
   .band .fern { position: absolute; left: 0; right: 0; bottom: 5px; margin: 0; white-space: nowrap; text-align: center; line-height: 1.2;
-    font-family: "Source Serif 4", Georgia, serif; font-style: italic; color: var(--rust-black); text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
+    font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; font-style: normal; color: var(--rust-black); text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
   .band .role { white-space: nowrap; font-size: min(18px, calc((min(100vw, 28rem) - 76px) / 18.6)); font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }   /* same typeface as the name, upright */
   .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -125.5px auto 14px; }
   /* the ring casts the same tight shade inward onto the photo, as the frames do onto the glass */
@@ -307,7 +307,7 @@
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="163" height="163"><span class="portrait-shade" aria-hidden="true"></span>
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem</p>
-    <p class="fern">no ferns were harmed in the making of this glasshouse</p>
+    <p class="fern">No Ferns Were Harmed<br>in the Making of This Glasshouse</p>
   </div>
 </header>
 
@@ -596,6 +596,7 @@
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
       f.style.fontSize = '12px'; var target = w(n);
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
+      var bi = document.querySelector('.band-inner'); if (bi) bi.style.setProperty('--fern-room', (f.offsetHeight + 14) + 'px');   /* room for the two lines */
     }
     matchFern(); window.addEventListener('resize', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
     matchRole(); window.addEventListener('resize', matchRole);
