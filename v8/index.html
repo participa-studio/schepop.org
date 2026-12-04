@@ -542,15 +542,23 @@
       var r = document.createRange(), k = tn.data.indexOf('&'); r.setStart(tn, k); r.setEnd(tn, k + 1);
       var ar = a.getBoundingClientRect(), st = getComputedStyle(a), bl = parseFloat(st.borderLeftWidth), bt = parseFloat(st.borderTopWidth), bb = parseFloat(st.borderBottomWidth);
       var W = ar.width - bl - parseFloat(st.borderRightWidth), H = ar.height - bt - bb, x0 = r.getBoundingClientRect().left + r.getBoundingClientRect().width / 2 - ar.left - bl;
-      /* the edge of the break, as fractions of the pane height from the bottom, running left to right */
-      var e = [[x0 - 4, H + 2], [x0 - 2, H - 9], [x0 + 3, H - 17], [x0 + 1, H - 24], [x0 + 9, H - 31], [x0 + 22, H - 34], [x0 + 31, H - 29], [x0 + 36, H - 33], [x0 + 47, H - 27], [x0 + 52, H - 18], [x0 + 61, H - 14], [x0 + 66, H - 6], [x0 + 78, H + 2]];
-      var poly = ['0 0', W + 'px 0', W + 'px ' + H + 'px'].concat(e.slice().reverse().map(function (q) { return q[0].toFixed(1) + 'px ' + Math.min(H, q[1]).toFixed(1) + 'px'; })).concat(['0 ' + H + 'px']);
+      /* one long, smooth break: from the bottom bar below the "&", running low along the bottom, rising a little under the sun,
+         and ending on the right edge of the pane */
+      var sun = null; (function find(n) { if (sun) return; if (n.nodeType === 3 && n.data.indexOf('\u2600') > -1) sun = n; else for (var c = n.firstChild; c; c = c.nextSibling) find(c); })(lab);
+      var xs = W - 30; if (sun) { var r2 = document.createRange(), k2 = sun.data.indexOf('\u2600'); r2.setStart(sun, k2); r2.setEnd(sun, k2 + 1); var sb = r2.getBoundingClientRect(); xs = sb.left + sb.width / 2 - ar.left - bl; }
+      function bez(p0, p1, p2, p3, t) { var u = 1 - t; return [u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]; }
+      var P0 = [x0, H], P1 = [x0 + 30, H - 9], P2 = [xs - 40, H - 4], P3 = [xs, H - 12], Q1 = [xs + 22, H - 18], Q2 = [W - 12, H - 20], Q3 = [W, H - 30];
+      var e = [];
+      for (var i = 0; i <= 24; i++) e.push(bez(P0, P1, P2, P3, i / 24));
+      for (var j = 1; j <= 12; j++) e.push(bez(P3, Q1, Q2, Q3, j / 12));
+      var poly = ['0 0', W + 'px 0'].concat(e.slice().reverse().map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; })).concat(['0 ' + H + 'px']);
       a.style.setProperty('--shatter-clip', 'polygon(' + poly.join(',') + ')');
       var pts = e.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+      var gapPts = pts + ' ' + W + ',' + (H + 2) + ' ' + x0.toFixed(1) + ',' + (H + 2);
       var sv = a.querySelector('.shatter'); if (!sv) { sv = document.createElement('span'); sv.className = 'shatter'; sv.setAttribute('aria-hidden', 'true'); a.appendChild(sv); }
       sv.style.left = bl + 'px'; sv.style.top = bt + 'px'; sv.style.right = 'auto'; sv.style.bottom = 'auto'; sv.style.width = W + 'px'; sv.style.height = H + 'px';
-      sv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;overflow:visible"><defs><clipPath id="shgap"><polygon points="' + pts + '"/></clipPath><filter id="shblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
-        '<g clip-path="url(#shgap)"><polyline points="' + pts + '" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="5" filter="url(#shblur)"/></g></svg>';
+      sv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;overflow:visible"><defs><clipPath id="shgap"><polygon points="' + gapPts + '"/></clipPath><filter id="shblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
+        '<g clip-path="url(#shgap)"><polyline points="' + pts + '" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="4" filter="url(#shblur)"/></g></svg>';
     }
     shatter(); window.addEventListener('resize', shatter); if (document.fonts && document.fonts.ready) document.fonts.ready.then(shatter);
     /* each pane of glass is its own piece: its own drip pattern (offset and scale), so the water never runs across a bar */
