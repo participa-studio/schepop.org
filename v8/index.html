@@ -484,7 +484,9 @@
         var base = probe.getBoundingClientRect().top;
         var gap = h.getBoundingClientRect().bottom - base;
         h.removeChild(probe);
-        h.style.marginBottom = (3 - gap) + 'px';
+        /* "Work" sits right on the bar below and its k reaches the bar above, so the word meets the frame top and bottom */
+        var isWork = h.textContent === 'Work', lift = isWork ? 0 : 3;
+        h.style.marginBottom = (lift - gap) + 'px';
         /* the tallest stroke touches the steel bar above */
         /* the steel bar above: the bottom of the name card or of the previous run of windows */
         var myList = sec.querySelector('ul').getBoundingClientRect().top, above = null;
@@ -497,7 +499,7 @@
           var top = h.getBoundingClientRect().top;
           var probe2 = document.createElement('span'); probe2.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
           h.appendChild(probe2); var b2 = probe2.getBoundingClientRect().top; h.removeChild(probe2);
-          var inkTop = b2 - m.a;
+          var inkTop = b2 - (isWork ? ink('k', size).a : m.a);
           sec.style.marginTop = (above - inkTop) + 'px';
           var st = sec.getBoundingClientRect().top, ut = sec.querySelector('ul').getBoundingClientRect().top;
           sec.style.setProperty('--pane-top', (above - st) + 'px');
