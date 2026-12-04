@@ -71,6 +71,13 @@
   .window::before { left: 0; }
   .window::after { right: 0; }
   .window > * { position: relative; z-index: 1; }
+  /* the large arch: from the top of the portrait down to the straight sides of the name card */
+  .window > .arch {
+    position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none;
+    top: var(--arch-top, 0px); height: var(--arch-h, 200px);
+    border: var(--frame) solid var(--rust-black); border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;   /* a half-ellipse, not a perfect circle */
+  }
   main { max-width: none; margin: 0; padding: 12px 0 0; }
   footer.outside { max-width: 28rem; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
 
@@ -206,6 +213,7 @@
 
 
 <div class="window">
+<div class="arch" aria-hidden="true"></div>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait.jpg" alt="Bernardo vd Schepop" width="148" height="148">
@@ -382,7 +390,13 @@
   /* start the steel posts exactly at the bottom of the name card */
   (function () {
     function posts() { var w = document.querySelector('.window'), b = document.querySelector('.band'); if (!w || !b) return;
-      w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px'); }
+      w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px');
+      var p = b.querySelector('.portrait'); if (!p) return;
+      var wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var top = pr.top - wr.top;                       /* top of the portrait */
+      var sides = b.offsetTop + 70;                    /* where the name card's sides turn straight */
+      w.style.setProperty('--arch-top', top + 'px');
+      w.style.setProperty('--arch-h', (sides - top) + 'px'); }
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
   })();
