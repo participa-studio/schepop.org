@@ -177,6 +177,15 @@
   section.group h2:not(.shade) { z-index: 3; }
   /* a flat pane of foggy glass behind each title, filling the space between the bar above and the first window */
   section.group { position: relative; }
+  /* the two upper corners of each title pane are filled by the frame with a quarter-round, an inner arc as on old glazing */
+  section.group::after {
+    content: ""; position: absolute; z-index: 1; pointer-events: none;
+    --r: 18px;
+    left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--r);
+    background:
+      radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.5px), var(--rust-black) var(--r)) left top / var(--r) var(--r) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), var(--rust-black) var(--r)) right top / var(--r) var(--r) no-repeat;
+  }
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
