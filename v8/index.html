@@ -558,9 +558,9 @@
       var pts = e.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
       var gapPts = pts + ' ' + W + ',' + (H + 2) + ' ' + x0.toFixed(1) + ',' + (H + 2);
       var sv = a.querySelector('.shatter'); if (!sv) { sv = document.createElement('span'); sv.className = 'shatter'; sv.setAttribute('aria-hidden', 'true'); a.appendChild(sv); }
-      sv.style.left = bl + 'px'; sv.style.top = bt + 'px'; sv.style.right = 'auto'; sv.style.bottom = 'auto'; sv.style.width = W + 'px'; sv.style.height = H + 'px';
-      sv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;overflow:visible"><defs><clipPath id="shgap"><polygon points="' + gapPts + '"/></clipPath><filter id="shblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
-        '<g clip-path="url(#shgap)"><polyline points="' + pts + '" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="4" filter="url(#shblur)"/></g></svg>';
+      sv.style.left = '0px'; sv.style.top = '0px';   /* the pane's inside (padding box) is already the origin */ sv.style.right = 'auto'; sv.style.bottom = 'auto'; sv.style.width = W + 'px'; sv.style.height = H + 'px';
+      sv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="display:block;overflow:visible"><defs><clipPath id="shgap"><polygon points="' + gapPts + '"/></clipPath><filter id="shblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' +
+        '<g clip-path="url(#shgap)"><polyline points="' + pts + '" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="8" filter="url(#shblur)"/></g></svg>';
     }
     shatter(); window.addEventListener('resize', shatter); if (document.fonts && document.fonts.ready) document.fonts.ready.then(shatter);
     /* each pane of glass is its own piece: its own drip pattern (offset and scale), so the water never runs across a bar */
