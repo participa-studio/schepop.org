@@ -505,7 +505,7 @@
       /* a quarter of a circle whose diameter is the pane's full height, as Victorian glazing would draw it:
          the circle would touch the bar above, the bar below and the post. The quarter runs from the post at half height up into the bar above.
          The line's centre runs half a bar inside the frame, so its inner edge is flush with bar and post. */
-      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H / 2 + k, c = R - k;   /* centre at (c, c) */
+      var t = parseFloat(getComputedStyle(sec).getPropertyValue('--frame-bar')) || 3, k = t / 2, R = H * 0.62 + k, c = R - k;   /* centre at (c, c); a little larger than half the height, so the arc reads as reaching halfway down */
       var L = 'M' + (-k) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 1 ' + c.toFixed(2) + ' ' + (-k);
       var Rt = 'M' + (W + k).toFixed(2) + ' ' + c.toFixed(2) + ' A' + R.toFixed(2) + ' ' + R.toFixed(2) + ' 0 0 0 ' + (W - c).toFixed(2) + ' ' + (-k);
       el.innerHTML = '<svg style="overflow:visible" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '"><path d="' + L + '"/><path d="' + Rt + '"/></svg>';
