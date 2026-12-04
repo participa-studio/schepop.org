@@ -120,7 +120,7 @@
     box-shadow: none;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame) solid var(--rust-black);
-    border-radius: 50% 50% 3px 3px / 70px 70px 3px 3px;     /* the arched top pane */
+    border-radius: 50% 50% 5px 5px / 70px 70px 5px 5px;     /* the arched top pane; bottom corners just softened */
     text-align: center;
   }
   .band-inner { margin: 0 auto; padding: 0 12px 30px; }
@@ -197,6 +197,9 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* the outer corners of each box are just softened, no sharp 90-degree points */
+  section.group li:first-child a.row { border-top-left-radius: 5px; border-top-right-radius: 5px; }
+  section.group li:last-child a.row { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
 </style>
 </head>
 <body>
@@ -435,9 +438,10 @@
         var st = sec.getBoundingClientRect().top - wr0.top, top = st + (parseFloat(getComputedStyle(sec).getPropertyValue('--pane-top')) || 0), h = parseFloat(getComputedStyle(sec).getPropertyValue('--pane-h')) || 0;
         if (h > 0) stops.push([top - pt, top - pt + h]);
       });
-      var g = [], last = 0;
-      stops.forEach(function (q) { g.push(col + ' ' + last + 'px', col + ' ' + q[0] + 'px', 'transparent ' + q[0] + 'px', 'transparent ' + q[1] + 'px'); last = q[1]; });
-      g.push(col + ' ' + last + 'px', col + ' 100%');
+      /* each run of post stops 5px short of a box's corner, so the softened corners stay soft */
+      var r = 5, g = ['transparent 0px'], last = 2;
+      stops.forEach(function (q) { g.push('transparent ' + (last + r) + 'px', col + ' ' + (last + r) + 'px', col + ' ' + (q[0] - r) + 'px', 'transparent ' + (q[0] - r) + 'px'); last = q[1]; });
+      g.push('transparent ' + (last + r) + 'px', col + ' ' + (last + r) + 'px', col + ' calc(100% - ' + r + 'px)', 'transparent calc(100% - ' + r + 'px)');
       w.style.setProperty('--posts-bg', 'linear-gradient(to bottom, ' + g.join(', ') + ')');
       var p = b.querySelector('.portrait'); if (!p) return;
       var wr = w.getBoundingClientRect(), pr = p.getBoundingClientRect();
