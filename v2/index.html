@@ -164,16 +164,17 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
-  /* the name block spaced exactly as on v3: portrait to the name's baseline 95 px, name to the line under it 30.7 px, that line to the bottom of the card 24.7 px */
-  header.band img.portrait { margin-bottom: 57px !important; }
-  header.band .role { margin-top: -1.2px !important; }
-  header.band .band-inner { padding-bottom: 15.4px !important; }
-  header.band { margin-top: 125px !important; }   /* the portrait starts at the same height as on v3 */
+  /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
+  header.band img.portrait { margin-bottom: 20px !important; }
+  header.band .role { margin-top: 9px !important; }
+  header.band .band-inner { padding-bottom: 28.7px !important; }
+  header.band { margin-top: 158px !important; }   /* the portrait starts 41 px from the top, as on the live page */
   /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
   header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
-  header.band h1 { font-size: min(44px, calc((min(100vw, 28rem) - 76px) / 8.3)); }   /* the name at the same size as on v5 to v10 */
   /* only without scripting: a fixed photo, so the page is never bare. With scripting, the script loads one photo only */
   html:not(.js) .sea .layer.on { background-image:linear-gradient(rgba(12,18,30,.3),rgba(12,18,30,.3)),url(images/canopy-1200.jpg); }
+  /* spacing taken from the live page: the name at the live size, and more room above the portrait */
+  header.band h1 { font-size: clamp(32px, 8.6vw, 40px) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>

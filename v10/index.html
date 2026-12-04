@@ -318,13 +318,16 @@
   section.group[aria-labelledby="h-work"] li:not(:last-child) a.row { border-bottom-width: 1px; }
   section.group[aria-labelledby="h-work"] ul li + li a.row { border-top-width: 1px; margin-top: -1px; }
   section.group li:first-child a.row { border-top-width: var(--frame-group); }   /* the bar under each title, 6 px like the bar above it */
-  /* the name block spaced exactly as on v3: portrait to the name's baseline 95 px, name to the line under it 30.7 px, that line to the bottom of the card 24.7 px */
-  header.band img.portrait { margin-bottom: 57.0px !important; }
-  header.band .role { margin-top: -1.2px !important; }
-  header.band .band-inner { padding-bottom: 10.3px !important; }
+  /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
+  header.band img.portrait { margin-bottom: 20px !important; }
+  header.band .role { margin-top: 9px !important; }
+  header.band .band-inner { padding-bottom: 23.6px !important; }
   /* only without scripting: a fixed photo, so the page is never bare. With scripting, the script loads one photo only */
   html:not(.js) .sea .layer.on { background-image:linear-gradient(rgba(12,18,30,.3),rgba(12,18,30,.3)),url(images/canopy-1200.jpg); }
-  header.band .portrait-shade { margin: calc(-148px - 57px) auto 57px !important; }   /* the shade sits exactly on the portrait */
+  header.band .portrait-shade { margin: calc(-148px - 20px) auto 20px !important; }   /* the shade sits exactly on the portrait */
+  /* spacing taken from the live page: the name at the live size, and more room above the portrait */
+  header.band h1 { font-size: clamp(32px, 8.6vw, 40px) !important; }
+  div.window { margin-top: 153px !important; }   /* the portrait starts 41 px from the top, as on the live page */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
