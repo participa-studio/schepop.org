@@ -23,7 +23,7 @@
     --fog-blur: 14px;
     /* Glass of the name card and the pills: adjust these */
     --glass-blur: 9px;                          /* how frosted: low, so shapes behind stay faintly visible, as through old greenhouse glass */
-    --glass-tint: rgba(104, 116, 112, 0.34);    /* misty grey-green film; last number = how milky */
+    --glass-tint: rgba(70, 82, 78, 0.48);    /* misty grey-green film; last number = how milky */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
     --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
@@ -86,7 +86,7 @@
   /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
   .window > .fan {
     position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     clip-path: var(--fan-clip, inset(100%));
   }
@@ -130,7 +130,7 @@
     position: relative; isolation: isolate;
     width: 100%;
     margin: 120px 0 0;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     box-shadow: var(--recess);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-card) solid var(--rust-black);
@@ -195,7 +195,7 @@
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     box-shadow: var(--recess);
   }
@@ -207,7 +207,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 16px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     box-shadow: var(--recess);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-bar) solid var(--pill-edge);
@@ -235,7 +235,7 @@
   a.row.cracked, a.row.chipped, a.row.shattered { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   a.row.cracked::before, a.row.chipped::before, a.row.shattered::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
     background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     box-shadow: var(--recess);
@@ -286,6 +286,19 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* the three title panes (Work, Ocean, Personal) are sheets of fine fluted glass, like the name card */
+  section.group::before {
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width)),
+      var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
+    background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0, 0 0;
+    background-size: auto, var(--ts, 210px) auto, auto, auto;
+  }
 </style>
 </head>
 <body>
@@ -584,6 +597,15 @@
         el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
         el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
         el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+        /* most panes are slightly different sheets: a little greener, greyer, warmer, lighter or darker,
+           some catching more light at one edge than the other */
+        var tints = [[150, 175, 150], [120, 130, 128], [190, 180, 150], [235, 240, 235], [20, 30, 26], [140, 165, 170], [30, 40, 36]];
+        if (rnd() < 0.7) {
+          var t = tints[Math.floor(rnd() * tints.length)], a1 = (0.04 + rnd() * 0.10), a2 = a1 * (0.3 + rnd() * 0.9);
+          el.style.setProperty('--tw', 'rgba(' + t.join(',') + ',' + a1.toFixed(3) + ')');
+          el.style.setProperty('--tw2', 'rgba(' + t.join(',') + ',' + a2.toFixed(3) + ')');
+          el.style.setProperty('--tw-dir', Math.round(rnd() * 360) + 'deg');
+        }
       });
     })();
     /* the line under the name is set to exactly the width of the name, as a justified block */
