@@ -328,10 +328,36 @@
   header.band .role { color: #EFE6CC; }   /* the tagline in the same cream as the button text */
   header.band img.portrait { padding: 2px; background: var(--gold); }   /* a thin moss green ring inside the frame ring */
   footer .ornament, footer, footer a { color: #EFE6CC !important; }   /* the Z, the footer line and the photo credit in the cream of the button text */
-  :root { --flute-light: 0; --flute-shade: 0; }   /* no fluted glass on v7: the ribs are switched off on the name card and the Personal title pane */
+  :root { --flute-light: 0.05; --flute-shade: 0.08; --glass-tex: linear-gradient(transparent, transparent); }   /* swapped with v9: fine fluted glass in every pane, no drips   /* no fluted glass on v7: the ribs are switched off on the name card and the Personal title pane */
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
+  /* fluted glass in every pane, taken from v9 */
+  /* the three title panes (Work, Ocean, Personal) are sheets of fine fluted glass, like the name card */
+  section.group::before {
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width)),
+      var(--glass-tex), linear-gradient(var(--tw-dir, 180deg), var(--tw, transparent), var(--tw2, transparent)), var(--glass-tint);
+    background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0, 0 0;
+    background-size: auto, var(--ts, 210px) auto, auto, auto;
+  }
+  /* v9: every pane is fine fluted glass, over its own shade */
+  a.row::before, .window > .fan::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0) 0,
+      rgba(255,255,255,var(--flute-light)) calc(var(--flute-width) * 0.18),
+      rgba(255,255,255,0) calc(var(--flute-width) * 0.45),
+      rgba(0,0,0,0) calc(var(--flute-width) * 0.55),
+      rgba(0,0,0,var(--flute-shade)) calc(var(--flute-width) * 0.92),
+      rgba(0,0,0,0) var(--flute-width));
+  }
+  .window > .fan::before { z-index: 0; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>

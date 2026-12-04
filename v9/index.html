@@ -343,6 +343,8 @@
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
+  /* swapped with v11: plain glass with condensation drips per pane, no fluting */
+  :root { --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat; --flute-light: 0; --flute-shade: 0; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
