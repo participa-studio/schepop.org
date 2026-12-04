@@ -29,8 +29,8 @@
     --flute-shade: 0.08;                        /* how dark the shaded side of each rib is */
     /* Link pills: outline. The glass itself (blur and tint) is set above and shared with the name card. */
     --frame: 6px;                                   /* thickness of the steel window frames */
-    --rust-black: #1C3833;                          /* deep verdigris: dark blue-green painted steel (name kept for the existing rules) */
-    --patina: rgba(74, 122, 108, 0.45);             /* a faint lighter line along the steel edges; keep it subtle */
+    --rust-black: #121212;                          /* steel black (name kept for the existing rules) */
+    --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
     --window-frame: 8px;                            /* the outer frame of the floating window */
     --pill-edge: var(--rust-black);
     --ink: #FFFFFF;
@@ -59,13 +59,20 @@
   .layer.on { opacity: 1; }
 
   /* the floating window: one steel frame with an arched top, standing in the photo like a greenhouse front */
+  /* no frame around everything: two steel posts run down both sides,
+     joining the name card and every run of windows, and stop before the footer */
   .window {
-    width: min(calc(100% - 24px), 28rem); margin: 72px auto 0;
-    border: var(--window-frame) solid var(--rust-black);
-    border-radius: 50% 50% 6px 6px / 130px 130px 6px 6px;
-    box-shadow: inset 0 0 0 1px var(--patina), 0 0 0 1px var(--patina), 0 10px 30px rgba(0,0,0,.25);
-    padding: 0 8px 14px;
+    position: relative;
+    width: min(calc(100% - 32px), calc(28rem - 32px)); margin: 72px auto 0;
+    padding: 0 0 4px;
   }
+  .window::before, .window::after {
+    content: ""; position: absolute; top: var(--posts-top, 230px); bottom: 0; width: var(--frame);
+    background: var(--rust-black); box-shadow: 0 0 0 1px var(--patina); z-index: 0;
+  }
+  .window::before { left: 0; }
+  .window::after { right: 0; }
+  .window > * { position: relative; z-index: 1; }
   main { max-width: none; margin: 0; padding: 12px 0 0; }
   footer.outside { max-width: 28rem; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
 
@@ -128,11 +135,11 @@
     font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
     /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
        (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
-    font-size: calc((min(100vw - 24px, 28rem) - 2 * var(--window-frame) - 16px - 72px) / 3.91); line-height: 1;
+    font-size: calc((min(100vw - 24px, 28rem) - 32px - 72px) / 3.91); line-height: 1;
     position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
     margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
     color: var(--rust-black);                  /* cut from the same steel as the frame */
-    text-shadow: 0 0 1px rgba(120, 170, 150, 0.95), 0 0 2px rgba(120, 170, 150, 0.55), 0 1px 0 rgba(120, 170, 150, 0.6);   /* patina catching the light on the steel edges */
+    text-shadow: 0 0 1px rgba(255,255,255,0.55), 0 0 2px rgba(255,255,255,0.25);   /* light catching the steel edges */
   }
   section.group ul { position: relative; z-index: 1; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -372,6 +379,15 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener('load', place);
     window.addEventListener('resize', place);
+  })();
+</script>
+<script>
+  /* start the steel posts exactly at the bottom of the name card */
+  (function () {
+    function posts() { var w = document.querySelector('.window'), b = document.querySelector('.band'); if (!w || !b) return;
+      w.style.setProperty('--posts-top', (b.offsetTop + b.offsetHeight - 2) + 'px'); }
+    posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
   })();
 </script>
 </body>
