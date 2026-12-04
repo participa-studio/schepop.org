@@ -216,6 +216,11 @@
   footer a { color: inherit; }
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
+  /* no posts beside the titles: the side lines belong only to the name card and the buttons */
+  .window::before, .window::after { display: none; }
+  /* thin 2 px lines between the buttons; 6 px above and below each block */
+  section.group li:not(:last-child) a.row { border-bottom-width: 2px; }
+  ul li + li a.row { border-top-width: 2px; margin-top: -2px; }
 </style>
 </head>
 <body>
