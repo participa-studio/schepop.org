@@ -13,7 +13,7 @@
 <link rel="me" href="https://mastodon.social/@schepop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
@@ -121,15 +121,12 @@
   section.group + .dots { margin-top: 30px; }
   .panel + .dots { margin-top: 30px; }
   section.group h2 { text-align: center; margin-bottom: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
-  /* section titles in Ballet, a flowing calligraphic script */
+  /* section titles: a clean grotesque, all capitals, widely spaced */
   section.group h2 {
-    font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
-    /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
-       (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
-    font-size: calc((min(100vw, 28rem) - 32px - 62px) / 3.91); line-height: 1;
-    position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
-    margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
-    text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
+    font-family: "Inter", system-ui, sans-serif; font-style: normal; font-weight: 600;
+    font-size: 15px; line-height: 1; letter-spacing: 0.32em; text-transform: uppercase;
+    padding-left: 0.32em;                      /* balances the spacing after the last letter, so the word sits centred */
+    margin: 0 0 14px; text-shadow: 0 1px 10px rgba(0,0,0,.5);
   }
   section.group ul { position: relative; z-index: 1; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -346,10 +343,7 @@
         h.style.marginBottom = (3 - gap) + 'px';
       });
     }
-    place();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    window.addEventListener('load', place);
-    window.addEventListener('resize', place);
+    /* not used with the grotesque titles */
   })();
 </script>
 </body>
