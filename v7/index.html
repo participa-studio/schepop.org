@@ -301,10 +301,12 @@
     background-position: 0 0, var(--tx, 0px) var(--ty, 0px), 0 0, 0 0;
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
-  /* v7: the link text and icons are the same near-black steel as the frames, titles and name */
-  a.row, a.row .label, a.row .meta, a.row .icon { color: var(--rust-black); }
-  a.row .meta { opacity: 1; font-weight: 500; }   /* full strength and a touch heavier, so the second line reads on the glass */
-  a.row .text { text-shadow: 0 0 2px rgba(225, 232, 226, 0.9), 0 0 6px rgba(225, 232, 226, 0.6); }   /* a pale halo lifts the dark letters off the drips */
+  /* v7: darker glass, and all the text and icons in aged gold */
+  :root { --glass-tint: rgba(26, 34, 30, 0.62); --gold: #B39A62; }   /* darker grey-green film; last number = how dark */
+  a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
+  footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
+  a.row .meta { opacity: 1; font-weight: 400; }
+  a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }   /* a soft dark shade, as on the other versions */
 </style>
 </head>
 <body>
