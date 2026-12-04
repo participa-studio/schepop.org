@@ -594,7 +594,8 @@
     function matchFern() {
       var n = document.querySelector('.window'), f = document.querySelector('footer .fern'); if (!n || !f) return;
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
-      f.style.fontSize = '12px'; var target = n.getBoundingClientRect().width - 8;
+      var pane = document.querySelector('section.group:last-of-type li:last-child a.row');
+      f.style.fontSize = '12px'; var target = pane ? pane.clientWidth - 16 : n.getBoundingClientRect().width - 36;   /* within the width of the glass in the window above, with a little air */
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
     matchFern(); window.addEventListener('resize', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
