@@ -315,6 +315,7 @@
   header.band .band-inner { padding-bottom: 10.3px !important; }
   /* only without scripting: a fixed photo, so the page is never bare. With scripting, the script loads one photo only */
   html:not(.js) .sea .layer.on { background-image:linear-gradient(rgba(12,18,30,.3),rgba(12,18,30,.3)),url(images/canopy-1200.jpg); }
+  header.band .portrait-shade { margin: calc(-148px - 57px) auto 57px !important; }   /* the shade sits exactly on the portrait */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
