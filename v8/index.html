@@ -235,6 +235,11 @@
     box-shadow: var(--recess);
     clip-path: polygon(0 0, calc(100% - 30px) 0, calc(100% - 13px) 11px, 100% 21px, 100% 100%, 0 100%);   /* a small triangle missing from the corner */
   }
+  /* the broken edge of the glass: a one-pixel darker line along the break, for the glass's thickness (half of a 2px line, the other half falls in the gap) */
+  a.row.cracked::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 21' preserveAspectRatio='none'><polyline points='0,0 17,11 30,21' fill='none' stroke='rgba(0,0,0,0.5)' stroke-width='2'/></svg>") right top / 30px 21px no-repeat, var(--glass-tex), var(--glass-tint);
+    background-position: right top, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: 30px 21px, var(--ts, 210px) auto, auto; }
+  a.row.chipped::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28' preserveAspectRatio='none'><polyline points='44,28 31,19 18,15 9,6 0,0' fill='none' stroke='rgba(0,0,0,0.5)' stroke-width='2'/></svg>") left bottom / 44px 28px no-repeat, var(--glass-tex), var(--glass-tint);
+    background-position: left bottom, var(--tx, 0px) var(--ty, 0px), 0 0; background-size: 44px 28px, var(--ts, 210px) auto, auto; }
   /* and a tinier chip off the bottom-left corner of another pane */
   a.row.chipped::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 31px calc(100% - 9px), 18px calc(100% - 13px), 9px calc(100% - 22px), 0 calc(100% - 28px)); }
   /* a run of windows: neighbouring frames share one steel bar */
@@ -288,7 +293,7 @@
 <svg class="rays" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
-    <img class="portrait" src="images/portrait-frame-tone.jpg" alt="Bernardo vd Schepop" width="163" height="163"><span class="portrait-shade" aria-hidden="true"></span>
+    <img class="portrait" src="images/portrait-frame-tone-2.jpg" alt="Bernardo vd Schepop" width="163" height="163"><span class="portrait-shade" aria-hidden="true"></span>
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem</p>
   </div>
@@ -616,6 +621,11 @@
       });
       for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((bcx + bx * Math.cos(th2)).toFixed(1) + 'px ' + (bcy - by * Math.sin(th2) + 400).toFixed(1) + 'px'); }
       var fan = w.querySelector('.fan'); if (fan) fan.style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
+      if (chip !== null) {
+        var e = [[chip + 0.07, 0], [chip + 0.03, 9], [chip + 0.005, 14], [chip - 0.025, 8], [chip - 0.045, 11], [chip - 0.07, 0]].map(function (q) {
+          return (acx + (ix - q[1]) * Math.cos(q[0])).toFixed(1) + ',' + (acy - (iy - q[1]) * Math.sin(q[0])).toFixed(1); });
+        svg.insertAdjacentHTML('beforeend', '<polyline points="' + e.join(' ') + '" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>');
+      }
     }
     window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
