@@ -15,7 +15,7 @@
 <link rel="me" href="https://mastodon.social/@schepop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
@@ -158,10 +158,13 @@
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
   /* the name block spaced exactly as on v3: portrait to the name's baseline 95 px, name to the line under it 30.7 px, that line to the bottom of the card 24.7 px */
-  header.band img.portrait { margin-bottom: 62.0px !important; }
-  header.band .role { margin-top: 7.0px !important; }
-  header.band .band-inner { padding-bottom: 17.2px !important; }
+  header.band img.portrait { margin-bottom: 57px !important; }
+  header.band .role { margin-top: -1.2px !important; }
+  header.band .band-inner { padding-bottom: 15.4px !important; }
   header.band { margin-top: 125px !important; }   /* the portrait starts at the same height as on v3 */
+  /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
+  header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
+  header.band h1 { font-size: min(44px, calc((min(100vw, 28rem) - 76px) / 8.3)); }   /* the name at the same size as on v5 to v10 */
 </style>
 </head>
 <body>
@@ -179,7 +182,7 @@
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
     <h1 id="name">Bernardo vd Schepop</h1>
-    <p class="role">Designer, maker and sailor · Haarlem, NL</p>
+    <p class="role">Designer, maker and sailor · Haarlem</p>
   </div>
 </header>
 
@@ -366,6 +369,20 @@
     }
     gap30(); window.addEventListener('load', gap30); window.addEventListener('resize', gap30);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(gap30);
+  })();
+</script>
+<script>
+  /* the line under the name is set to exactly the width of the name, as one block */
+  (function () {
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole); window.addEventListener('load', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
   })();
 </script>
 </body>
