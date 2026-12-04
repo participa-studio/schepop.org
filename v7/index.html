@@ -88,7 +88,7 @@
   /* the fanlight panes: same glass as the windows, between the large arch and the name card's arch */
   .window > .fan {
     position: absolute; left: 0; top: -400px; width: 100%; height: calc(100% + 400px); z-index: 0; pointer-events: none;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     clip-path: var(--fan-clip, inset(100%));
   }
@@ -132,7 +132,7 @@
     position: relative; isolation: isolate;
     width: 100%;
     margin: 120px 0 0;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
     box-shadow: var(--recess);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-card) solid var(--rust-black);
@@ -197,7 +197,7 @@
   section.group::before {
     content: ""; position: absolute; z-index: 0; pointer-events: none;
     left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px);
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     box-shadow: var(--recess);
   }
@@ -209,7 +209,7 @@
     display: flex; align-items: center; gap: 16px;
     padding: 10px 16px; min-height: 60px;
     color: var(--ink); text-decoration: none;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
     box-shadow: var(--recess);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     border: var(--frame-bar) solid var(--pill-edge);
@@ -237,7 +237,7 @@
   a.row.cracked, a.row.chipped, a.row.shattered { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   a.row.cracked::before, a.row.chipped::before, a.row.shattered::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-    background: var(--glass-tex), var(--glass-tint);
+    background: var(--glass-tex), linear-gradient(var(--tw, transparent), var(--tw, transparent)), var(--glass-tint);
     background-position: var(--tx, 0px) var(--ty, 0px), 0 0; background-size: var(--ts, 210px) auto, auto;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     box-shadow: var(--recess);
@@ -340,7 +340,7 @@
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
-      <li><a class="row aged" href="https://redseal.life/">
+      <li><a class="row" href="https://redseal.life/">
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
@@ -586,6 +586,10 @@
         el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
         el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
         el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+        /* a few panes are slightly different sheets: a little greener, greyer, warmer, lighter or darker */
+        var tints = [[150, 175, 150], [120, 130, 128], [190, 180, 150], [235, 240, 235], [40, 52, 46], [140, 165, 170]];
+        var t = tints[Math.floor(rnd() * tints.length)], al = (0.05 + rnd() * 0.09).toFixed(3);
+        if (rnd() < 0.35) el.style.setProperty('--tw', 'rgba(' + t.join(',') + ',' + al + ')');   /* only about one pane in three */
       });
     })();
     /* the line under the name is set to exactly the width of the name, as a justified block */
