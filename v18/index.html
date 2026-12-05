@@ -366,8 +366,8 @@
   .basin .fern .fl3 { left: 0.06em; }   /* moved 15px left (on a large phone), so the tall l and h clear the g and the f above */
   /* test: the name in Fleur De Leah, sized so it spans the same width as before */
   header.band h1 { font-family: "Fleur De Leah", "Source Serif 4", serif !important; font-style: normal !important; font-size: var(--name-fleur, min(44px, 10.5vw)) !important; line-height: 1.1 !important; word-spacing: 0.12em; }
-  header.band h1 { position: relative; z-index: 2; }   /* the signature runs over the tagline */
-  header.band .role { position: relative; z-index: 1; }
+  header.band h1 { position: relative; z-index: 1; }
+  header.band .role { position: relative; z-index: 2; }   /* the tagline now runs in front of the signature's tails, and is set off to the right, tucked in under the bowls of the B */
   .basin .fern { line-height: 1.02 !important; }   /* the lines tucked close; the h of "house" rises between the g and the f above */
   a.row .icon svg.lock { transform: scale(0.82); }   /* the private account marked by a small lock in place of the Instagram mark */
 </style>
@@ -849,6 +849,9 @@
       var rcs = getComputedStyle(role), rfs = parseFloat(rcs.fontSize), lh = parseFloat(rcs.lineHeight) || rfs * 1.5;
       var capTop = role.getBoundingClientRect().top + (lh - rfs * 0.73) / 2;        /* top of the tagline's capitals */
       role.style.setProperty('margin-top', (base + desc - 3 - capTop - fs * 0.17) + 'px', 'important');      /* the deepest tail (the leaves under the S) ends just inside the capitals; the canvas undercounts those leaves, hence the extra */
+      /* set the tagline off to the right, as far as the card allows (up to 0.9em), keeping at least 28px from the steel */
+      role.style.left = '0px'; var rg = document.createRange(); rg.selectNodeContents(role); var tr = rg.getBoundingClientRect(), brr = band.getBoundingClientRect();
+      var room = (brr.right - tr.right) - 28; role.style.left = Math.max(0, Math.min(rfs * 0.9, room)) + 'px';
     }
     fitName(); window.addEventListener('resize', fitName); window.addEventListener('orientationchange', function () { setTimeout(fitName, 250); }); window.addEventListener('load', fitName); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName); setTimeout(fitName, 600);
     flip(); window.addEventListener('resize', flip); window.addEventListener('load', flip); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flip); setTimeout(flip, 600);
