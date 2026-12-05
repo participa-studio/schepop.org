@@ -460,6 +460,12 @@
     background-repeat: no-repeat; background-size: var(--gw, 100%) var(--gh, 100%); background-position: var(--gx, 0) var(--gy, 0); }
   section.group > .glare { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .glare, .basin-glass > .glare { z-index: 0; }
+  /* golden hour: the late sun low behind the window warms the glass, amber at the top of the screen, fading to clear glass lower down */
+  .amber { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; mix-blend-mode: soft-light;
+    background: linear-gradient(to bottom, rgba(255, 150, 40, 0.60) 0%, rgba(255, 165, 60, 0.38) 30%, rgba(255, 180, 90, 0.14) 60%, transparent 85%);
+    background-repeat: no-repeat; background-size: var(--gw, 100%) var(--gh, 100%); background-position: var(--gx, 0) var(--gy, 0); }
+  section.group > .amber { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
+  .window > .fan > .amber, .basin-glass > .amber { z-index: 0; }
 </style>
 </head>
 <body>
@@ -970,11 +976,11 @@
   /* summer glare: one glare for the whole window, each pane showing its own piece */
   (function () {
     var win = document.querySelector('.window'); if (!win) return;
-    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; var d = document.createElement('div'); d.className = 'glare'; d.setAttribute('aria-hidden', 'true'); el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; ['glare', 'amber'].forEach(function (c) { var d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); el.insertBefore(d, el.firstChild); }); }
     add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row:not(.cracked):not(.chipped):not(.shattered)').forEach(add);
-    var gl = [].slice.call(document.querySelectorAll('.glare')), busy = false;
+    var gl = [].slice.call(document.querySelectorAll('.glare, .amber')), busy = false;
     function place() {
       busy = false; var wr = win.getBoundingClientRect(), k = wr.width / (win.offsetWidth || wr.width) || 1;
       var W = window.innerWidth / k, H = window.innerHeight / k;
