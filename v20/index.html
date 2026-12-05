@@ -29,6 +29,7 @@
   @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
   @media (max-width: 819px) { .bg img.leaf { object-position: 38% 50% !important; transform: scaleX(-1); } }
   @media (max-width: 819px) { .bg img.lamp { object-position: 52% 50% !important; } }
+  @media (max-width: 819px) { .bg img.panel { object-position: 0% 50% !important; transform: scaleX(-1); opacity: 0.3; } }   /* on phones the panel lines run behind the text, so they are faded right back */
   @media (max-width: 819px) { .bg img.cube { object-position: 44% 50% !important; } }   /* the cube half off the right edge */   /* the lamp is large: on phones only the edge of its ring shows at the right */   /* on phones the leaf slips half off the right edge, where the lines of text are shortest */
   @media (max-width: 819px) { .bg::after { background: rgba(255,255,255,0.4); } .bg figcaption { display: none; } }
   .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
@@ -115,8 +116,9 @@
              ['bw-room', 'H&CO', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-white-room-lKPAq16vK5g'],
              ['bw-planes', 'Gabriel Komorov', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-person-on-a-snowboard-p5N3PVOOF_0'],
              ['bw-lamp', 'Alexander von Schulz', 'https://unsplash.com/photos/a-black-and-white-close-up-of-a-street-lamp-e70wa8EIJ7s'],
-             ['bw-cube', 'Klim Musalimov', 'https://unsplash.com/photos/white-and-black-checkered-square-KWprYSkl-3w']][Math.floor(Math.random() * 7)];
-    var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-wall' || p[0] === 'bw-room') ph.style.objectPosition = '0% 50%'; if (p[0] === 'bw-leaf' || p[0] === 'bw-lamp' || p[0] === 'bw-cube') { ph.style.objectPosition = '14% 50%'; ph.classList.add('leaf'); } if (p[0] === 'bw-lamp') ph.classList.add('lamp'); if (p[0] === 'bw-cube') ph.classList.add('cube');   /* the whole leaf, set to the left, clear of the list */   /* the tree shadow kept to the left */
+             ['bw-cube', 'Klim Musalimov', 'https://unsplash.com/photos/white-and-black-checkered-square-KWprYSkl-3w'],
+             ['bw-panel', 'Ev', 'https://unsplash.com/photos/rectangular-white-panel-3d-wallpaper-zQtmZjMdejU']][Math.floor(Math.random() * 8)];
+    var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-wall' || p[0] === 'bw-room' || p[0] === 'bw-panel') ph.style.objectPosition = '0% 50%'; if (p[0] === 'bw-panel') ph.classList.add('panel'); if (p[0] === 'bw-leaf' || p[0] === 'bw-lamp' || p[0] === 'bw-cube') { ph.style.objectPosition = '14% 50%'; ph.classList.add('leaf'); } if (p[0] === 'bw-lamp') ph.classList.add('lamp'); if (p[0] === 'bw-cube') ph.classList.add('cube');   /* the whole leaf, set to the left, clear of the list */   /* the tree shadow kept to the left */
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
 </script>
