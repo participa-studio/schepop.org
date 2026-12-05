@@ -345,7 +345,7 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(64, 78, 66, 0.46); --gold: #9FB56A; }   /* darker grey-green film; last number = how dark */
+  :root { --glass-tint: rgba(76, 80, 60, 0.46); --gold: #9FB56A; }   /* darker grey-green film; last number = how dark */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -418,16 +418,16 @@
   /* the window no longer ends at the last button: the closing panel continues below, so the posts and the last pane meet it square, without rounded corners */
   section.group[aria-labelledby="h-personal"] li:last-child a.row { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
   .window::before, .window::after { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
-  /* spring, after a misted window in the morning: a fine fog of droplets over every pane, and in the lower part of each pane
-     the condensation has started to run, leaving streaks */
+  /* spring, after a misted window in the morning: a dense even film of fog on every pane, and here and there a drop has run down
+     and wiped a clear line through it */
   .fog-runs { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: url(images/condensation.png) 0 0 / 210px auto repeat;
-    -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.75) 35%, transparent 75%);
-            mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.75) 35%, transparent 75%); }
+    background: rgba(238, 226, 192, 0.24);
+    -webkit-mask-image: url(images/fog-streaks.png); -webkit-mask-size: 210px auto; -webkit-mask-repeat: repeat;
+            mask-image: url(images/fog-streaks.png); mask-size: 210px auto; mask-repeat: repeat; }
   section.group > .fog-runs { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); }
   /* after a misted window at golden hour: a low warm light falls in from the upper right and blooms in the mist, softening the greens */
   .sea::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: screen;
-    background: radial-gradient(ellipse 90% 70% at 88% 8%, rgba(255, 214, 150, 0.30) 0%, rgba(240, 190, 160, 0.14) 40%, rgba(200, 160, 200, 0.06) 65%, transparent 85%); }
+    background: radial-gradient(ellipse 110% 85% at 92% 18%, rgba(255, 222, 160, 0.42) 0%, rgba(250, 205, 150, 0.22) 38%, rgba(230, 190, 160, 0.08) 65%, transparent 88%); }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
@@ -452,7 +452,7 @@
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
-<!-- spring glass: fogged window droplets from a photograph by Liana S (unsplash.com/photos/52sF0pX--9I); the runs in the lower panes after Mads Schmidt's misted window (unsplash.com/photos/VxjovvSQM2I) -->
+<!-- spring glass: fogged window droplets and the warm light after a photograph by Liana S (unsplash.com/photos/52sF0pX--9I); the runs in the lower panes after Mads Schmidt's misted window (unsplash.com/photos/VxjovvSQM2I) -->
 <div id="photos" hidden><i data-name="wisteria" data-t="0.27" data-bt="0.52" data-focus="center" data-group="spring" data-credit="Bernd Dittrich" data-url="https://unsplash.com/photos/flowering-wisteria-and-other-plants-in-a-garden-8Fv54ez7Lmw" data-top="#3d3c2f" data-bottom="#1c3313"></i><i data-name="japanesegarden" data-t="0.27" data-bt="0.52" data-focus="center" data-group="spring" data-credit="JW K" data-url="https://unsplash.com/photos/vibrant-flowers-bloom-in-a-beautiful-japanese-garden-wNPLUwybwfw" data-top="#4d4d2f" data-bottom="#414b2c"></i><i data-name="stonepath" data-t="0.27" data-bt="0.52" data-focus="center" data-group="spring" data-credit="Trac Vu" data-url="https://unsplash.com/photos/a-winding-stone-path-through-a-lush-green-garden-qUkiRjka12o" data-top="#474a2d" data-bottom="#373c31"></i><i data-name="cherryblossom" data-t="0.27" data-bt="0.52" data-focus="center" data-group="spring" data-credit="Naoki Suzuki" data-url="https://unsplash.com/photos/cherry-blossoms-bloom-in-a-beautiful-garden-IWFEhUqdocE" data-top="#474f4c" data-bottom="#494b3d"></i><i data-name="meadowflowers" data-t="0.27" data-bt="0.52" data-focus="center" data-group="spring" data-credit="Marina Lambreht" data-url="https://unsplash.com/photos/a-bunch-of-flowers-that-are-in-the-grass-GD1VWQv1pKo" data-top="#656d54" data-bottom="#142a15"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
@@ -947,7 +947,7 @@
 <script>
   /* spring: a run of condensation in the lower part of the name card, each title pane and each button */
   (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .fog-runs')) return; var d = document.createElement('div'); d.className = 'fog-runs'; d.setAttribute('aria-hidden', 'true'); d.style.backgroundPosition = Math.round(Math.random() * 200) + 'px ' + Math.round(Math.random() * 300) + 'px'; el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .fog-runs')) return; var d = document.createElement('div'); d.className = 'fog-runs'; d.setAttribute('aria-hidden', 'true'); var mp = Math.round(Math.random() * 200) + 'px ' + Math.round(Math.random() * 300) + 'px'; d.style.webkitMaskPosition = mp; d.style.maskPosition = mp; el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row').forEach(add);
