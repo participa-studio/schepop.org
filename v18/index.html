@@ -356,6 +356,9 @@
   /* the Work pane's corner arcs, mirrored across the bar into the bottom corners of the name card */
   .window > svg.flip-arcs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
   .window > svg.flip-arcs path { fill: none; stroke: var(--rust-black); }
+  /* the name block moved up 10px, so the space under it matches the space above, now that the arcs sit in the card's bottom corners */
+  header.band img.portrait { margin-bottom: 35px !important; }
+  header.band .band-inner { padding-bottom: 35px !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
