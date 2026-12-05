@@ -496,9 +496,8 @@
 </script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 <script>document.documentElement.classList.add('loading');</script>
 <style>
-  /* the window stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
-  .window, footer.outside { transition: opacity 0.5s ease; }
-  html.loading .window, html.loading footer.outside { opacity: 0; }
+  /* the window stays hidden until the fonts are in and every bar, arch and pane is in place, then appears at once, glass and blur together (a fade would delay the blur) */
+  html.loading .window, html.loading footer.outside { visibility: hidden; }
 </style>
 </head>
 <body>
