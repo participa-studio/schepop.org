@@ -511,6 +511,19 @@
   nav.seasons a svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
+<style>
+  /* winter trial: hovering the boss lets the other seasons slide out below it, one steel circle each, in a vertical line */
+  .season-menu { position: absolute; left: 50%; top: 40px; width: 28px; margin-left: -14px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .season-menu::before { content: ""; position: absolute; pointer-events: inherit; left: -10px; right: -10px; top: -16px; height: 18px; }   /* a bridge, so the pointer can travel from the boss to the list */
+  nav.seasons .season-menu a { position: relative; left: auto; top: auto; margin: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--rust-black); color: var(--c);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45); opacity: 0; transform: translateY(calc(-34px * (var(--i) + 1))) scale(0.6);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s, color 0.2s; transition-delay: calc(var(--i) * 0.04s); }
+  nav.seasons .season-menu a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav.seasons .season-menu a:hover, nav.seasons .season-menu a:focus-visible { color: #EFF2F4; }
+  nav.seasons:hover .season-menu, nav.seasons:focus-within .season-menu, nav.seasons.open .season-menu { pointer-events: auto; }
+  nav.seasons:hover .season-menu a, nav.seasons:focus-within .season-menu a, nav.seasons.open .season-menu a { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .season-menu a { transition: opacity 0.2s; transform: none; } }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -538,7 +551,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.0H-30.58A34 34 0 0 0 -8.92 -10.79A14 14 0 0 1 8.92 -10.79A34 34 0 0 0 30.58 -3.0H44V3.0H30.58A34 34 0 0 0 8.92 10.79A14 14 0 0 1 -8.92 10.79A34 34 0 0 0 -30.58 3.0H-44Z"/></svg><a href="/spring/" title="Winter · tap for Spring" aria-label="Next season: Spring"><svg aria-hidden="true"><use href="#g-winter"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.0H-30.58A34 34 0 0 0 -8.92 -10.79A14 14 0 0 1 8.92 -10.79A34 34 0 0 0 30.58 -3.0H44V3.0H30.58A34 34 0 0 0 8.92 10.79A14 14 0 0 1 -8.92 10.79A34 34 0 0 0 -30.58 3.0H-44Z"/></svg><a href="/spring/" title="Winter · tap for Spring" aria-label="Next season: Spring"><svg aria-hidden="true"><use href="#g-winter"/></svg></a><div class="season-menu"><a href="/spring/" title="Spring" aria-label="Spring" style="--c:#7C8C55;--i:0"><svg aria-hidden="true"><use href="#g-spring"/></svg></a><a href="/summer/" title="Summer" aria-label="Summer" style="--c:#D38D4C;--i:1"><svg aria-hidden="true"><use href="#g-summer"/></svg></a><a href="/autumn/" title="Autumn" aria-label="Autumn" style="--c:#BB7742;--i:2"><svg aria-hidden="true"><use href="#g-autumn"/></svg></a><a href="/tropical-rain/" title="Tropical Rain" aria-label="Tropical Rain" style="--c:#B39A62;--i:3"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></div></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -1050,6 +1063,15 @@
       n.style.setProperty('--badge-x', (w.offsetWidth / 2) + 'px'); var bw = parseFloat(getComputedStyle(bd).borderBottomWidth) || 6;   /* the bar is the name card's bottom border: centre on it exactly */
       n.style.setProperty('--badge-y', ((bd.getBoundingClientRect().bottom - wr.top) / k - bw / 2) + 'px'); }
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
+  })();
+</script>
+<script>
+  /* on touch screens the first tap on the boss opens the list instead of moving on; a tap elsewhere closes it */
+  (function () {
+    var n = document.querySelector('.window > nav.seasons'), a = n && n.querySelector(':scope > a'); if (!a) return;
+    var touch = window.matchMedia('(hover: none)').matches;
+    a.addEventListener('click', function (e) { if (touch && !n.classList.contains('open')) { e.preventDefault(); n.classList.add('open'); } });
+    document.addEventListener('click', function (e) { if (!n.contains(e.target)) n.classList.remove('open'); });
   })();
 </script>
 </body>
