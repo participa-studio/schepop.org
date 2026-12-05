@@ -876,7 +876,7 @@
       s += '<line x1="' + fm / 2 + '" y1="0" x2="' + fm / 2 + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<line x1="' + (W - fm / 2) + '" y1="0" x2="' + (W - fm / 2) + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<path d="M' + fm / 2 + ',' + Y + ' A' + (W / 2 - fm / 2) + ',' + (AH - fm / 2) + ' 0 0 0 ' + (W - fm / 2) + ',' + Y + '" stroke-width="' + fm + '"/>';
-      s += '<path d="M' + fm + ',' + Y + ' A' + (W / 2 - fm) + ',' + (R - fc / 2) + ' 0 0 0 ' + (W - fm) + ',' + Y + '" stroke-width="' + fc + '"/>';
+      s += '<path d="M' + fm / 2 + ',' + Y + ' A' + (W / 2 - fm / 2) + ',' + (R - fc / 2) + ' 0 0 0 ' + (W - fm / 2) + ',' + Y + '" stroke-width="' + fc + '"/>';   /* starts inside the side bar, so it grows out of it with no ledge */
       /* the two corner arcs of the title panes, repeated at the top corners of the fern panel */
       var arcs = document.querySelector('section.group[aria-labelledby="h-personal"] .arches svg'), fg = parseFloat(cs.getPropertyValue('--frame-group')) || 6;
       if (arcs) s += '<g transform="translate(' + fm + ',0)" stroke-width="' + fg + '">' + arcs.innerHTML + '</g>';
