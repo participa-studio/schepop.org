@@ -27,7 +27,7 @@
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
   @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
-  @media (max-width: 819px) { .bg img.leaf { object-position: 37% 50% !important; } }   /* on phones the leaf slips half off the left edge */
+  @media (max-width: 819px) { .bg img.leaf { object-position: 38% 50% !important; transform: scaleX(-1); } }   /* on phones the leaf slips half off the right edge, where the lines of text are shortest */
   @media (max-width: 819px) { .bg::after { background: rgba(255,255,255,0.4); } .bg figcaption { display: none; } }
   .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
   .credit-m a { color: inherit; text-decoration: none; }
