@@ -345,9 +345,9 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(38, 34, 26, 0.36); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
+  :root { --glass-tint: rgba(34, 28, 20, 0.56); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
   /* summer: clear glass, no fog and no drops; a softer blur, and the steel a touch lighter and warmer */
-  :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 9px; --rust-black: #23211D; }   /* clear summer glass, no texture */
+  :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 18px; --rust-black: #23211D; }   /* clear summer glass, no texture */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -463,6 +463,8 @@
                               transparent 43%, rgba(255, 250, 236, 0.22) 44.5%, rgba(255, 250, 236, 0.04) 46.5%, transparent 48%,
                               transparent 66%, rgba(255, 250, 236, 0.12) 72%, transparent 79%);
     background-repeat: no-repeat; background-size: var(--gw, 100%) var(--gh, 100%); background-position: var(--gx, 0) var(--gy, 0); }
+  header.band > .glare { opacity: 0.4; }   /* softer behind the name, so the gold reads */
+  section.group > .glare { opacity: 0.6; }   /* and behind the titles */
   section.group > .glare { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .glare, .basin-glass > .glare { z-index: 0; }
 </style>
