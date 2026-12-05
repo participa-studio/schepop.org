@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernardo vd Schepop · Designer, maker and sailor</title>
+<meta name="description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
+<meta name="author" content="Bernardo vd Schepop">
+<link rel="canonical" href="https://schepop.org/">
+<meta property="og:title" content="Bernardo vd Schepop · Designer, maker and sailor">
+<meta property="og:description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
+<meta property="og:site_name" content="schepop.org">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://schepop.org/">
+<meta property="og:image" content="https://schepop.org/images/portrait-tintype.jpg?v=2">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Portrait of Bernardo vd Schepop">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bernardo vd Schepop · Designer, maker and sailor">
+<meta name="twitter:description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
+<meta name="twitter:image" content="https://schepop.org/images/portrait-tintype.jpg?v=2">
+<meta property="og:type" content="website">
+<link rel="me" href="https://mastodon.social/@schepop">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://participa.design/#person",
+  "name": "Bernardo vd Schepop",
+  "alternateName": "Bernardo van de Schepop",
+  "givenName": "Bernardo",
+  "familyName": "van de Schepop",
+  "jobTitle": "Service designer and design leader",
+  "description": "Designer, maker and sailor in Haarlem, NL.",
+  "url": "https://schepop.org/",
+  "image": "https://schepop.org/images/portrait-tintype.jpg",
+  "address": {"@type": "PostalAddress", "addressLocality": "Haarlem", "addressCountry": "NL"},
+  "worksFor": {"@type": "Organization", "name": "Participa Design Studio", "url": "https://participa.design/"},
+  "sameAs": [
+    "https://www.linkedin.com/in/schepop/",
+    "https://www.linkedin.com/company/participa-design-studio/",
+    "https://participa.design/",
+    "https://participa.studio/",
+    "https://refloat.earth/",
+    "https://redseal.life/",
+    "https://www.youtube.com/@RedSealLife",
+    "https://www.instagram.com/participa.design.studio/",
+    "https://www.instagram.com/be.come.ocean/",
+    "https://www.instagram.com/redseal.life/",
+    "https://www.instagram.com/be.long.forest/",
+    "https://www.instagram.com/be.spoke.crafts/",
+    "https://www.instagram.com/schepop/"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
+    --pill-edge: rgba(255, 255, 255, 0.40);         /* the thin outline, same as the name card */
+    --ink: #FFFFFF;
+    --soft: rgba(255, 255, 255, 0.78);
+    --panel: rgba(18, 26, 40, 0.42);
+    --panel-edge: rgba(255, 255, 255, 0.32);
+    --pill: rgba(255, 255, 255, 0.80);
+    --pill-hover: #FFFFFF;
+    --pill-ink: #1B2333;
+    --deep: #141C2B;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--deep); overflow-x: hidden; }
+  body { overflow-x: hidden; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 400 16px/1.5 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* reaches well past the top and bottom of the screen, so the photo also fills the areas behind the phone status bar and browser bar */
+  .sea { position: fixed; left: 0; right: 0; top: -30vh; height: 160vh; z-index: -1; background: var(--deep); }
+  .slide { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy-1200.jpg"); }
+  .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms-1200.jpg"); }
+  .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/fern-1200.jpg"); }
+  .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/leaf-1200.jpg"); }
+  .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/rae-1200.jpg"); }
+  .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/glasshouse-1200.jpg"); }
+  .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants-1200.jpg"); }
+  @media (min-width: 900px) {
+    .slide-1 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/canopy.jpg"); }
+    .slide-2 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/palms.jpg"); }
+    .slide-3 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/fern.jpg"); }
+    .slide-4 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/leaf.jpg"); }
+    .slide-5 { background-image: linear-gradient(rgba(12,18,30,0.15), rgba(12,18,30,0.15)), url("images/rae.jpg"); }
+    .slide-6 { background-image: linear-gradient(rgba(12,18,30,0.45), rgba(12,18,30,0.45)), url("images/glasshouse.jpg"); }
+    .slide-7 { background-image: linear-gradient(rgba(12,18,30,0.3), rgba(12,18,30,0.3)), url("images/plants.jpg"); }
+  }
+  /* 7 photos. A script shows one at random, then a new random one every 30 s, with a 3 s crossfade. */
+  .slide { opacity: 0; transition: opacity 3s ease-in-out; }
+  .slide.on { opacity: 1; }
+  html:not(.js) .slide-1 { opacity: 1; }
+
+  main { max-width: 28rem; margin: 0 auto; padding: 12px 16px 32px; }
+
+  .panel {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    padding: 32px 28px 32px;
+    text-align: center;
+  }
+  .panel.intro { padding: 88px 20px 28px; }
+  @media (min-width: 480px) { .panel.intro { padding-left: 28px; padding-right: 28px; } }
+
+  .portrait {
+    position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+    width: 148px; height: 148px; border-radius: 50%;
+    border: 1px solid var(--pill-edge);   /* same thin outline as the buttons and the name card */ object-fit: cover; display: block;
+    background: var(--deep);
+  }
+
+  /* the band is one of the link pills, made tall; its top edge runs through the middle of the portrait */
+  .band {
+    position: relative; isolation: isolate;
+    width: calc(100% - 32px); max-width: calc(28rem - 32px);
+    margin: 158px auto 0;
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    border-radius: 30px;
+    text-align: center;
+  }
+  .band-inner { margin: 0 auto; padding: 0 20px 30px; }
+  .band .portrait { position: relative; left: auto; top: auto; transform: none; margin: -118px auto 20px; }
+  h1, h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 400;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(32px, 8.6vw, 40px); line-height: 1.1; white-space: nowrap; }
+  h2 { font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
+
+  .role { margin: 12px 0 0; color: var(--soft); font-size: 15px; }
+  .handle { display: inline-block; margin-top: 14px; color: var(--ink); font-size: 15px; text-decoration: none; }
+  .handle:hover, .handle:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+
+  .dots {
+    width: 62%; margin: 22px auto 0; height: 0;
+    border-top: 2px dotted rgba(255, 255, 255, 0.85);
+  }
+
+  section.group { margin-top: 40px; }
+  section.group + .dots { margin-top: 30px; }
+  .panel + .dots { margin-top: 30px; }
+  section.group h2 { text-align: center; margin-bottom: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+  /* section titles in Ballet, a flowing calligraphic script */
+  section.group h2 {
+    font-family: "Ballet", "Source Serif 4", serif; font-style: normal; letter-spacing: 0;
+    /* sized so "Personal", the widest title, is exactly as wide as the straight part of a pill
+       (pill width minus its two round ends). 3.91 = the ink width of "Personal" per pixel of font size */
+    font-size: calc(min(100vw, 28rem) * 0.214);   /* 92 px on a 430 px phone, the same on every version */ line-height: 1;
+    position: relative; z-index: 2; pointer-events: none;   /* drawn over the pills; taps pass through to the pill below */
+    margin: 0 0 calc(-0.333em + 6px);          /* fallback; a script below sets the exact value so the baseline sits just above the pill */
+    text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35);
+  }
+  section.group ul { position: relative; z-index: 1; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .text { flex: 1 1 auto; }
+  a.row {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 22px; min-height: 60px;
+    color: var(--ink); text-decoration: none;
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);   /* one live blur of the photo behind, no stored copies */
+    border: 1px solid var(--pill-edge);
+    border-radius: 999px;
+  }
+  a.row::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0); transition: background .25s; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.10); }
+  a.row:focus-visible { outline: none; }
+  .icon { flex: 0 0 22px; width: 22px; height: 22px; }
+  .icon svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+  .label { font-weight: 600; line-height: 1.3; }
+  .label, .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 400px) { a.row { padding: 10px 18px; gap: 14px; } }
+  .meta { font-size: 14px; color: var(--soft); line-height: 1.35; }
+  .lock { width: 14px; height: 14px; vertical-align: -2px; margin-left: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pair > .dots { margin-top: 30px; }
+  .pair + .dots { margin-top: 30px; }
+  .note { text-shadow: 0 1px 8px rgba(0,0,0,.5); font-size: 13px; color: var(--soft); margin: 14px 12px 0; line-height: 1.45; text-align: center; }
+
+  footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--soft); line-height: 1.7; }
+  footer p { margin: 0; }
+  footer a { color: inherit; }
+  #credit { transition: opacity 1.5s ease-in-out; }
+  #credit.out { opacity: 0; }
+  /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
+  header.band img.portrait { margin-bottom: 36.75px !important; }   /* the name block centred between the portrait and the bottom of the card: 41.75 px above and below */
+  header.band .role { margin-top: 4px !important; }
+  header.band .band-inner { padding-bottom: 38.25px !important; }
+  header.band { margin-top: 158px !important; }   /* the portrait starts 41 px from the top, as on the live page */
+  /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
+  header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
+  /* photos are fetched only for the slide on screen (.on) and the one fading in or out (.go) */
+  html.js .slide:not(.on):not(.go), html.js .band-bg i:not(.on):not(.go) { background-image: none !important; }
+  /* spacing taken from the live page: the name at the live size, and more room above the portrait */
+  header.band h1 { font-size: clamp(32px, 8.6vw, 40px) !important; }
+  /* the line under the name exactly as on the live page: Inter, 15 px, its own width */
+  header.band .role { font-family: "Inter", system-ui, sans-serif !important; font-style: normal !important; font-size: 15px !important; white-space: nowrap; }
+  /* a very dark green vignette over the photo, under everything else: clear in the middle, deepening towards the edges.
+     Multiply, so it deepens the photo's own colours rather than covering them in black */
+  .sea::after { content: ""; position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+    background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(140,165,145,0.40) 0%, rgba(105,135,110,0.55) 35%, rgba(40,70,48,0.85) 75%, rgba(14,36,22,0.95) 100%); }   /* reaches into the centre too, for more contrast behind the titles */
+  /* icons and text start at the same place on every version: icon 26 px inside the window edge */
+  section.group a.row { padding-left: 25px !important; padding-right: 25px !important; }
+  /* hover, the same on every version: the pane stays still and its glass brightens a little */
+  a.row:hover, a.row:focus-visible { transform: none !important; }
+  a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
+  /* v13: social media as a row of round glass icons on top of each section, websites as pills with their full address */
+  section.group ul.socials { display: flex; justify-content: center; gap: 18px; margin: 12px 0 16px; }
+  section.group ul.socials:last-child { margin-bottom: 0; }
+  a.soc { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; width: 72px; }
+  a.soc .disc { position: relative; isolation: isolate; overflow: hidden; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--pill-edge); }
+  a.soc .disc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,0); transition: background .25s; }
+  a.soc:hover .disc::after, a.soc:focus-visible .disc::after { background: rgba(255,255,255,0.16); }
+  a.soc:focus-visible { outline: none; }
+  a.soc svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  a.soc .cap { font-size: 12px; color: var(--soft); line-height: 1.2; text-align: center; text-shadow: 0 1px 8px rgba(0,0,0,.5); white-space: nowrap; }
+</style>
+<script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+</head>
+<body>
+<div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino"></div><div class="slide slide-2" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U"></div><div class="slide slide-3" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE"></div><div class="slide slide-4" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q"></div><div class="slide slide-5" data-group="forest" data-credit="sydney Rae" data-url="https://unsplash.com/photos/closeup-photo-of-green-leafed-plants-wf6hq1VDMTo"></div><div class="slide slide-6" data-group="forest" data-credit="Giovanna Oliveira Silva" data-url="https://unsplash.com/photos/green-palm-tree-inside-greenhouse-JvY1LlITBRA"></div><div class="slide slide-7" data-group="forest" data-credit="Jay Patel" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-plants-fIcR7y0f2GE"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24"><path d="M12 3v13M12 4l6.5 10H12M12 6.5 6.5 14H12"/><path d="M3 17h18l-2.2 3.2H5.2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.6 1-2.8 2.5-2.8s2.5 1.1 2.5 2.8V17"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+
+<header class="band" aria-labelledby="name">
+  <div class="band-inner">
+    <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
+    <h1 id="name">Bernardo vd Schepop</h1>
+    <p class="role">Designer, maker and sailor · Haarlem, NL</p>
+  </div>
+</header>
+
+<main>
+  <div class="pair">
+  <section class="group" aria-labelledby="h-work">
+    <h2 id="h-work">Work</h2>
+    <ul class="socials">
+      <li><a class="soc" href="https://www.instagram.com/participa.design.studio/" aria-label="Instagram, @participa.design.studio"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Participa</span></a></li>
+      <li><a class="soc" href="https://www.linkedin.com/in/schepop/" aria-label="LinkedIn, in/schepop"><span class="disc"><svg><use href="#i-in"/></svg></span><span class="cap">LinkedIn</span></a></li>
+    </ul>
+    <ul>
+      <li><a class="row" href="https://participa.design/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">participa.design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
+      <li><a class="row" href="https://participa.studio/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">participa.studio</span><span class="meta">Social design experiments</span></span></a></li>
+      <li><a class="row" href="https://refloat.earth/">
+        <span class="icon"><svg><use href="#i-globe"/></svg></span>
+        <span class="text"><span class="label">refloat.earth</span><span class="meta">ReFloat · end-of-life boats and ocean education</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="h-ocean">
+    <h2 id="h-ocean">Ocean</h2>
+    <ul class="socials">
+      <li><a class="soc" href="https://www.instagram.com/be.come.ocean/" aria-label="Instagram, @be.come.ocean"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Become Ocean</span></a></li>
+      <li><a class="soc" href="https://www.instagram.com/redseal.life/" aria-label="Instagram, @redseal.life"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Red Seal</span></a></li>
+      <li><a class="soc" href="https://www.youtube.com/@RedSealLife" aria-label="YouTube, Red Seal channel"><span class="disc"><svg><use href="#i-play"/></svg></span><span class="cap">Red Seal</span></a></li>
+    </ul>
+    <ul>
+      <li><a class="row" href="https://redseal.life/">
+        <span class="icon"><svg><use href="#i-boat"/></svg></span>
+        <span class="text"><span class="label">redseal.life</span><span class="meta">Red Seal · my boat's logs and stories</span></span></a></li>
+    </ul>
+  </section>
+  </div>
+
+  <section class="group" aria-labelledby="h-personal">
+    <h2 id="h-personal">Personal</h2>
+    <ul class="socials">
+      <li><a class="soc" href="https://www.instagram.com/be.long.forest/" aria-label="Instagram, @be.long.forest"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Polis</span></a></li>
+      <li><a class="soc" href="https://www.instagram.com/be.spoke.crafts/" aria-label="Instagram, @be.spoke.crafts"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Crafts</span></a></li>
+      <li><a class="soc" href="https://www.instagram.com/schepop/" aria-label="Instagram, @schepop, private account"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Private</span></a></li>
+    </ul>
+  </section>
+
+  <!-- Mastodon, hidden for now:
+      <li><a class="row" rel="me" href="https://mastodon.social/@schepop"> … @schepop@mastodon.social</a></li>
+  -->
+
+  <footer>
+    <p>schepop.org · since 2003</p>
+    <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
+  </footer>
+</main>
+<script>
+  /* Random background: every 30 s fade to another photo, alternating blue (sea, ice) and green (forest).
+     Within each colour the order is random, every photo is shown before any repeats. */
+  (function () {
+    document.documentElement.classList.add('js');
+    var slides = document.querySelectorAll('.slide');
+    var bands = document.querySelectorAll('.band-bg i');
+    var n = slides.length, cur = -1, bags = {}, group = null;
+    /* Photos are grouped by colour (data-group: blue for sea and ice, green for forest).
+       Each change switches to the other group, and picks at random within it. */
+    var groups = {};
+    for (var g = 0; g < n; g++) { var k = slides[g].dataset.group || 'all'; (groups[k] = groups[k] || []).push(g); }
+    var names = Object.keys(groups);
+    function pick(name) {
+      var bag = bags[name];
+      if (!bag || !bag.length) {
+        bag = groups[name].slice();
+        for (var j = bag.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var t = bag[j]; bag[j] = bag[r]; bag[r] = t; }
+        if (bag[0] === cur && bag.length > 1) bag.push(bag.shift());
+        bags[name] = bag;
+      }
+      return bag.shift();
+    }
+    /* only the photo on screen, and the one fading in, carry a background image: the others are never fetched.
+       The next photo is loaded first, then faded in; the old one keeps its image until its fade has finished. */
+    function src(el) { var m = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/); return m ? m[1] : null; }
+    function members(i) { var out = [slides[i]]; for (var x = 0; x < bands.length; x++) if (x % n === i) out.push(bands[x]); return out; }
+    function show(i, instant) {
+      var prev = cur, incoming = members(i);
+      incoming.forEach(function (e) { e.classList.add('go'); });
+      var urls = []; [incoming[0], incoming[1]].forEach(function (e) { var u = e && src(e); if (u && urls.indexOf(u) < 0) urls.push(u); });
+      var left = urls.length;
+      function swap() {
+        var outgoing = prev >= 0 && prev !== i ? members(prev) : [];
+        outgoing.forEach(function (e) { e.classList.add('go'); });
+        [slides, bands].forEach(function (list) {
+          for (var x = 0; x < list.length; x++) {
+            if (instant) list[x].style.transition = 'none';
+            list[x].classList.toggle('on', (list === bands ? x % n : x) === i);
+          }
+        });
+        incoming.forEach(function (e) { e.classList.remove('go'); });
+        setTimeout(function () { outgoing.forEach(function (e) { if (!e.classList.contains('on')) e.classList.remove('go'); }); }, 3500);
+        if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () {
+          [slides, bands].forEach(function (list) { for (var x = 0; x < list.length; x++) list[x].style.transition = ''; });
+        }); });
+        cur = i;
+        var credit = document.getElementById('credit'), link = credit && credit.querySelector('a');
+        if (link) {
+          var set = function () { link.textContent = slides[i].dataset.credit; link.href = slides[i].dataset.url; credit.classList.remove('out'); };
+          if (instant) set(); else { credit.classList.add('out'); setTimeout(set, 1500); }
+        }
+      }
+      if (!left) { swap(); return; }
+      urls.forEach(function (u) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) swap(); }; im.src = u; });
+    }
+    function next(instant) {
+      if (group === null) group = names[Math.floor(Math.random() * names.length)];
+      else { var at = names.indexOf(group); group = names[(at + 1) % names.length]; }
+      show(pick(group), instant);
+    }
+    next(true);
+    setInterval(next, 30000);
+  })();
+</script>
+<script>
+  /* Keep every pill on one line: if any title (or second line) is too wide for its pill,
+     shrink all titles (or all second lines) together, by the same small step, so they stay uniform. */
+  (function () {
+    function fit(selector, min) {
+      var els = document.querySelectorAll(selector), scale = 1;
+      els.forEach(function (e) { e.style.fontSize = ''; });
+      var base = parseFloat(getComputedStyle(els[0]).fontSize);
+      while (scale > min) {
+        var over = false;
+        els.forEach(function (e) { e.style.fontSize = (base * scale) + 'px'; var r = document.createRange(); r.selectNodeContents(e); if (r.getBoundingClientRect().width > e.clientWidth + 0.5) over = true; });
+        if (!over) break;
+        scale -= 0.02;
+      }
+    }
+    function run() { fit('a.row .label', 0.82); fit('a.row .meta', 0.82); }
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.addEventListener('load', run);
+    setTimeout(run, 1500);
+    window.addEventListener('resize', run);
+  })();
+</script>
+<script>
+  /* Place each section title so its baseline sits 3 px above its first pill, measured in the visitor's own browser,
+     so the joins between the small letters are never hidden. Only the big capitals hang over the pill. */
+  (function () {
+    function place() {
+      document.querySelectorAll('section.group h2').forEach(function (h) {
+        h.style.marginBottom = '0px';
+        var probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        h.appendChild(probe);
+        var gap = h.getBoundingClientRect().bottom - probe.getBoundingClientRect().top;
+        h.removeChild(probe);
+        h.style.marginBottom = (3 - gap) + 'px';
+      });
+    }
+    place();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place);
+  })();
+</script>
+<script>
+  /* 30 px between the block above and the top of each title's lettering, the same for every title */
+  (function () {
+    var busy = false;
+    function gap30() {
+      if (busy) return; busy = true;
+      var c = document.createElement('canvas').getContext('2d');
+      var first = document.querySelector('.band') || document.querySelector('.panel');
+      [].slice.call(document.querySelectorAll('section.group')).forEach(function (sec) {
+        var h = sec.querySelector('h2:not(.shade)'), ul = sec.querySelector('ul'); if (!h || !ul) return;
+        sec.style.marginTop = '0px';
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var a = c.measureText(h.textContent).actualBoundingBoxAscent;
+        var probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        h.appendChild(probe); var inkTop = probe.getBoundingClientRect().top - a; h.removeChild(probe);
+        var myTop = ul.getBoundingClientRect().top, above = null;
+        [first].concat([].slice.call(document.querySelectorAll('section.group ul'))).forEach(function (el) {
+          if (!el) return; var bt = el.getBoundingClientRect().bottom;
+          if (bt < myTop - 1 && (above === null || bt > above)) above = bt;
+        });
+        if (above !== null) sec.style.marginTop = (above - inkTop + 30) + 'px';
+      });
+      busy = false;
+      if (window.__posts) window.__posts();
+    }
+    gap30(); window.addEventListener('load', gap30); window.addEventListener('resize', gap30);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(gap30);
+  })();
+</script>
+<script>
+  /* the line under the name is set to exactly the width of the name, as one block */
+  (function () {
+    function matchRole() {
+      var n = document.querySelector('.band h1'), r = document.querySelector('.band .role'); if (!n || !r) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      r.style.fontSize = '';
+      var target = w(n);
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(r).fontSize), cw = w(r); if (!cw) break; r.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchRole(); window.addEventListener('resize', matchRole); window.addEventListener('load', matchRole);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchRole);
+  })();
+</script>
+<script>
+  /* centre each title by its ink, not its letter box, so a swash does not pull the word off centre (as on the other versions) */
+  (function () {
+    function centre() {
+      var c = document.createElement('canvas').getContext('2d');
+      [].slice.call(document.querySelectorAll('section.group h2:not(.shade)')).forEach(function (h) {
+        var cs = getComputedStyle(h); c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var m = c.measureText(h.textContent);
+        h.style.transform = 'translateX(' + (m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2) + 'px)';
+      });
+    }
+    centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+  })();
+</script>
+</body>
+</html>
