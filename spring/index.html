@@ -469,10 +469,10 @@
   .window > nav.seasons { position: absolute; left: var(--badge-x, 50%); top: var(--badge-y, 0px); z-index: 5; width: 88px; height: 52px; margin: -26px 0 0 -44px; }
   nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 52px; fill: var(--rust-black); }
   footer nav.seasons a { color: var(--rust-black) !important; }   /* the icon stays steel inside the footer */
-  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%;
+  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
     background: var(--gold, #B39A62); color: var(--rust-black); transition: filter 0.25s; }
   nav.seasons a:hover, nav.seasons a:focus-visible { filter: brightness(1.15); }
-  nav.seasons a svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  nav.seasons a svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 </head>
@@ -502,7 +502,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-25.0 -1.35A14 14 0 0 1 -16.73 6.65A18 18 0 0 0 16.73 6.65A14 14 0 0 1 25.0 -1.35A74 74 0 0 1 -25.0 -1.35Z"/><path d="M-29.05 -9.52A14 14 0 0 0 -12.98 -12.47A18 18 0 0 1 12.98 -12.47A14 14 0 0 0 29.05 -9.52A68 68 0 0 1 -29.05 -9.52Z"/><circle r="18"/></svg><a href="/summer/" title="Spring · tap for Summer" aria-label="Next season: Summer"><svg aria-hidden="true"><use href="#g-spring"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-22.02 -9.35A10 10 0 0 1 -15.0 0.12A15 15 0 0 0 15.0 0.12A10 10 0 0 1 22.02 -9.35A74 74 0 0 1 -22.02 -9.35Z"/><path d="M-11.11 -12.91A8 8 0 0 0 -6.39 -13.57A15 15 0 0 1 6.39 -13.57A8 8 0 0 0 11.11 -12.91A68 68 0 0 1 -11.11 -12.91Z"/><circle r="15"/></svg><a href="/summer/" title="Spring · tap for Summer" aria-label="Next season: Summer"><svg aria-hidden="true"><use href="#g-spring"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -998,7 +998,7 @@
   (function () {
     function place() { var w = document.querySelector('.window'), im = document.querySelector('header.band img.portrait'), n = document.querySelector('.window > nav.seasons'); if (!w || !im || !n) return;
       var wr = w.getBoundingClientRect(), r = im.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
-      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k - 3) + 'px'); }
+      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 6) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
