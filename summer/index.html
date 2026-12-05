@@ -454,8 +454,8 @@
   html.loading .window, html.loading footer.outside { opacity: 0; }
 </style>
 <style>
-  /* summer glare: sunlight caught on the glass. Two diagonal bands and a warm hotspot at the top right, fixed to the screen like the sun,
-     so the window slides under it as you scroll; cut by the bars, each pane shows only its own piece */
+  /* summer glare: sunlight caught on the glass. Two diagonal bands and a warm hotspot at the top right, laid over the upper part of the window
+     and scrolling with it; cut by the bars, each pane shows only its own piece */
   .glare { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; mix-blend-mode: screen;
     background:
       radial-gradient(ellipse 70% 38% at 92% 0%, rgba(255, 236, 190, 0.45), rgba(255, 236, 190, 0.14) 45%, transparent 75%),
@@ -980,16 +980,16 @@
     add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row:not(.cracked):not(.chipped):not(.shattered)').forEach(add);
-    var gl = [].slice.call(document.querySelectorAll('.glare')), busy = false;
+    var gl = [].slice.call(document.querySelectorAll('.glare'));
+    /* the glare belongs to the glass: it is laid once over the window and scrolls with it, so it never moves across the panes */
     function place() {
-      busy = false; var wr = win.getBoundingClientRect(), k = wr.width / (win.offsetWidth || wr.width) || 1;
-      var W = window.innerWidth / k, H = window.innerHeight / k;
-      for (var i = 0; i < gl.length; i++) { var g = gl[i], r = g.getBoundingClientRect(); if (r.bottom < -50 || r.top > window.innerHeight + 50) continue;
+      var wr = win.getBoundingClientRect(), k = wr.width / (win.offsetWidth || wr.width) || 1;
+      var W = wr.width / k, H = Math.min(wr.height / k, 1.5 * window.innerHeight / k);
+      for (var i = 0; i < gl.length; i++) { var g = gl[i], r = g.getBoundingClientRect();
         g.style.setProperty('--gw', W + 'px'); g.style.setProperty('--gh', H + 'px');
-        g.style.setProperty('--gx', (-r.left / k) + 'px'); g.style.setProperty('--gy', (-r.top / k) + 'px'); }
+        g.style.setProperty('--gx', ((wr.left - r.left) / k) + 'px'); g.style.setProperty('--gy', ((wr.top - r.top) / k) + 'px'); }
     }
-    function soon() { if (!busy) { busy = true; requestAnimationFrame(place); } }
-    place(); window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); window.addEventListener('load', place);
+    place(); window.addEventListener('resize', place); window.addEventListener('load', place);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
