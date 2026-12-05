@@ -413,6 +413,9 @@
   /* on wide screens the whole page is drawn larger, as one piece */
   html { zoom: var(--grow, 1); }
   section.group h2 { white-space: nowrap; }   /* a title never breaks onto two lines; Be-Sides keeps its hyphen on one line */
+  /* the window no longer ends at the last button: the closing panel continues below, so the posts and the last pane meet it square, without rounded corners */
+  section.group[aria-labelledby="h-personal"] li:last-child a.row { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  .window::before, .window::after { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
