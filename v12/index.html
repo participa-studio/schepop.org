@@ -15,7 +15,7 @@
 <link rel="me" href="https://mastodon.social/@schepop">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
@@ -214,6 +214,8 @@
   /* every white line in the see-through white of the pill outlines; no line crosses another, so nothing doubles up */
   .gh-lines .outer { stroke: rgba(255, 255, 255, 0.40) !important; }
   header.band img.portrait { border-color: rgba(255, 255, 255, 0.40) !important; }
+  /* the Z ornament of the other versions, above the footer: the capital Z of Fleur De Leah, read as a flourish */
+  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -300,6 +302,7 @@
   -->
 
   <footer>
+    <p class="ornament" aria-hidden="true">Z</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
   </footer>
