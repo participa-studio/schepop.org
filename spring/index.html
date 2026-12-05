@@ -899,6 +899,7 @@
       for (var i = 1; i < 60; i++) { var t = i / 60 * Math.PI; pts.push((W / 2 + W / 2 * Math.cos(t)).toFixed(1) + 'px ' + (Y + AH * Math.sin(t)).toFixed(1) + 'px'); }
       pts.push('0px ' + Y + 'px'); bas.style.setProperty('--basin-clip', 'polygon(' + pts.join(',') + ')');
       var s = '';
+      s += '<line x1="0" y1="0.5" x2="' + W + '" y2="0.5" stroke-width="3"/>';   /* closes the hairline between the bar above and the panel's glass */
       s += '<line x1="' + fm / 2 + '" y1="0" x2="' + fm / 2 + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<line x1="' + (W - fm / 2) + '" y1="0" x2="' + (W - fm / 2) + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<path d="M' + fm / 2 + ',' + Y + ' A' + (W / 2 - fm / 2) + ',' + (AH - fm / 2) + ' 0 0 0 ' + (W - fm / 2) + ',' + Y + '" stroke-width="' + fm + '"/>';
