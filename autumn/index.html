@@ -449,8 +449,12 @@
   /* autumn rain: the drops on each pane, and here and there a run where a drop has slid down and wiped the glass clear on its way */
   .rain { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
     background: url(images/rain-autumn.png) var(--rx, 0px) var(--ry, 0px) / var(--rs, 160px) auto repeat;
-    -webkit-mask-image: url(images/runs-autumn.png); -webkit-mask-size: 420px auto; -webkit-mask-repeat: repeat; -webkit-mask-position: var(--mx, 0px) var(--my, 0px);
-            mask-image: url(images/runs-autumn.png); mask-size: 420px auto; mask-repeat: repeat; mask-position: var(--mx, 0px) var(--my, 0px); }
+    /* the runs clear the drops; a second, soft mask makes the rain heavier in some places and lighter in others */
+    -webkit-mask-image: url(images/runs-autumn.png), url(images/rain-density.png); -webkit-mask-size: 420px auto, 600px auto; -webkit-mask-repeat: repeat, repeat;
+    -webkit-mask-position: var(--mx, 0px) var(--my, 0px), var(--dx, 0px) var(--dy, 0px); -webkit-mask-composite: source-in;
+            mask-image: url(images/runs-autumn.png), url(images/rain-density.png); mask-size: 420px auto, 600px auto; mask-repeat: repeat, repeat;
+            mask-position: var(--mx, 0px) var(--my, 0px), var(--dx, 0px) var(--dy, 0px); mask-composite: intersect;
+    opacity: var(--ro, 1); }
   section.group > .rain { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .rain, .basin-glass > .rain { z-index: 0; }
 </style>
@@ -965,7 +969,8 @@
   (function () {
     var r = Math.random;
     function add(el) { if (!el || el.querySelector(':scope > .rain')) return; var d = document.createElement('div'); d.className = 'rain'; d.setAttribute('aria-hidden', 'true');
-      d.style.setProperty('--rx', Math.round(r() * 400) + 'px'); d.style.setProperty('--ry', Math.round(r() * 400) + 'px'); d.style.setProperty('--rs', Math.round(140 + r() * 50) + 'px');
+      d.style.setProperty('--rx', Math.round(r() * 400) + 'px'); d.style.setProperty('--ry', Math.round(r() * 400) + 'px'); d.style.setProperty('--rs', Math.round(200 + r() * 70) + 'px');
+      d.style.setProperty('--dx', Math.round(r() * 600) + 'px'); d.style.setProperty('--dy', Math.round(r() * 600) + 'px'); d.style.setProperty('--ro', (0.6 + r() * 0.4).toFixed(2));
       d.style.setProperty('--mx', Math.round(r() * 420) + 'px'); d.style.setProperty('--my', Math.round(r() * 640) + 'px');
       el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
