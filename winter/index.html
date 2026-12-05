@@ -345,7 +345,7 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(18, 23, 30, 0.76); --gold: #B8C1C8; }   /* darker grey-green film; last number = how dark */
+  :root { --glass-tint: rgba(18, 23, 30, 0.6); --gold: #B8C1C8; }   /* darker grey-green film; last number = how dark */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -426,7 +426,7 @@
             mask-image: radial-gradient(circle at 0 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px), radial-gradient(circle at 100% 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px),
       radial-gradient(circle at 0 0, rgba(0,0,0,.8) 0, transparent 26px), radial-gradient(circle at 100% 0, rgba(0,0,0,.8) 0, transparent 26px),
       linear-gradient(to top, rgba(0,0,0,.75), transparent 14px), linear-gradient(to right, rgba(0,0,0,.4), transparent 7px, transparent calc(100% - 7px), rgba(0,0,0,.4)); }
-  .frost-edge .fern { background: var(--frost-img) 37px 23px / 210px auto repeat; opacity: .55;
+  .frost-edge .frond { background: var(--frost-img) 37px 23px / 210px auto repeat; opacity: .55;
     -webkit-mask-image: radial-gradient(ellipse 90px 70px at 0 100%, #000, transparent), radial-gradient(ellipse 90px 70px at 100% 100%, #000, transparent),
       radial-gradient(ellipse 60px 44px at 0 0, rgba(0,0,0,.7), transparent), radial-gradient(ellipse 60px 44px at 100% 0, rgba(0,0,0,.7), transparent),
       linear-gradient(to top, rgba(0,0,0,.6), transparent 40px);
@@ -448,6 +448,16 @@
   /* the window no longer ends at the last button: the closing panel continues below, so the posts and the last pane meet it square, without rounded corners */
   section.group[aria-labelledby="h-personal"] li:last-child a.row { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
   .window::before, .window::after { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  /* winter frost in the closing panel too: it gathers along the curved bottom and in the two top corners, the same three layers, cut to the panel's shape */
+  .basin > .frost-edge { z-index: 0; clip-path: var(--basin-clip, inset(100%)); border-radius: 0; }
+  .basin > .frost-edge .crust, .basin > .frost-edge .frond {
+    -webkit-mask-image: radial-gradient(circle at 0 0, rgba(0,0,0,.8), transparent 30px), radial-gradient(circle at 100% 0, rgba(0,0,0,.8), transparent 30px), linear-gradient(to right, rgba(0,0,0,.4), transparent 7px, transparent calc(100% - 7px), rgba(0,0,0,.4));
+            mask-image: radial-gradient(circle at 0 0, rgba(0,0,0,.8), transparent 30px), radial-gradient(circle at 100% 0, rgba(0,0,0,.8), transparent 30px), linear-gradient(to right, rgba(0,0,0,.4), transparent 7px, transparent calc(100% - 7px), rgba(0,0,0,.4)); }
+  /* along the curved bottom: a band of crust and ferns that follows the arch */
+  .basin > .frost-edge .curve { position: absolute; left: 0; right: 0; top: var(--bY, 100px); height: var(--bAH, 100px); border-radius: 0;
+    background: url(images/frost-crust.png) 0 0 / 210px auto repeat, var(--frost-img) 37px 23px / 210px auto repeat;
+    -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, transparent calc(100% - 46px), rgba(0,0,0,.45) calc(100% - 22px), rgba(0,0,0,.8) 100%);
+            mask-image: radial-gradient(ellipse 50% 100% at 50% 0, transparent calc(100% - 46px), rgba(0,0,0,.45) calc(100% - 22px), rgba(0,0,0,.8) 100%); }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
@@ -910,7 +920,7 @@
       /* glass: the panel and the lower half of the large arch */
       var pts = ['0px 0px', W + 'px 0px', W + 'px ' + Y + 'px'];
       for (var i = 1; i < 60; i++) { var t = i / 60 * Math.PI; pts.push((W / 2 + W / 2 * Math.cos(t)).toFixed(1) + 'px ' + (Y + AH * Math.sin(t)).toFixed(1) + 'px'); }
-      pts.push('0px ' + Y + 'px'); bas.style.setProperty('--basin-clip', 'polygon(' + pts.join(',') + ')');
+      pts.push('0px ' + Y + 'px'); bas.style.setProperty('--basin-clip', 'polygon(' + pts.join(',') + ')'); bas.style.setProperty('--bY', Y + 'px'); bas.style.setProperty('--bAH', AH + 'px');
       var s = '';
       s += '<line x1="' + fm / 2 + '" y1="0" x2="' + fm / 2 + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<line x1="' + (W - fm / 2) + '" y1="0" x2="' + (W - fm / 2) + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
@@ -973,10 +983,12 @@
 <script>
   /* winter: one frost overlay inside every pane: the name card, each title pane and each button */
   (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="patch"></i><i class="fern"></i><i class="crust"></i>'; el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="patch"></i><i class="frond"></i><i class="crust"></i>'; el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row').forEach(add);
+    var bas = document.querySelector('.basin'), gl = bas && bas.querySelector('.basin-glass');
+    if (bas && gl && !bas.querySelector(':scope > .frost-edge')) { var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="frond"></i><i class="crust"></i><i class="curve"></i>'; gl.after(d); }
   })();
 </script>
 </body>
