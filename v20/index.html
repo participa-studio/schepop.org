@@ -109,7 +109,8 @@
     var p = [['bw-shadow', 'Milad Fakurian', 'https://unsplash.com/photos/plant-shadow-on-white-wall-Tc_4PdN-Fq0'],
              ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU'],
              ['bw-wall', 'Sergey Kotenev', 'https://unsplash.com/photos/a-shadow-of-a-tree-on-a-white-wall-9k2qiInwaVg'],
-             ['bw-room', 'H&CO', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-white-room-lKPAq16vK5g']][Math.floor(Math.random() * 4)];
+             ['bw-room', 'H&CO', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-white-room-lKPAq16vK5g'],
+             ['bw-planes', 'Gabriel Komorov', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-person-on-a-snowboard-p5N3PVOOF_0']][Math.floor(Math.random() * 5)];
     var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-wall' || p[0] === 'bw-room') ph.style.objectPosition = '0% 50%';   /* the tree shadow kept to the left */
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
