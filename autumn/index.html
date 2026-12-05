@@ -69,7 +69,7 @@
     --glass-tint: rgba(214, 222, 216, 0.60);    /* lighter, milky grey-green film, the same glass in every pane */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
-    --glass-tex: url(images/rain-autumn.png) 0 0 / 400px auto repeat;   /* autumn rain on the glass, taken from a photograph of raindrops on a window by Sixteen Miles Out (unsplash.com/photos/AOBz1kcFbvA); each pane has its own offset and scale */
+    --glass-tex: none 0 0 / 400px auto repeat;   /* the rain is laid per pane below, so the runs can clear it */   /* autumn rain on the glass, taken from a photograph of raindrops on a window by Sixteen Miles Out (unsplash.com/photos/AOBz1kcFbvA); each pane has its own offset and scale */
     --flute-width: 8px;                        /* fluted glass behind the name, as on v4: width of each vertical rib */
     --flute-light: 0.05;
     --flute-shade: 0.08;
@@ -444,6 +444,15 @@
 <style>
   /* the window stays hidden until the fonts are in and every bar, arch and pane is in place, then appears at once, glass and blur together (a fade would delay the blur) */
   html.loading .window, html.loading footer.outside { visibility: hidden; }
+</style>
+<style>
+  /* autumn rain: the drops on each pane, and here and there a run where a drop has slid down and wiped the glass clear on its way */
+  .rain { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: url(images/rain-autumn.png) var(--rx, 0px) var(--ry, 0px) / var(--rs, 160px) auto repeat;
+    -webkit-mask-image: url(images/runs-autumn.png); -webkit-mask-size: 420px auto; -webkit-mask-repeat: repeat; -webkit-mask-position: var(--mx, 0px) var(--my, 0px);
+            mask-image: url(images/runs-autumn.png); mask-size: 420px auto; mask-repeat: repeat; mask-position: var(--mx, 0px) var(--my, 0px); }
+  section.group > .rain { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
+  .window > .fan > .rain, .basin-glass > .rain { z-index: 0; }
 </style>
 </head>
 <body>
@@ -949,6 +958,19 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
     if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
     setTimeout(show, 2500);
+  })();
+</script>
+<script>
+  /* autumn: rain on every pane, each pane with its own drops and its own runs */
+  (function () {
+    var r = Math.random;
+    function add(el) { if (!el || el.querySelector(':scope > .rain')) return; var d = document.createElement('div'); d.className = 'rain'; d.setAttribute('aria-hidden', 'true');
+      d.style.setProperty('--rx', Math.round(r() * 400) + 'px'); d.style.setProperty('--ry', Math.round(r() * 400) + 'px'); d.style.setProperty('--rs', Math.round(140 + r() * 50) + 'px');
+      d.style.setProperty('--mx', Math.round(r() * 420) + 'px'); d.style.setProperty('--my', Math.round(r() * 640) + 'px');
+      el.insertBefore(d, el.firstChild); }
+    add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
+    document.querySelectorAll('section.group').forEach(add);
+    document.querySelectorAll('a.row:not(.cracked):not(.chipped):not(.shattered)').forEach(add);
   })();
 </script>
 </body>
