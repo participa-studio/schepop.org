@@ -484,7 +484,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-22.02 -9.35A10 10 0 0 1 -15.0 0.12A15 15 0 0 0 15.0 0.12A10 10 0 0 1 22.02 -9.35A74 74 0 0 1 -22.02 -9.35Z"/><path d="M-11.11 -12.91A8 8 0 0 0 -6.39 -13.57A15 15 0 0 1 6.39 -13.57A8 8 0 0 0 11.11 -12.91A68 68 0 0 1 -11.11 -12.91Z"/><circle r="15"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-19.53 -6.62A9 9 0 0 1 -12.94 1.22A13 13 0 0 0 12.94 1.22A9 9 0 0 1 19.53 -6.62A74 74 0 0 1 -19.53 -6.62Z"/><path d="M-10.36 -10.79A7 7 0 0 0 -6.04 -11.51A13 13 0 0 1 6.04 -11.51A7 7 0 0 0 10.36 -10.79A68 68 0 0 1 -10.36 -10.79Z"/><circle r="13"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -980,7 +980,7 @@
   (function () {
     function place() { var w = document.querySelector('.window'), im = document.querySelector('header.band img.portrait'), n = document.querySelector('.window > nav.seasons'); if (!w || !im || !n) return;
       var wr = w.getBoundingClientRect(), r = im.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
-      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 6) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
+      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 4) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
