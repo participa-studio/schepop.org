@@ -421,9 +421,16 @@
   /* spring, after a misted window in the morning: a dense even film of fog on every pane, and here and there a drop has run down
      and wiped a clear line through it */
   .fog-runs { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: rgba(238, 226, 192, 0.24);
-    -webkit-mask-image: url(images/fog-streaks.png); -webkit-mask-size: 210px auto; -webkit-mask-repeat: repeat;
-            mask-image: url(images/fog-streaks.png); mask-size: 210px auto; mask-repeat: repeat; }
+    background: rgba(238, 226, 192, 0.40);
+    /* per pane: fog along the frame and the upper edge, growing denser towards the bottom; the clear runs cut through it */
+    -webkit-mask-image: url(images/fog-streaks.png), linear-gradient(to bottom, rgba(0,0,0,.30) 0, rgba(0,0,0,.45) 45%, rgba(0,0,0,.85) 85%, #000 100%),
+      linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, rgba(0,0,0,.75) 0, transparent 22%);
+    -webkit-mask-size: 210px auto, 100% 100%, 100% 100%, 100% 100%; -webkit-mask-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    -webkit-mask-composite: source-in, source-over, source-over;
+            mask-image: url(images/fog-streaks.png), linear-gradient(to bottom, rgba(0,0,0,.30) 0, rgba(0,0,0,.45) 45%, rgba(0,0,0,.85) 85%, #000 100%),
+      linear-gradient(to right, #000 0, transparent 16%, transparent 84%, #000 100%), linear-gradient(to bottom, rgba(0,0,0,.75) 0, transparent 22%);
+            mask-size: 210px auto, 100% 100%, 100% 100%, 100% 100%; mask-repeat: repeat, no-repeat, no-repeat, no-repeat;
+            mask-composite: intersect, add, add; }
   section.group > .fog-runs { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); }
   /* after a misted window at golden hour: a low warm light falls in from the upper right and blooms in the mist, softening the greens */
   .sea::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: screen;
@@ -947,7 +954,7 @@
 <script>
   /* spring: a run of condensation in the lower part of the name card, each title pane and each button */
   (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .fog-runs')) return; var d = document.createElement('div'); d.className = 'fog-runs'; d.setAttribute('aria-hidden', 'true'); var mp = Math.round(Math.random() * 200) + 'px ' + Math.round(Math.random() * 300) + 'px'; d.style.webkitMaskPosition = mp; d.style.maskPosition = mp; el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .fog-runs')) return; var d = document.createElement('div'); d.className = 'fog-runs'; d.setAttribute('aria-hidden', 'true'); var mp = Math.round(Math.random() * 200) + 'px ' + Math.round(Math.random() * 300) + 'px, 0 0, 0 0, 0 0'; d.style.webkitMaskPosition = mp; d.style.maskPosition = mp; el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row').forEach(add);
