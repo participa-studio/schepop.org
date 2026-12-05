@@ -1,61 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
 <base href="/">
 <meta name="robots" content="noindex">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bernardo vd Schepop · Designer, maker and sailor</title>
-<meta name="description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
-<meta name="author" content="Bernardo vd Schepop">
+<title>Bernardo vd Schepop</title>
+<meta name="description" content="Bernardo vd Schepop: designer, maker and sailor, based in Haarlem.">
 <link rel="canonical" href="https://schepop.org/">
-<meta property="og:title" content="Bernardo vd Schepop · Designer, maker and sailor">
-<meta property="og:description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
-<meta property="og:site_name" content="schepop.org">
-<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Bernardo vd Schepop">
+<meta property="og:description" content="Designer, maker and sailor, based in Haarlem.">
 <meta property="og:url" content="https://schepop.org/">
-<meta property="og:image" content="https://schepop.org/images/portrait-tintype.jpg?v=2">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Portrait of Bernardo vd Schepop">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bernardo vd Schepop · Designer, maker and sailor">
-<meta name="twitter:description" content="Bernardo vd Schepop (van de Schepop): designer, maker and sailor in Haarlem, NL. Participa Design and Studio, ReFloat.Earth and the sailboat Red Seal.">
-<meta name="twitter:image" content="https://schepop.org/images/portrait-tintype.jpg?v=2">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://schepop.org/images/portrait-tintype.jpg">
 <link rel="me" href="https://mastodon.social/@schepop">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://participa.design/#person",
-  "name": "Bernardo vd Schepop",
-  "alternateName": "Bernardo van de Schepop",
-  "givenName": "Bernardo",
-  "familyName": "van de Schepop",
-  "jobTitle": "Service designer and design leader",
-  "description": "Designer, maker and sailor in Haarlem, NL.",
-  "url": "https://schepop.org/",
-  "image": "https://schepop.org/images/portrait-tintype.jpg",
-  "address": {"@type": "PostalAddress", "addressLocality": "Haarlem", "addressCountry": "NL"},
-  "worksFor": {"@type": "Organization", "name": "Participa Design Studio", "url": "https://participa.design/"},
-  "sameAs": [
-    "https://www.linkedin.com/in/schepop/",
-    "https://www.linkedin.com/company/participa-design-studio/",
-    "https://participa.design/",
-    "https://participa.studio/",
-    "https://refloat.earth/",
-    "https://redseal.life/",
-    "https://www.youtube.com/@RedSealLife",
-    "https://www.instagram.com/participa.design.studio/",
-    "https://www.instagram.com/be.come.ocean/",
-    "https://www.instagram.com/redseal.life/",
-    "https://www.instagram.com/be.long.forest/",
-    "https://www.instagram.com/be.spoke.crafts/",
-    "https://www.instagram.com/schepop/"
-  ]
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
@@ -201,9 +158,9 @@
   #credit { transition: opacity 1.5s ease-in-out; }
   #credit.out { opacity: 0; }
   /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
-  header.band img.portrait { margin-bottom: 36.75px !important; }   /* the name block centred between the portrait and the bottom of the card: 41.75 px above and below */
+  header.band img.portrait { margin-bottom: 45px !important; }   /* 50 px between the portrait and the top of the name */
   header.band .role { margin-top: 4px !important; }
-  header.band .band-inner { padding-bottom: 38.25px !important; }
+  header.band .band-inner { padding-bottom: 30px !important; }
   header.band { margin-top: 158px !important; }   /* the portrait starts 41 px from the top, as on the live page */
   /* the line under the name, identical on every version: upright Source Serif, sized to the width of the name */
   header.band .role { white-space: nowrap; font-family: "Source Serif 4", Georgia, serif; font-style: normal; font-weight: 400; }
@@ -222,19 +179,51 @@
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
-  /* v13: social media as a row of round glass icons on top of each section, websites as pills with their full address */
-  section.group ul.socials { display: flex; justify-content: center; gap: 18px; margin: 12px 0 16px; }
-  section.group ul.socials:last-child { margin-bottom: 0; }
-  a.soc { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; width: 72px; }
-  a.soc .disc { position: relative; isolation: isolate; overflow: hidden; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--pill-edge); }
-  a.soc .disc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,0); transition: background .25s; }
-  a.soc:hover .disc::after, a.soc:focus-visible .disc::after { background: rgba(255,255,255,0.16); }
-  a.soc:focus-visible { outline: none; }
-  a.soc svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  a.soc .cap { font-size: 12px; color: var(--soft); line-height: 1.2; text-align: center; text-shadow: 0 1px 8px rgba(0,0,0,.5); white-space: nowrap; }
+  header.band h1 { color: #B39A62; }   /* the name in the aged gold of v6 */
+  .icon { color: #B39A62; }   /* the icons in the same aged gold */
+  /* the greenhouse top of v6, drawn as a thin wireframe: a large arch from the top of the portrait, the name card's arched top,
+     four rays between them, and glass in the fanlight. Every line is the same thin outline as the pills */
+  header.band { border-radius: 50% 50% 30px 30px / 70px 70px 30px 30px; }
+  .gh { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+  .gh-fan { z-index: 0; }                 /* the fanlight glass sits behind the portrait */
+  .gh-lines { z-index: 2; }               /* the lines sit above the name card, so they stay sharp */
+  .gh-fan { position: absolute; inset: 0; background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: var(--fan-clip, inset(100%)); }
+  .gh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, 0.40); stroke-width: 1px; }
+  .gh-lines .gold { stroke: #B39A62; }   /* the inner line of the double frame */
+  .gh-fan { bottom: auto; height: var(--fan-h, 0px); }
+  section.group h2:not(.shade) { color: #B39A62; }   /* the titles in the same aged gold as the name and icons */
+  /* a thin gold ring inside the portrait, 4 px in from its outline, so it touches the gold line of the frame at the top */
+  header.band img.portrait { padding: 4px; background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, rgba(18, 26, 40, 0.45) 70px); }
+  /* the portrait's outer ring in solid white, so the rays meet it cleanly; the other lines stay see-through */
+  header.band img.portrait { border-color: #FFFFFF; }
+  .gh-lines .outer { stroke: #FFFFFF; }   /* the outer line of the whole top frame in solid white */
+  /* v12: a darker vignette, still dark green and still multiply */
+  .sea::after { background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(110, 135, 115, 0.55) 0%, rgba(80, 110, 88, 0.70) 35%, rgba(28, 54, 36, 0.92) 75%, rgba(8, 26, 15, 0.98) 100%) !important; }
+  /* every wire of the top panel in opaque white: the rays, the arches and the name card's outline (the gold lines stay gold) */
+  .gh-lines { stroke: #FFFFFF; }
+  .gh-lines .gold { stroke: #B39A62; }
+  header.band { border-color: #FFFFFF; }
+  /* the band between the portrait's white ring and its gold ring is opaque, so nothing shows through it */
+  header.band img.portrait { background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, #18211F 70px); }
+  /* the card's outline is drawn by the wireframe: solid white outside, gold inside, and the arched top only between the gold lines */
+  header.band { border-color: transparent !important; }
+  /* the construction lines (rays and the card's arched top) back to the see-through white of the pills; they no longer cross other lines */
+  .gh-lines { stroke: rgba(255, 255, 255, 0.40); }
+  .gh-lines .outer { stroke: #FFFFFF; }
+  .gh-lines .gold { stroke: #B39A62; }
+  /* every white line in the see-through white of the pill outlines; no line crosses another, so nothing doubles up */
+  .gh-lines .outer { stroke: rgba(255, 255, 255, 0.40) !important; }
+  header.band img.portrait { border-color: rgba(255, 255, 255, 0.40) !important; }
   /* the Z ornament of the other versions, above the footer: the capital Z of Fleur De Leah, read as a flourish */
-  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--ink, #fff); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
+  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
+  footer .ornament { color: #E4DFD3 !important; }   /* the Z in the dusty white of the pill text */
+  /* the pill text in a dusty white, a little softer than pure white */
+  section.group a.row { color: #E4DFD3 !important; }
+  section.group a.row .meta { color: rgba(228, 223, 211, 0.78) !important; }
+  /* the fern line from v6, above the Z, in the aged gold of the titles */
+  footer .fern { margin: 0 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+  /* the footer text in the same dusty white, kept as soft as the description lines */
+  footer { color: rgba(228, 223, 211, 0.78) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -250,6 +239,7 @@
 </svg>
 
 
+<div class="gh" aria-hidden="true"><div class="gh-fan"></div><svg class="gh-lines"></svg></div>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148">
@@ -262,44 +252,55 @@
   <div class="pair">
   <section class="group" aria-labelledby="h-work">
     <h2 id="h-work">Work</h2>
-    <ul class="socials">
-      <li><a class="soc" href="https://www.instagram.com/participa.design.studio/" aria-label="Instagram, @participa.design.studio"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Participa</span></a></li>
-      <li><a class="soc" href="https://www.linkedin.com/in/schepop/" aria-label="LinkedIn, in/schepop"><span class="disc"><svg><use href="#i-in"/></svg></span><span class="cap">LinkedIn</span></a></li>
-    </ul>
     <ul>
       <li><a class="row" href="https://participa.design/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
-        <span class="text"><span class="label">participa.design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
+        <span class="text"><span class="label">Participa.Design</span><span class="meta">Portfolio with selected business cases</span></span></a></li>
       <li><a class="row" href="https://participa.studio/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
-        <span class="text"><span class="label">participa.studio</span><span class="meta">Social design experiments</span></span></a></li>
+        <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
+      <li><a class="row" href="https://www.linkedin.com/in/schepop/">
+        <span class="icon"><svg><use href="#i-in"/></svg></span>
+        <span class="text"><span class="label">LinkedIn</span><span class="meta">Professional profile · in/schepop</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
-        <span class="text"><span class="label">refloat.earth</span><span class="meta">ReFloat · end-of-life boats and ocean education</span></span></a></li>
+        <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
     </ul>
   </section>
 
   <section class="group" aria-labelledby="h-ocean">
     <h2 id="h-ocean">Ocean</h2>
-    <ul class="socials">
-      <li><a class="soc" href="https://www.instagram.com/be.come.ocean/" aria-label="Instagram, @be.come.ocean"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Become Ocean</span></a></li>
-      <li><a class="soc" href="https://www.instagram.com/redseal.life/" aria-label="Instagram, @redseal.life"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Red Seal</span></a></li>
-      <li><a class="soc" href="https://www.youtube.com/@RedSealLife" aria-label="YouTube, Red Seal channel"><span class="disc"><svg><use href="#i-play"/></svg></span><span class="cap">Red Seal</span></a></li>
-    </ul>
     <ul>
       <li><a class="row" href="https://redseal.life/">
         <span class="icon"><svg><use href="#i-boat"/></svg></span>
-        <span class="text"><span class="label">redseal.life</span><span class="meta">Red Seal · my boat's logs and stories</span></span></a></li>
+        <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 journal ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>      <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/redseal.life/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
+      <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
+        <span class="icon"><svg><use href="#i-play"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🎬 Her future channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
     </ul>
   </section>
   </div>
 
   <section class="group" aria-labelledby="h-personal">
     <h2 id="h-personal">Personal</h2>
-    <ul class="socials">
-      <li><a class="soc" href="https://www.instagram.com/be.long.forest/" aria-label="Instagram, @be.long.forest"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Polis</span></a></li>
-      <li><a class="soc" href="https://www.instagram.com/be.spoke.crafts/" aria-label="Instagram, @be.spoke.crafts"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Crafts</span></a></li>
-      <li><a class="soc" href="https://www.instagram.com/schepop/" aria-label="Instagram, @schepop, private account"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Private</span></a></li>
+    <ul>
+      <li><a class="row" href="https://www.instagram.com/be.long.forest/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Polis · 🌿We Are Nature🌻</span><span class="meta">Instagram · @be.long.forest</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Crafts · 🗜️ My Makerspace 🔧</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/schepop/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Be.Schepop 🔒 Private &amp; Personal ☀️</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
   </section>
 
@@ -308,6 +309,7 @@
   -->
 
   <footer>
+    <p class="fern">No Ferns Were Harmed in<br>the Making of This Glasshouse</p>
     <p class="ornament" aria-hidden="true">Z</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
@@ -478,6 +480,68 @@
     }
     centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+  })();
+</script>
+<script>
+  /* draws the wireframe greenhouse top around the name card; recalculated on load and resize */
+  (function () {
+    function draw() {
+      var g = document.querySelector('.gh'), b = document.querySelector('header.band'), p = b && b.querySelector('.portrait'); if (!g || !p) return;
+      var br = b.getBoundingClientRect(), pr = p.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+      var top = pr.top + sy - 1, left = br.left + sx, W = br.width, H = br.bottom + sy - top;   /* down to the bottom of the name card, for the inner gold line */
+      g.style.left = left + 'px'; g.style.top = top + 'px'; g.style.width = W + 'px'; g.style.height = H + 'px';
+      var base = br.top + sy + 70 - top, cx = W / 2;
+      var arx = W / 2 - 0.5, ary = base - (pr.top + sy - top) - 0.5;          /* large arch: from the top of the portrait down to where the card's sides turn straight */
+      var crx = W / 2 - 0.5, cry = 70 - 0.5;                                  /* the name card's arched top */
+      var pcx = pr.left + sx - left + pr.width / 2, pcy = pr.top + sy - top + pr.height / 2, pR = pr.width / 2 - 0.5;
+      var out = '';   /* the outer line is drawn further down as one closed path, so no joins overlap */
+      function onCard(x, y) { var u = (x - cx) / crx, v = (y - base) / cry; return u * u + v * v; }
+      var best = null, err = 1e9;
+      for (var a = 0; a <= Math.PI / 2; a += 0.002) { var x = pcx + pR * Math.cos(a), y = pcy + pR * Math.sin(a); var e = Math.abs(onCard(x, y) - 1); if (y < base && e < err) { err = e; best = [x, y]; } }
+      if (best) {
+        [[1, best[0]], [-1, 2 * pcx - best[0]]].forEach(function (side) {
+          [24, 58].forEach(function (deg) {
+            var t = deg * Math.PI / 180, dx = Math.cos(t) * side[0], dy = -Math.sin(t), x = side[1], y = best[1];
+            for (var k = 0; k < 3000; k++) { x += dx * 0.5; y += dy * 0.5; var u = (x - cx) / (arx - 4), v = (y - base) / (ary - 4); if (u * u + v * v >= 1) break; }   /* stop at the inner gold line */
+            out += '<line x1="' + side[1].toFixed(1) + '" y1="' + best[1].toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+          });
+        });
+      }
+      /* the double frame: a thin gold line 4 px inside the outer line, round the arch, down the sides and along the bottom */
+      var d = 4, Hb = H - 0.5, r = 30 - d;
+      /* the name card's arched top, drawn here so it ends at the gold side lines instead of running out to the white edge */
+      var ex = d + 0.5, ey = base - cry * Math.sqrt(Math.max(0, 1 - Math.pow((cx - ex) / crx, 2)));
+      out += '<path d="M' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' A' + crx.toFixed(1) + ' ' + cry.toFixed(1) + ' 0 0 1 ' + (W - ex).toFixed(1) + ' ' + ey.toFixed(1) + '"/>';
+      /* the outer line of the whole frame in solid white: the arch above, then down the card's sides and along its bottom */
+      out += '<path class="outer" d="M' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + ' A' + arx.toFixed(1) + ' ' + ary.toFixed(1) + ' 0 0 0 0.5 ' + base.toFixed(1) + ' L0.5 ' + (Hb - 30).toFixed(1) + ' A29.5 29.5 0 0 0 30 ' + Hb.toFixed(1) + ' L' + (W - 30).toFixed(1) + ' ' + Hb.toFixed(1) + ' A29.5 29.5 0 0 0 ' + (W - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' L' + (W - 0.5).toFixed(1) + ' ' + base.toFixed(1) + ' Z"/>';
+      out += '<path class="gold" d="M' + (d + 0.5) + ' ' + base.toFixed(1) + ' A' + (arx - d).toFixed(1) + ' ' + (ary - d).toFixed(1) + ' 0 0 1 ' + (W - d - 0.5).toFixed(1) + ' ' + base.toFixed(1) +
+        ' L' + (W - d - 0.5).toFixed(1) + ' ' + (Hb - 30).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (W - 30).toFixed(1) + ' ' + (Hb - d).toFixed(1) +
+        ' L30 ' + (Hb - d).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + (d + 0.5) + ' ' + (Hb - 30).toFixed(1) + ' Z"/>';
+      /* the lines never pass over the portrait: a mask cuts out its circle */
+      var mr = pr.width / 2;
+      out = '<defs><mask id="gh-mask" maskUnits="userSpaceOnUse"><rect x="-50" y="-50" width="' + (W + 100) + '" height="' + (H + 100) + '" fill="#fff"/><circle cx="' + pcx.toFixed(1) + '" cy="' + pcy.toFixed(1) + '" r="' + mr.toFixed(1) + '" fill="#000"/></mask></defs><g mask="url(#gh-mask)">' + out + '</g>';
+      g.querySelector('.gh-lines').innerHTML = out;
+      g.querySelector('.gh-fan').style.setProperty('--fan-h', (base + 1) + 'px');
+      /* fanlight glass: inside the large arch, outside the card's arched top */
+      var pts = [], N = 60;
+      for (var i = 0; i <= N; i++) { var th = Math.PI - Math.PI * i / N; pts.push((cx + arx * Math.cos(th)).toFixed(1) + 'px ' + (base - ary * Math.sin(th)).toFixed(1) + 'px'); }
+      for (var j = 0; j <= N; j++) { var th2 = Math.PI * j / N; pts.push((cx + crx * Math.cos(th2)).toFixed(1) + 'px ' + (base - cry * Math.sin(th2)).toFixed(1) + 'px'); }
+      g.querySelector('.gh-fan').style.setProperty('--fan-clip', 'polygon(' + pts.join(',') + ')');
+    }
+    draw(); window.addEventListener('load', draw); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  })();
+</script>
+<script>
+  /* the fern line spans the width of the last pill, as on v6 */
+  (function () {
+    function matchFern() {
+      var f = document.querySelector('footer .fern'), pane = document.querySelector('section.group[aria-labelledby="h-personal"] li:last-child a.row'); if (!f || !pane) return;
+      function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+      f.style.fontSize = '12px'; var target = pane.clientWidth - 16;
+      for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
+    }
+    matchFern(); window.addEventListener('resize', matchFern); window.addEventListener('load', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
   })();
 </script>
 </body>
