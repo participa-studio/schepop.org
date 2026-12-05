@@ -444,11 +444,13 @@
   html.loading .window, html.loading footer.outside { visibility: hidden; }
 </style>
 <style>
-  /* season toggle, for testing: the current season's icon just above the window; a tap moves on to the next season */
-  nav.seasons { position: absolute; top: 6px; left: 0; right: 0; z-index: 6; display: flex; justify-content: center; gap: 22px; }
-  nav.seasons a { display: block; width: 36px; height: 36px; color: var(--gold, #B39A62); opacity: 1; transition: opacity 0.2s; filter: drop-shadow(0 0 3px rgba(0,0,0,0.85)) drop-shadow(0 0 1px rgba(0,0,0,0.9)); }
-  nav.seasons a:hover, nav.seasons a[aria-current] { opacity: 1; }
-  nav.seasons svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  /* season toggle, for testing: the current season's icon in a thin cream circle, centred just below the portrait.
+     It sits in the gap above the name without moving anything; on hover the circle fills with the season's accent. A tap moves on to the next season */
+  header.band nav.seasons { position: relative; z-index: 2; display: flex; justify-content: center; height: 22px; margin: -31px 0 9px; }
+  nav.seasons a { display: block; width: 22px; height: 22px; border-radius: 50%; color: #EFE6CC; transition: background-color 0.25s;
+    background: radial-gradient(circle closest-side, var(--nav-fill, transparent) 92%, transparent 94%); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+  nav.seasons a:hover, nav.seasons a:focus-visible { --nav-fill: var(--gold, #B39A62); }
+  nav.seasons svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 </head>
@@ -471,7 +473,6 @@
 </svg>
 
 
-<nav class="seasons"><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#s-rain"/></svg></a></nav>
 <div class="window">
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
@@ -479,7 +480,7 @@
 <svg class="flip-arcs" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
-    <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148"><span class="portrait-shade" aria-hidden="true"></span>
+    <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148"><span class="portrait-shade" aria-hidden="true"></span><nav class="seasons"><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#s-rain"/></svg></a></nav>
     <h1 id="name">Bernardo vd Schepop</h1>
     <p class="role">Designer, maker and sailor · Haarlem, NL</p>
   </div>
