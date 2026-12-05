@@ -353,6 +353,11 @@
   a.row .meta { opacity: 1; font-weight: 400; }
   a.row .label, a.row .meta { color: #EFE6CC; }   /* the link text in a pale warm cream; the icons stay gold */
   a.row .text, .band h1, .band .role { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }   /* a soft dark shade, as on the other versions */
+  /* summer: behind clear, bright glass the shades read as drop shadows, so they are kept faint and tight */
+  a.row .text, .band h1, .band .role { text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28) !important; }
+  section.group h2.shade { text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.16) !important; }
+  footer .ornament, .basin .fern, footer .fern { text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.25) !important; }
+  .note { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.30) !important; }
   section.group li:first-child a.row { border-top-width: var(--frame-group); }   /* the bar under each title, 6 px like the bar above it */
   /* the name block spaced as on the live page: portrait to the name's baseline 53 px, name to the line under it 35.7 px, that line to the bottom of the card 37.5 px */
   header.band img.portrait { margin-bottom: 45px !important; }   /* 50 px between the portrait and the top of the name */
