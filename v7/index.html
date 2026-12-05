@@ -519,7 +519,7 @@
       function ink(text, size) { c.font = size + 'px Ballet'; var m = c.measureText(text);
         return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent, adv: m.width }; }
       /* one size for all titles: "Personal", the widest, spans the full width between the posts */
-      var p = ink('Personal', 100), size = Math.min(window.innerWidth, 448) * 0.214;   /* 92 px on a 430 px phone, the same on every version */
+      var p = ink('Personal', 100), size = Math.min(document.documentElement.clientWidth, 448) * 0.214;   /* 92 px on a 430 px phone, the same on every version */
       document.querySelectorAll('section.group h2').forEach(function (h) {
         var sec = h.parentNode;
         var fsz = size;
