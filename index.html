@@ -446,9 +446,9 @@
 <style>
   /* season toggle, for testing: a round badge set into the bar between the name card and the Work title, as old steelwork splits a bar
      around a boss. Accent disc, ringed in steel half as thick as the bar, with the season's icon in steel. A tap moves on to the next season */
-  .window > nav.seasons { position: absolute; left: 50%; top: var(--badge-y, 182px); z-index: 7; width: 72px; height: 40px; margin: -20px 0 0 -36px; }
-  /* the bar swells into an eye: the steel bends up and down around the badge and closes again on both sides */
-  nav.seasons svg.eye { position: absolute; inset: 0; width: 72px; height: 40px; fill: var(--rust-black); stroke: var(--rust-black); stroke-width: 1; stroke-linejoin: round; }
+  .window > nav.seasons { position: absolute; left: 50%; top: var(--badge-y, 182px); z-index: 7; width: 88px; height: 40px; margin: -20px 0 0 -44px; }
+  /* the bar swells into an eye: the same rod bends up and down around the badge in one soft curve, and closes again on both sides */
+  nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 40px; fill: var(--rust-black); }   /* the rod swells out smoothly from the bar and back, leaving and meeting it level */
   nav.seasons a { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%;
     background: var(--gold, #B39A62); color: var(--rust-black); transition: filter 0.25s; }
   nav.seasons a:hover, nav.seasons a:focus-visible { filter: brightness(1.15); }
@@ -481,7 +481,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-36 -20 72 40" aria-hidden="true"><path d="M-34 0Q0-31 34 0Q0 31-34 0z"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -20 88 40" aria-hidden="true"><path d="M-44-3.25C-27-3.25-25-17.5 0-17.5S27-3.25 44-3.25V3.25C27 3.25 25 17.5 0 17.5S-27 3.25-44 3.25Z"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
