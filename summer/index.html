@@ -986,10 +986,11 @@
     /* the glare belongs to the glass: it is laid once over the window and scrolls with it, so it never moves across the panes */
     function place() {
       var wr = win.getBoundingClientRect(), k = wr.width / (win.offsetWidth || wr.width) || 1;
-      var W = wr.width / k, H = Math.min(wr.height / k, 1.5 * window.innerHeight / k);
+      var ar = document.querySelector('.window > .arch'), top = ar ? Math.min(wr.top, ar.getBoundingClientRect().top) : wr.top;   /* from the top of the arch, so the fanlight is covered too */
+      var W = wr.width / k, H = Math.min((wr.bottom - top) / k, 1.5 * window.innerHeight / k);
       for (var i = 0; i < gl.length; i++) { var g = gl[i], r = g.getBoundingClientRect();
         g.style.setProperty('--gw', W + 'px'); g.style.setProperty('--gh', H + 'px');
-        g.style.setProperty('--gx', ((wr.left - r.left) / k) + 'px'); g.style.setProperty('--gy', ((wr.top - r.top) / k) + 'px'); }
+        g.style.setProperty('--gx', ((wr.left - r.left) / k) + 'px'); g.style.setProperty('--gy', ((top - r.top) / k) + 'px'); }
     }
     place(); window.addEventListener('resize', place); window.addEventListener('load', place);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
