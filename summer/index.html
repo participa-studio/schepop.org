@@ -486,13 +486,13 @@
 <style>
   /* season menu: clicking the boss slides out all seasons in a fixed order, winter at the top and Tropical Rain at the bottom.
      The current season stays in the boss; those before it rise above, those after it drop below, one steel circle each */
-  .season-menu { position: absolute; left: 50%; width: 28px; margin-left: -14px; display: flex; gap: 1px; pointer-events: none; }
-  .season-menu.below { top: 41px; flex-direction: column; }
-  .season-menu.above { bottom: 41px; flex-direction: column-reverse; }
+  .season-menu { position: absolute; left: 50%; width: 28px; margin-left: -14px; display: flex; gap: 3px; pointer-events: none; }
+  .season-menu.below { top: 43px; flex-direction: column; }
+  .season-menu.above { bottom: 43px; flex-direction: column-reverse; }
   .season-menu::before { content: ""; position: absolute; left: -10px; right: -10px; height: 18px; pointer-events: inherit; }   /* a bridge from the boss to the list */
-  .season-menu.below::before { top: -12px; height: 12px; } .season-menu.above::before { bottom: -12px; height: 12px; }   /* centres 29px apart all the way, the boss included */
+  .season-menu.below::before { top: -14px; height: 14px; } .season-menu.above::before { bottom: -14px; height: 14px; }   /* centres 31px apart all the way, the boss included: a 3px gap of glass between every circle */
   nav.seasons .season-menu a { position: relative; left: auto; top: auto; margin: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--rust-black); color: var(--c); box-shadow: 0 2px 6px rgba(0,0,0,0.45); opacity: 0; transform: translateY(calc(var(--dir) * -29px * (var(--i) + 1))) scale(0.6);
+    background: var(--rust-black); color: var(--c); box-shadow: 0 1px 2px rgba(0,0,0,0.35); opacity: 0; transform: translateY(calc(var(--dir) * -31px * (var(--i) + 1))) scale(0.6);
     transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s, color 0.2s; transition-delay: calc(var(--i) * 0.04s); }
   .season-menu.below a { --dir: 1; } .season-menu.above a { --dir: -1; }
   nav.seasons .season-menu a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
