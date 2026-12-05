@@ -183,6 +183,12 @@
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--ink, #fff); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+<script>document.documentElement.classList.add('loading');</script>
+<style>
+  /* the page stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
+  .window, body > header, body > main, body > footer { transition: opacity 0.5s ease; }
+  html.loading .window, html.loading body > header, html.loading body > main, html.loading body > footer { opacity: 0; }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="forest" data-credit="Jorge Morales" data-url="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino"></div><div class="slide slide-2" data-group="forest" data-credit="CHUTTERSNAP" data-url="https://unsplash.com/photos/palm-fronds-in-tropical-rainforest-9G1kXjqOq4U"></div><div class="slide slide-3" data-group="forest" data-credit="Vlad Kutepov" data-url="https://unsplash.com/photos/a-bunch-of-green-leaves-in-a-forest-jFLtLTbsyEE"></div><div class="slide slide-4" data-group="forest" data-credit="Anton Darius" data-url="https://unsplash.com/photos/green-leaf-plant-close-up-photography-H1ZUlh1lC7Q"></div><div class="slide slide-5" data-group="forest" data-credit="sydney Rae" data-url="https://unsplash.com/photos/closeup-photo-of-green-leafed-plants-wf6hq1VDMTo"></div><div class="slide slide-6" data-group="forest" data-credit="Giovanna Oliveira Silva" data-url="https://unsplash.com/photos/green-palm-tree-inside-greenhouse-JvY1LlITBRA"></div><div class="slide slide-7" data-group="forest" data-credit="Jay Patel" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-plants-fIcR7y0f2GE"></div></div>
@@ -435,6 +441,17 @@
     }
     centre(); window.addEventListener('load', centre); window.addEventListener('resize', centre);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+  })();
+</script>
+<script>
+  /* reveal: after the fonts and the page have loaded and the glass has been built, never later than 2.5 seconds */
+  (function () {
+    var done = false, n = 0;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('loading'); }); }); }
+    function step() { if (++n >= 2) setTimeout(show, 80); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+    if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
+    setTimeout(show, 2500);
   })();
 </script>
 </body>

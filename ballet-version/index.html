@@ -203,6 +203,12 @@
   /* the Z ornament of the other versions, above the footer: the capital Z of Fleur De Leah, read as a flourish */
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--ink, #fff); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
 </style>
+<script>document.documentElement.classList.add('loading');</script>
+<style>
+  /* the page stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
+  .window, body > header, body > main, body > footer { transition: opacity 0.5s ease; }
+  html.loading .window, html.loading body > header, html.loading body > main, html.loading body > footer { opacity: 0; }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="slide slide-1" data-group="blue" data-credit="Irina Grotkjaer" data-url="https://unsplash.com/photos/body-of-water-during-daytime-beBNbKi_Y9g"></div><div class="slide slide-2" data-group="blue" data-credit="Regine Tholen" data-url="https://unsplash.com/photos/body-of-water-OSKCUpGVXv4"></div><div class="slide slide-3" data-group="green" data-credit="Filippo Cesarini" data-url="https://unsplash.com/photos/green-trees-under-white-clouds-during-daytime-RyKnhwO7wMw"></div><div class="slide slide-4" data-group="blue" data-credit="Jonathan Ybema" data-url="https://unsplash.com/photos/a-group-of-icebergs-floating-on-top-of-a-body-of-water-kU_Ia0pwNz0"></div><div class="slide slide-5" data-group="blue" data-credit="Serge Taeymans" data-url="https://unsplash.com/photos/a-large-iceberg-floating-on-top-of-a-body-of-water-QzRaczgaFUk"></div><div class="slide slide-6" data-group="blue" data-credit="Jo Sorgenfri" data-url="https://unsplash.com/photos/icebergs-floating-in-deep-blue-water-5Ev7I7uyTVk"></div><div class="slide slide-7" data-group="green" data-credit="Kyle Cleveland" data-url="https://unsplash.com/photos/green-plants-and-trees-near-water-falls-VDPFEyIrAn0"></div><div class="slide slide-8" data-group="green" data-credit="Tomas Williams" data-url="https://unsplash.com/photos/a-lush-green-forest-filled-with-lots-of-trees-Ic_lvVv3Dz0"></div><div class="slide slide-9" data-group="green" data-credit="Geio Tischler" data-url="https://unsplash.com/photos/an-aerial-view-of-a-lush-green-forest-UtilSW8zuZk"></div><div class="slide slide-10" data-group="green" data-credit="Bob Brewer" data-url="https://unsplash.com/photos/a-view-of-a-dense-forest-in-the-middle-of-the-day-2Ci55w51boI"></div><div class="slide slide-11" data-group="green" data-credit="Cameron Smith" data-url="https://unsplash.com/photos/green-moss-on-brown-tree-trunk-WY-3rw4KHIQ"></div><div class="slide slide-12" data-group="green" data-credit="Gagandeep Singh" data-url="https://unsplash.com/photos/green-forest-at-daytime-h76yDIAoZoQ"></div><div class="slide slide-13" data-group="green" data-credit="Mike van den Bos" data-url="https://unsplash.com/photos/green-leaves-in-close-up-photography-TCh1_-nl0jI"></div><div class="slide slide-14" data-group="blue" data-credit="Francois Falanga" data-url="https://unsplash.com/photos/a-white-whale-swimming-in-water-Ok3v8uOV_C4"></div><div class="slide slide-15" data-group="blue" data-credit="Filippo Salvioni" data-url="https://unsplash.com/photos/a-majestic-iceberg-floats-under-the-blue-sky-Yr37bWmUU10"></div><div class="slide slide-16" data-group="blue" data-credit="Mathieu Ramus" data-url="https://unsplash.com/photos/white-bear-lying-on-floor-gSd173Bwsqk"></div><div class="slide slide-17" data-group="green" data-credit="Zdeněk Macháček" data-url="https://unsplash.com/photos/brown-fox-animal-walking-__tzWiUqwp0"></div><div class="slide slide-18" data-group="blue" data-credit="Bingqi Huang" data-url="https://unsplash.com/photos/a-snowy-landscape-with-a-mountain-in-the-background-NxjtJghBaHM"></div></div>
@@ -390,6 +396,17 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     window.addEventListener('load', place);
     window.addEventListener('resize', place);
+  })();
+</script>
+<script>
+  /* reveal: after the fonts and the page have loaded and the glass has been built, never later than 2.5 seconds */
+  (function () {
+    var done = false, n = 0;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('loading'); }); }); }
+    function step() { if (++n >= 2) setTimeout(show, 80); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+    if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
+    setTimeout(show, 2500);
   })();
 </script>
 </body>

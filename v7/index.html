@@ -334,6 +334,12 @@
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+<script>document.documentElement.classList.add('loading');</script>
+<style>
+  /* the page stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
+  .window, body > header, body > main, body > footer { transition: opacity 0.5s ease; }
+  html.loading .window, html.loading body > header, html.loading body > main, html.loading body > footer { opacity: 0; }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -742,6 +748,17 @@
     window.__posts = posts;
     posts(); window.addEventListener('load', posts); window.addEventListener('resize', posts);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(posts);
+  })();
+</script>
+<script>
+  /* reveal: after the fonts and the page have loaded and the glass has been built, never later than 2.5 seconds */
+  (function () {
+    var done = false, n = 0;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('loading'); }); }); }
+    function step() { if (++n >= 2) setTimeout(show, 80); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+    if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
+    setTimeout(show, 2500);
   })();
 </script>
 </body>

@@ -254,6 +254,12 @@
   footer .ornament { color: #EFE6CC; }   /* the Z in the cream of the button text, apart from the gold fern line */
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+<script>document.documentElement.classList.add('loading');</script>
+<style>
+  /* the page stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
+  .window, body > header, body > main, body > footer { transition: opacity 0.5s ease; }
+  html.loading .window, html.loading body > header, html.loading body > main, html.loading body > footer { opacity: 0; }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -606,6 +612,17 @@
       el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
       el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
     });
+  })();
+</script>
+<script>
+  /* reveal: after the fonts and the page have loaded and the glass has been built, never later than 2.5 seconds */
+  (function () {
+    var done = false, n = 0;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('loading'); }); }); }
+    function step() { if (++n >= 2) setTimeout(show, 80); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+    if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
+    setTimeout(show, 2500);
   })();
 </script>
 </body>
