@@ -474,11 +474,11 @@
 <style>
   /* season toggle, for testing: the current season's icon in a thin cream circle, centred just below the portrait.
      It sits in the gap above the name without moving anything; on hover the circle fills with the season's accent. A tap moves on to the next season */
-  header.band nav.seasons { position: relative; z-index: 2; display: flex; justify-content: center; height: 22px; margin: -31px 0 9px; }
-  nav.seasons a { display: block; width: 22px; height: 22px; border-radius: 50%; color: #EFE6CC; transition: background-color 0.25s;
-    background: radial-gradient(circle closest-side, var(--nav-fill, transparent) 92%, transparent 94%); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+  header.band nav.seasons { position: relative; z-index: 2; display: flex; justify-content: center; height: 16px; margin: -49px 0 33px; }   /* seated on the steel ring under the portrait, like a rivet */
+  nav.seasons a { display: block; width: 16px; height: 16px; border-radius: 50%; color: #EFE6CC; transition: background-color 0.25s;
+    background: radial-gradient(circle closest-side, var(--nav-fill, var(--rust-black)) 92%, transparent 94%); }
   nav.seasons a:hover, nav.seasons a:focus-visible { --nav-fill: var(--gold, #B39A62); }
-  nav.seasons svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  nav.seasons svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 </head>
