@@ -474,7 +474,7 @@
 <style>
   /* season toggle, for testing: a round badge set into the bar between the name card and the Work title, as old steelwork splits a bar
      around a boss. Accent disc, ringed in steel half as thick as the bar, with the season's icon in steel. A tap moves on to the next season */
-  /* the badge hangs from the bottom of the portrait like a pendant: its steel ring, as thick as the portrait's own ring, grows out of that ring in soft fillets */
+  /* the badge sits in the bar under the name card: a steel boss the rod swells into, in long soft curves, with the icon in the season's accent */
   .window > nav.seasons { position: absolute; left: var(--badge-x, 50%); top: var(--badge-y, 0px); z-index: 5; width: 88px; height: 52px; margin: -26px 0 0 -44px; }
   nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 52px; fill: var(--rust-black); }
   footer nav.seasons a { color: var(--gold) !important; }   /* the icon stays steel inside the footer */
@@ -510,7 +510,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-31.27 -15.93A34 34 0 0 1 -13.31 4.34A14 14 0 0 0 13.31 4.34A34 34 0 0 1 31.27 -15.93A74 74 0 0 1 -31.27 -15.93Z"/><circle r="14"/></svg><a href="/autumn/" title="Summer · tap for Autumn" aria-label="Next season: Autumn"><svg aria-hidden="true"><use href="#g-summer"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.25H-30.27A34 34 0 0 0 -8.83 -10.86A14 14 0 0 1 8.83 -10.86A34 34 0 0 0 30.27 -3.25H44V3.25H30.27A34 34 0 0 0 8.83 10.86A14 14 0 0 1 -8.83 10.86A34 34 0 0 0 -30.27 3.25H-44Z"/></svg><a href="/autumn/" title="Summer · tap for Autumn" aria-label="Next season: Autumn"><svg aria-hidden="true"><use href="#g-summer"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -1060,11 +1060,11 @@
   })();
 </script>
 <script>
-  /* the badge sits on the centre line of the portrait's steel ring, at its lowest point */
+  /* the badge sits in the middle of the bar between the name card and the Work title: the rod swells around it in long soft curves */
   (function () {
-    function place() { var w = document.querySelector('.window'), im = document.querySelector('header.band img.portrait'), n = document.querySelector('.window > nav.seasons'); if (!w || !im || !n) return;
-      var wr = w.getBoundingClientRect(), r = im.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
-      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 9) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
+    function place() { var w = document.querySelector('.window'), bd = document.querySelector('header.band'), n = document.querySelector('.window > nav.seasons'); if (!w || !bd || !n) return;
+      var wr = w.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
+      n.style.setProperty('--badge-x', (w.offsetWidth / 2) + 'px'); n.style.setProperty('--badge-y', ((bd.getBoundingClientRect().bottom - wr.top) / k - 3.2) + 'px'); }
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
