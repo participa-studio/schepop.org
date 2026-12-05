@@ -793,6 +793,9 @@
       s += '<line x1="' + (W - fm / 2) + '" y1="0" x2="' + (W - fm / 2) + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<path d="M' + fm / 2 + ',' + Y + ' A' + (W / 2 - fm / 2) + ',' + (AH - fm / 2) + ' 0 0 0 ' + (W - fm / 2) + ',' + Y + '" stroke-width="' + fm + '"/>';
       s += '<path d="M' + fm + ',' + Y + ' A' + (W / 2 - fm) + ',' + (R - fc / 2) + ' 0 0 0 ' + (W - fm) + ',' + Y + '" stroke-width="' + fc + '"/>';
+      /* the two corner arcs of the title panes, repeated at the top corners of the fern panel */
+      var arcs = document.querySelector('section.group[aria-labelledby="h-personal"] .arches svg'), fg = parseFloat(cs.getPropertyValue('--frame-group')) || 6;
+      if (arcs) s += '<g transform="translate(' + fm + ',0)" stroke-width="' + fg + '">' + arcs.innerHTML + '</g>';
       var rays = document.querySelectorAll('.window > svg.rays line');
       for (var j = 0; j < rays.length; j++) { var l = rays[j];
         s += '<line x1="' + l.getAttribute('x1') + '" y1="' + m(+l.getAttribute('y1')) + '" x2="' + l.getAttribute('x2') + '" y2="' + m(+l.getAttribute('y2')) + '" stroke-width="5"/>'; }
