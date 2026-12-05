@@ -20,9 +20,9 @@
   body { margin: 0; background: transparent; color: var(--ink); font: 400 15px/1.35 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   .page { max-width: var(--w); margin: 0 auto; padding: 40px 20px 48px; }
 
-  /* the photograph fills the whole screen behind the list, its subject kept to the left; the list sits on the right on wide screens */
+  /* the photograph fills the whole screen behind the list, cropped close, so it reads as texture rather than a picture; the list sits on the right on wide screens */
   .bg { position: fixed; inset: 0; z-index: -2; margin: 0; background: #e9e9e9; }
-  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 22% 50%; filter: grayscale(1) contrast(1.05); display: block; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: grayscale(1) contrast(1.05); display: block; }
   .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(255,255,255,0) 30%, rgba(255,255,255,0.72) 62%); }
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
