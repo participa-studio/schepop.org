@@ -365,7 +365,7 @@
   .basin .fern .fl2 { left: -0.7em; }
   .basin .fern .fl3 { left: 0.9em; }
   /* test: the name in Fleur De Leah, sized so it spans the same width as before */
-  header.band h1 { font-family: "Fleur De Leah", "Source Serif 4", serif !important; font-style: normal !important; font-size: var(--name-fleur, 44px) !important; line-height: 1.1 !important; word-spacing: 0.12em; }
+  header.band h1 { font-family: "Fleur De Leah", "Source Serif 4", serif !important; font-style: normal !important; font-size: var(--name-fleur, min(44px, 10.5vw)) !important; line-height: 1.1 !important; word-spacing: 0.12em; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -832,7 +832,7 @@
       n.style.setProperty('--name-fleur', '52px'); var g = document.createRange(); g.selectNodeContents(n); var w = g.getBoundingClientRect().width;
       if (w > target) n.style.setProperty('--name-fleur', (52 * target / w).toFixed(1) + 'px');
     }
-    fitName(); window.addEventListener('resize', fitName); window.addEventListener('load', fitName); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName); setTimeout(fitName, 600);
+    fitName(); window.addEventListener('resize', fitName); window.addEventListener('orientationchange', function () { setTimeout(fitName, 250); }); window.addEventListener('load', fitName); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName); setTimeout(fitName, 600);
     flip(); window.addEventListener('resize', flip); window.addEventListener('load', flip); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flip); setTimeout(flip, 600);
     build(); window.addEventListener('resize', build); window.addEventListener('load', build); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
     setTimeout(build, 600);
