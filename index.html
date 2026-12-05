@@ -437,6 +437,12 @@
     grow(); window.addEventListener('resize', grow); document.addEventListener('DOMContentLoaded', grow);
   })();
 </script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+<script>document.documentElement.classList.add('loading');</script>
+<style>
+  /* the window stays hidden until the fonts are in and every bar, arch and pane is in place, then fades in at once */
+  .window, footer.outside { transition: opacity 0.5s ease; }
+  html.loading .window, html.loading footer.outside { opacity: 0; }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -929,6 +935,17 @@
     flip(); window.addEventListener('resize', flip); window.addEventListener('load', flip); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flip); setTimeout(flip, 600);
     build(); window.addEventListener('resize', build); window.addEventListener('load', build); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
     setTimeout(build, 600);
+  })();
+</script>
+<script>
+  /* reveal: after the fonts and the page have loaded and the glass has been built, never later than 2.5 seconds */
+  (function () {
+    var done = false, n = 0;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('loading'); }); }); }
+    function step() { if (++n >= 2) setTimeout(show, 80); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(step); else step();
+    if (document.readyState === 'complete') step(); else window.addEventListener('load', step);
+    setTimeout(show, 2500);
   })();
 </script>
 </body>
