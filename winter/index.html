@@ -380,7 +380,7 @@
      and the same four bars running from the plate to the large arch. All sizes are read from the top, so both ends match */
   footer.outside { padding-top: 0; }
   .basin { position: relative; width: 100%; margin: -4px 0 28px; }   /* starts right at the last bar, no strip of photo between */
-  .basin-glass { position: absolute; inset: 0; pointer-events: none;
+  .basin-glass { position: absolute; inset: -8px 0 0 0; pointer-events: none;   /* starts 8px up, under the bar */
     background: var(--glass-tex), var(--glass-tint); background-position: 37px 91px, 0 0; background-size: 230px auto, auto;
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
     clip-path: var(--basin-clip, inset(100%)); }
@@ -932,11 +932,11 @@
       var m = function (y) { return Y + (yS - y); };
       bas.style.height = H + 'px';
       /* glass: the panel and the lower half of the large arch */
-      var pts = ['0px 0px', W + 'px 0px', W + 'px ' + Y + 'px'];
-      for (var i = 1; i < 60; i++) { var t = i / 60 * Math.PI; pts.push((W / 2 + W / 2 * Math.cos(t)).toFixed(1) + 'px ' + (Y + AH * Math.sin(t)).toFixed(1) + 'px'); }
-      pts.push('0px ' + Y + 'px'); bas.style.setProperty('--basin-clip', 'polygon(' + pts.join(',') + ')'); bas.style.setProperty('--bY', Y + 'px'); bas.style.setProperty('--bAH', AH + 'px');
+      var pts = ['0px 0px', W + 'px 0px', W + 'px ' + (Y + 8) + 'px'];   /* the glass box starts 8px higher, so every y is shifted by 8 */
+      for (var i = 1; i < 60; i++) { var t = i / 60 * Math.PI; pts.push((W / 2 + W / 2 * Math.cos(t)).toFixed(1) + 'px ' + (Y + 8 + AH * Math.sin(t)).toFixed(1) + 'px'); }
+      pts.push('0px ' + (Y + 8) + 'px'); bas.style.setProperty('--basin-clip', 'polygon(' + pts.join(',') + ')'); bas.style.setProperty('--bY', Y + 'px'); bas.style.setProperty('--bAH', AH + 'px');
       var s = '';
-      s += '<line x1="0" y1="0.5" x2="' + W + '" y2="0.5" stroke-width="3"/>';   /* closes the hairline between the bar above and the panel's glass */
+      s += '<line x1="0" y1="-3" x2="' + W + '" y2="-3" stroke-width="10"/>';   /* steel over the top edge of the panel's glass, which starts under the bar above, so no seam of light can show between them */
       s += '<line x1="' + fm / 2 + '" y1="0" x2="' + fm / 2 + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<line x1="' + (W - fm / 2) + '" y1="0" x2="' + (W - fm / 2) + '" y2="' + Y + '" stroke-width="' + fm + '"/>';
       s += '<path d="M' + fm / 2 + ',' + Y + ' A' + (W / 2 - fm / 2) + ',' + (AH - fm / 2) + ' 0 0 0 ' + (W - fm / 2) + ',' + Y + '" stroke-width="' + fm + '"/>';
