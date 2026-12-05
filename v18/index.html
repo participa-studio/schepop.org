@@ -353,6 +353,9 @@
   section.group[aria-labelledby="h-personal"] li:last-child a.row { border-bottom-width: var(--frame-group) !important; }
   /* test: only the Personal title in Fleur De Leah, at the same size as the other titles */
   section.group h2#h-personal { font-family: "Fleur De Leah", "Source Serif 4", serif !important; }
+  /* the Work pane's corner arcs, mirrored across the bar into the bottom corners of the name card */
+  .window > svg.flip-arcs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+  .window > svg.flip-arcs path { fill: none; stroke: var(--rust-black); }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -373,6 +376,7 @@
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
+<svg class="flip-arcs" aria-hidden="true"></svg>
 <header class="band" aria-labelledby="name">
   <div class="band-inner">
     <img class="portrait" src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="148" height="148"><span class="portrait-shade" aria-hidden="true"></span>
@@ -804,6 +808,14 @@
       plate.style.width = pr.width + 'px'; plate.style.height = pr.height + 'px';
       fern.style.top = Math.max(14, (Y + R * 0.5 - fern.offsetHeight) / 2) + 'px';
     }
+    function flip() {
+      var win = document.querySelector('.window'), svg = document.querySelector('.window > svg.flip-arcs'),
+          src = document.querySelector('section.group[aria-labelledby="h-work"] .arches'); if (!win || !svg || !src || !src.querySelector('svg')) return;
+      var wr = win.getBoundingClientRect(), r = src.getBoundingClientRect(), fg = parseFloat(getComputedStyle(win).getPropertyValue('--frame-group')) || 6;
+      var ax = r.left - wr.left, ay = r.top - wr.top;
+      svg.innerHTML = '<g transform="translate(' + ax + ',' + (ay - fg) + ') scale(1,-1)" stroke-width="' + fg + '">' + src.querySelector('svg').innerHTML + '</g>';
+    }
+    flip(); window.addEventListener('resize', flip); window.addEventListener('load', flip); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flip); setTimeout(flip, 600);
     build(); window.addEventListener('resize', build); window.addEventListener('load', build); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
     setTimeout(build, 600);
   })();
