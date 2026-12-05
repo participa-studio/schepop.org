@@ -685,7 +685,7 @@
       var n = document.querySelector('.window'), f = document.querySelector('footer .fern'); if (!n || !f) return;
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
       var pane = document.querySelector('section.group[aria-labelledby="h-personal"] li:last-child a.row');
-      f.style.fontSize = '12px'; var arcR = (function () { var q = document.querySelector('section.group[aria-labelledby="h-personal"] .arches path'); var m = q && /A([\d.]+)/.exec(q.getAttribute('d')); return m ? parseFloat(m[1]) : 78; })(), fmw = parseFloat(getComputedStyle(n).getPropertyValue('--frame-main')) || 10, target = (pane ? pane.offsetWidth : n.getBoundingClientRect().width) - 2 * (fmw + arcR * 0.62);   /* v18: centred between the two corner arcs of the panel */   /* within the width of the glass in the window above, with a little air */
+      f.style.fontSize = '12px'; var arcR = (function () { var q = document.querySelector('section.group[aria-labelledby="h-personal"] .arches path'); var m = q && /A([\d.]+)/.exec(q.getAttribute('d')); return m ? parseFloat(m[1]) : 78; })(), fmw = parseFloat(getComputedStyle(n).getPropertyValue('--frame-main')) || 10, target = (pane ? pane.offsetWidth : n.getBoundingClientRect().width) - 2 * (fmw + arcR * 0.40);   /* v18: centred between the two corner arcs of the panel, set low enough to clear them */   /* within the width of the glass in the window above, with a little air */
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
     matchFern(); window.addEventListener('resize', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
@@ -788,7 +788,7 @@
       var ar = arch.getBoundingClientRect(), AH = ar.height, yS = ar.bottom - wr.top;                 /* where both arches meet the sides */
       var R = parseFloat((getComputedStyle(band).borderTopLeftRadius.split(' ')[1]) || 70) || 70;     /* depth of the card's arch */
       var pr = por.getBoundingClientRect(), pcy = pr.top + pr.height / 2 - wr.top;
-      var Y = Math.max(100, fern.offsetHeight + 36), H = Y + AH;                                         /* the panel grows with the fern line */                                                                         /* panel above, then the inverted arches */
+      var Y = Math.max(100, fern.offsetHeight + 52), H = Y + AH;                                         /* the panel grows with the fern line */                                                                         /* panel above, then the inverted arches */
       var m = function (y) { return Y + (yS - y); };
       bas.style.height = H + 'px';
       /* glass: the panel and the lower half of the large arch */
@@ -809,7 +809,7 @@
       steel.setAttribute('viewBox', '0 0 ' + W + ' ' + H); steel.innerHTML = s;
       var cy = m(pcy); plate.style.left = (W / 2 - pr.width / 2) + 'px'; plate.style.top = (cy - pr.height / 2) + 'px';
       plate.style.width = pr.width + 'px'; plate.style.height = pr.height + 'px';
-      fern.style.top = Math.max(14, (Y + R * 0.5 - fern.offsetHeight) / 2) + 'px';
+      fern.style.top = Math.max(24, (Y + R * 0.95 - fern.offsetHeight) / 2) + 'px';
     }
     function flip() {
       var win = document.querySelector('.window'), svg = document.querySelector('.window > svg.flip-arcs'),
