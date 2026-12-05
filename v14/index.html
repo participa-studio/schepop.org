@@ -229,6 +229,9 @@
   .gh-lines .outer, .gh-lines .gold { stroke-width: 1px !important; }
   /* the portrait's translucent white outline at 2px, as the rays; its gold ring stays at 1px */
   header.band img.portrait { border-width: 2px !important; }
+  /* the inner lines (rays, arch, portrait outline) in solid dusty white */
+  .gh-lines line, .gh-lines path:not(.outer):not(.gold) { stroke: #E4DFD3 !important; }
+  header.band img.portrait { border-color: #E4DFD3 !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
