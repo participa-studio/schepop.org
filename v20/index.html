@@ -10,20 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- v20: black and white, a single grotesque, a grid of hairlines. Photographs: Fabrice Villard (unsplash.com/photos/Jrl_UQcZqOc),
+<!-- v20: black and white, a single grotesque, a grid of hairlines over a full-screen photograph. Photographs: Fabrice Villard (unsplash.com/photos/Jrl_UQcZqOc),
      Milad Fakurian (unsplash.com/photos/Tc_4PdN-Fq0), Imani Bahati (unsplash.com/photos/rMHNK_skwwU) -->
 <style>
   :root { --ink: #111; --paper: #fff; --grey: #8a8a8a; --rule: #111; --w: 440px; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.35 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: transparent; color: var(--ink); font: 400 15px/1.35 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   .page { max-width: var(--w); margin: 0 auto; padding: 40px 20px 48px; }
 
-  figure { margin: 0 0 28px; position: relative; aspect-ratio: 4 / 3; background: #ddd; overflow: hidden; }
-  figure img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
-  figure figcaption { position: absolute; right: 8px; bottom: 6px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; }
-  figure figcaption a { color: inherit; text-decoration: none; }
-
+  /* the photograph fills the whole screen behind the list, its subject kept to the left; the list sits on the right on wide screens */
+  .bg { position: fixed; inset: 0; z-index: -2; margin: 0; background: #e9e9e9; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 22% 50%; filter: grayscale(1) contrast(1.05); display: block; }
+  .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(255,255,255,0) 30%, rgba(255,255,255,0.72) 62%); }
+  .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
+  .bg figcaption a { color: inherit; text-decoration: none; }
+  @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
+  @media (max-width: 819px) { .bg::after { background: rgba(255,255,255,0.62); } .bg figcaption { display: none; } }
+  .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
+  .credit-m a { color: inherit; text-decoration: none; }
+  @media (max-width: 819px) { .credit-m { display: block; } }
   header { display: grid; grid-template-columns: 56px 1fr; gap: 0 14px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--rule); }
   header img { width: 56px; height: 56px; object-fit: cover; filter: grayscale(1); display: block; }
   h1 { margin: 0; font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
@@ -45,17 +51,17 @@
   @media (prefers-color-scheme: dark) {
     :root { --ink: #f2f2f2; --paper: #0e0e0e; --grey: #8c8c8c; --rule: #f2f2f2; }
     a.row:hover i, a.row:focus-visible i { color: #555; }
-    figure figcaption { color: #fff; }
+    .bg::after { background: linear-gradient(to right, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.78) 62%) !important; }
+    @media (max-width: 819px) { .bg::after { background: rgba(0,0,0,0.66) !important; } }
   }
 </style>
 </head>
 <body>
+<figure class="bg" aria-hidden="false">
+  <img id="photo" src="images/bw-leaf.jpg" alt="">
+  <figcaption><a id="credit" href="https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU" rel="noopener">Imani Bahati / Unsplash</a></figcaption>
+</figure>
 <div class="page">
-
-  <figure>
-    <img id="photo" src="images/bw-shadow.jpg" alt="" width="1200" height="900">
-    <figcaption><a id="credit" href="https://unsplash.com/photos/plant-shadow-on-white-wall-Tc_4PdN-Fq0" rel="noopener">Milad Fakurian / Unsplash</a></figcaption>
-  </figure>
 
   <header>
     <img src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="56" height="56">
@@ -98,6 +104,7 @@
   </main>
 
   <footer><span>home-grown links page</span><span>schepop.org · since 2003</span></footer>
+  <p class="credit-m">Photograph: <a id="credit2" href="https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU" rel="noopener">Imani Bahati / Unsplash</a></p>
 </div>
 <script>
   /* one of three black and white photographs, chosen on each visit */
@@ -106,7 +113,7 @@
              ['bw-tree', 'Fabrice Villard', 'https://unsplash.com/photos/photography-of-tree-Jrl_UQcZqOc'],
              ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU']][Math.floor(Math.random() * 3)];
     document.getElementById('photo').src = 'images/' + p[0] + '.jpg';
-    var c = document.getElementById('credit'); c.textContent = p[1] + ' / Unsplash'; c.href = p[2];
+    ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
 </script>
 </body>
