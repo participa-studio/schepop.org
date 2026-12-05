@@ -841,17 +841,23 @@
       if (w > target) n.style.setProperty('--name-fleur', (52 * target / w).toFixed(1) + 'px');
       /* the tagline tucked up under the signature: the tails of the name just reach into the tagline, as a hand signature spills over its line */
       var role = band.querySelector('.role'); if (!role) return;
-      role.style.setProperty('margin-top', '0px', 'important');
+      /* the tagline spans from just after the B's curl to the end of "Schepop": it starts under the B and its NL ends where the final p ends.
+         Its size follows that span (never above 15px), so it fits the same way on every phone */
+      role.style.removeProperty('font-size'); role.style.left = '0px'; role.style.setProperty('margin-top', '0px', 'important');
+      var t = n.firstChild, nr = g.getBoundingClientRect(), bR = document.createRange(); bR.setStart(t, 0); bR.setEnd(t, 1);
+      var startX = bR.getBoundingClientRect().right, endX = nr.right;
+      var rg = document.createRange(); rg.selectNodeContents(role);
+      var rfs0 = parseFloat(getComputedStyle(role).fontSize), tw = rg.getBoundingClientRect().width;
+      role.style.setProperty('font-size', Math.min(15, rfs0 * (endX - startX) / tw).toFixed(2) + 'px', 'important');
+      var tr = rg.getBoundingClientRect(); role.style.left = (endX - tr.right) + 'px';
+      /* tucked up under the signature: the tails of the name just reach into the tagline, which runs in front of them */
       var mk = document.createElement('span'); mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; n.appendChild(mk);
       var base = mk.getBoundingClientRect().top; n.removeChild(mk);
       var c = fitName.c || (fitName.c = document.createElement('canvas').getContext('2d')), fs = parseFloat(getComputedStyle(n).fontSize);
       c.font = fs + 'px "Fleur De Leah"'; var desc = c.measureText(n.textContent).actualBoundingBoxDescent || fs * 0.3;
       var rcs = getComputedStyle(role), rfs = parseFloat(rcs.fontSize), lh = parseFloat(rcs.lineHeight) || rfs * 1.5;
-      var capTop = role.getBoundingClientRect().top + (lh - rfs * 0.73) / 2;        /* top of the tagline's capitals */
-      role.style.setProperty('margin-top', (base + desc - 3 - capTop - fs * 0.17) + 'px', 'important');      /* the deepest tail (the leaves under the S) ends just inside the capitals; the canvas undercounts those leaves, hence the extra */
-      /* set the tagline off to the right, as far as the card allows (up to 0.9em), keeping at least 28px from the steel */
-      role.style.left = '0px'; var rg = document.createRange(); rg.selectNodeContents(role); var tr = rg.getBoundingClientRect(), brr = band.getBoundingClientRect();
-      var room = (brr.right - tr.right) - 28; role.style.left = Math.max(0, Math.min(rfs * 0.9, room)) + 'px';
+      var capTop = role.getBoundingClientRect().top + (lh - rfs * 0.73) / 2;
+      role.style.setProperty('margin-top', (base + desc - 3 - capTop - fs * 0.17) + 'px', 'important');
     }
     fitName(); window.addEventListener('resize', fitName); window.addEventListener('orientationchange', function () { setTimeout(fitName, 250); }); window.addEventListener('load', fitName); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName); setTimeout(fitName, 600);
     flip(); window.addEventListener('resize', flip); window.addEventListener('load', flip); if (document.fonts && document.fonts.ready) document.fonts.ready.then(flip); setTimeout(flip, 600);
