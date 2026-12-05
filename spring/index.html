@@ -951,14 +951,5 @@
     setTimeout(build, 600);
   })();
 </script>
-<script>
-  /* spring: a run of condensation in the lower part of the name card, each title pane and each button */
-  (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .fog-runs')) return; var d = document.createElement('div'); d.className = 'fog-runs'; d.setAttribute('aria-hidden', 'true'); var mp = Math.round(Math.random() * 200) + 'px ' + Math.round(Math.random() * 300) + 'px, 0 0, 0 0, 0 0'; d.style.webkitMaskPosition = mp; d.style.maskPosition = mp; el.insertBefore(d, el.firstChild); }
-    add(document.querySelector('header.band'));
-    document.querySelectorAll('section.group').forEach(add);
-    document.querySelectorAll('a.row').forEach(add);
-  })();
-</script>
 </body>
 </html>
