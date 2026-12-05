@@ -217,16 +217,6 @@
   /* the Z ornament of the other versions, above the footer: the capital Z of Fleur De Leah, read as a flourish */
   footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
   footer .ornament { color: #B39A62 !important; }   /* the Z in the aged gold of the titles */
-  /* Instagram and LinkedIn as round glass icons below the Work websites, as on v13; the icons in the aged gold */
-  section.group ul.socials { display: flex; justify-content: center; gap: 18px; margin: 16px 0 0; }
-  a.soc { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; width: 72px; }
-  a.soc .disc { position: relative; isolation: isolate; overflow: hidden; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #B39A62;
-    background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--pill-edge); }
-  a.soc .disc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,0); transition: background .25s; }
-  a.soc:hover .disc::after, a.soc:focus-visible .disc::after { background: rgba(255,255,255,0.16); }
-  a.soc:focus-visible { outline: none; }
-  a.soc svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  a.soc .cap { font-size: 12px; color: var(--soft); line-height: 1.2; text-align: center; text-shadow: 0 1px 8px rgba(0,0,0,.5); white-space: nowrap; }
   /* the pill text in a dusty white, a little softer than pure white */
   section.group a.row { color: #E4DFD3 !important; }
   section.group a.row .meta { color: rgba(228, 223, 211, 0.78) !important; }
@@ -267,13 +257,15 @@
       <li><a class="row" href="https://participa.studio/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">Participa.Studio</span><span class="meta">Social design experiments</span></span></a></li>
+      <li><a class="row" href="https://www.instagram.com/participa.design.studio/">
+        <span class="icon"><svg><use href="#i-ig"/></svg></span>
+        <span class="text"><span class="label">Participa Design Studio</span><span class="meta">Instagram · @participa.design.studio</span></span></a></li>
+      <li><a class="row" href="https://www.linkedin.com/in/schepop/">
+        <span class="icon"><svg><use href="#i-in"/></svg></span>
+        <span class="text"><span class="label">LinkedIn</span><span class="meta">Professional profile · in/schepop</span></span></a></li>
       <li><a class="row" href="https://refloat.earth/">
         <span class="icon"><svg><use href="#i-globe"/></svg></span>
         <span class="text"><span class="label">ReFloat.Earth: A Social Enterprise</span><span class="meta">End-of-life boats and ocean education</span></span></a></li>
-    </ul>
-    <ul class="socials">
-      <li><a class="soc" href="https://www.instagram.com/participa.design.studio/" aria-label="Instagram, @participa.design.studio"><span class="disc"><svg><use href="#i-ig"/></svg></span><span class="cap">Participa</span></a></li>
-      <li><a class="soc" href="https://www.linkedin.com/in/schepop/" aria-label="LinkedIn, in/schepop"><span class="disc"><svg><use href="#i-in"/></svg></span><span class="cap">LinkedIn</span></a></li>
     </ul>
   </section>
 
