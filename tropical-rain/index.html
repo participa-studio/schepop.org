@@ -453,12 +453,12 @@
   nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 52px; fill: var(--rust-black); }
   nav.seasons a { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
     background: none; color: var(--gold, #B39A62); transition: color 0.25s; }   /* the icon in the season's accent */
-  nav.seasons a:hover, nav.seasons a:focus-visible { color: #EFE6CC; }   /* the dusty white of the button text on hover */
+  nav.seasons a:hover, nav.seasons a:focus-visible, nav.seasons.open > a { color: #EFF2F4; }   /* white on hover, and while the menu is open */
   nav.seasons a svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 <style>
-  /* season menu: hovering the boss slides out all seasons in a fixed order, winter at the top and Tropical Rain at the bottom.
+  /* season menu: clicking the boss slides out all seasons in a fixed order, winter at the top and Tropical Rain at the bottom.
      The current season stays in the boss; those before it rise above, those after it drop below, one steel circle each */
   .season-menu { position: absolute; left: 50%; width: 28px; margin-left: -14px; display: flex; gap: 1px; pointer-events: none; }
   .season-menu.below { top: 41px; flex-direction: column; }
@@ -471,8 +471,8 @@
   .season-menu.below a { --dir: 1; } .season-menu.above a { --dir: -1; }
   nav.seasons .season-menu a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   nav.seasons .season-menu a:hover, nav.seasons .season-menu a:focus-visible { color: #EFF2F4; }
-  nav.seasons:hover .season-menu, nav.seasons:focus-within .season-menu, nav.seasons.open .season-menu { pointer-events: auto; }
-  nav.seasons:hover .season-menu a, nav.seasons:focus-within .season-menu a, nav.seasons.open .season-menu a { opacity: 1; transform: none; }
+  nav.seasons.open .season-menu { pointer-events: auto; }
+  nav.seasons.open .season-menu a { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { nav.seasons .season-menu a { transition: opacity 0.2s; transform: none; } }
 </style>
 </head>
@@ -1003,12 +1003,14 @@
   })();
 </script>
 <script>
-  /* on touch screens the first tap on the boss opens the list instead of moving on; a tap elsewhere closes it */
+  /* season menu: a click on the boss opens or closes the list; a click on a season goes there; a click anywhere else, or Escape, closes it */
   (function () {
     var n = document.querySelector('.window > nav.seasons'), a = n && n.querySelector(':scope > a'); if (!a) return;
-    var touch = window.matchMedia('(hover: none)').matches;
-    a.addEventListener('click', function (e) { if (touch && !n.classList.contains('open')) { e.preventDefault(); n.classList.add('open'); } });
-    document.addEventListener('click', function (e) { if (!n.contains(e.target)) n.classList.remove('open'); });
+    a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-label', 'Seasons');
+    function set(o) { n.classList.toggle('open', o); a.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    a.addEventListener('click', function (e) { e.preventDefault(); set(!n.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!n.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   })();
 </script>
 </body>
