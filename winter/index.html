@@ -435,6 +435,16 @@
       linear-gradient(to top, rgba(0,0,0,.6), transparent 40px); }
   .frost-edge .specks { background: url(images/frost-specks.png) 71px 13px / 260px auto repeat; opacity: .6; }
   section.group > .frost-edge { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); }
+  /* on some title panes the frost has grown further in on one side: a larger patch, irregular in outline */
+  .frost-edge .patch { background: var(--frost-img) 11px 41px / 210px auto repeat, url(images/frost-crust.png) 53px 7px / 210px auto repeat; opacity: .75; display: none; }
+  section.group > .frost-edge .patch { display: block; }
+  section.group[aria-labelledby="h-work"] > .frost-edge .patch {
+    -webkit-mask-image: radial-gradient(ellipse 120px 95px at 0 70%, #000 20%, transparent 100%), radial-gradient(ellipse 70px 60px at 60px 100%, rgba(0,0,0,.8) 10%, transparent 100%), radial-gradient(ellipse 50px 40px at 0 15%, rgba(0,0,0,.6), transparent);
+            mask-image: radial-gradient(ellipse 120px 95px at 0 70%, #000 20%, transparent 100%), radial-gradient(ellipse 70px 60px at 60px 100%, rgba(0,0,0,.8) 10%, transparent 100%), radial-gradient(ellipse 50px 40px at 0 15%, rgba(0,0,0,.6), transparent); }
+  section.group[aria-labelledby="h-ocean"] > .frost-edge .patch {
+    -webkit-mask-image: radial-gradient(ellipse 135px 100px at 100% 60%, #000 20%, transparent 100%), radial-gradient(ellipse 80px 55px at calc(100% - 70px) 100%, rgba(0,0,0,.8) 10%, transparent 100%), radial-gradient(ellipse 55px 45px at 100% 10%, rgba(0,0,0,.55), transparent);
+            mask-image: radial-gradient(ellipse 135px 100px at 100% 60%, #000 20%, transparent 100%), radial-gradient(ellipse 80px 55px at calc(100% - 70px) 100%, rgba(0,0,0,.8) 10%, transparent 100%), radial-gradient(ellipse 55px 45px at 100% 10%, rgba(0,0,0,.55), transparent); }
+  section.group[aria-labelledby="h-personal"] > .frost-edge .patch { display: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
@@ -960,7 +970,7 @@
 <script>
   /* winter: one frost overlay inside every pane: the name card, each title pane and each button */
   (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="fern"></i><i class="crust"></i>'; el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="patch"></i><i class="fern"></i><i class="crust"></i>'; el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row').forEach(add);
