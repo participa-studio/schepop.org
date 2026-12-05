@@ -457,7 +457,7 @@
      and scrolling with it; cut by the bars, each pane shows only its own piece */
   .glare { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; mix-blend-mode: screen;
     background:
-      radial-gradient(ellipse 70% 38% at 92% 0%, rgba(255, 236, 190, 0.45), rgba(255, 236, 190, 0.14) 45%, transparent 75%),
+      radial-gradient(ellipse 110% 40% at 65% 0%, rgba(255, 236, 190, 0.16), rgba(255, 236, 190, 0.06) 50%, transparent 80%),
       linear-gradient(122deg, transparent 0 18%, rgba(255, 250, 236, 0.05) 23%, rgba(255, 250, 236, 0.26) 29%, rgba(255, 250, 236, 0.07) 36%, transparent 40%,
                               transparent 43%, rgba(255, 250, 236, 0.22) 44.5%, rgba(255, 250, 236, 0.04) 46.5%, transparent 48%,
                               transparent 66%, rgba(255, 250, 236, 0.12) 72%, transparent 79%);
@@ -465,7 +465,8 @@
     /* the glare fades out softly at the bottom of its reach, so it never ends in a line */
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); -webkit-mask-repeat: no-repeat; -webkit-mask-size: var(--gw, 100%) var(--gh, 100%); -webkit-mask-position: var(--gx, 0) var(--gy, 0);
             mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-repeat: no-repeat; mask-size: var(--gw, 100%) var(--gh, 100%); mask-position: var(--gx, 0) var(--gy, 0); }
-  header.band > .glare { opacity: 0.4; }   /* softer behind the name, so the gold reads */
+  header.band > .glare { opacity: 0.4; }
+  .window > .fan > .glare { opacity: 0.5; }   /* the fanlight evenly lit on both sides */   /* softer behind the name, so the gold reads */
   section.group > .glare { opacity: 0.6; }   /* and behind the titles */
   section.group > .glare { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .glare, .basin-glass > .glare { z-index: 0; }
