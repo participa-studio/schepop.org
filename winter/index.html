@@ -513,10 +513,10 @@
 </style>
 <style>
   /* winter trial: hovering the boss lets the other seasons slide out below it, one steel circle each, in a vertical line */
-  .season-menu { position: absolute; left: 50%; top: 40px; width: 28px; margin-left: -14px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .season-menu { position: absolute; left: 50%; top: 37px; width: 28px; margin-left: -14px; display: flex; flex-direction: column; gap: 1px; pointer-events: none; }
   .season-menu::before { content: ""; position: absolute; pointer-events: inherit; left: -10px; right: -10px; top: -16px; height: 18px; }   /* a bridge, so the pointer can travel from the boss to the list */
   nav.seasons .season-menu a { position: relative; left: auto; top: auto; margin: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--rust-black); color: var(--c);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.45); opacity: 0; transform: translateY(calc(-34px * (var(--i) + 1))) scale(0.6);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45); opacity: 0; transform: translateY(calc(-29px * (var(--i) + 1))) scale(0.6);
     transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s, color 0.2s; transition-delay: calc(var(--i) * 0.04s); }
   nav.seasons .season-menu a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   nav.seasons .season-menu a:hover, nav.seasons .season-menu a:focus-visible { color: #EFF2F4; }
