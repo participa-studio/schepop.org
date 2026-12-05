@@ -468,10 +468,10 @@
   /* the badge sits in the bar under the name card: a steel boss the rod swells into, in long soft curves, with the icon in the season's accent */
   .window > nav.seasons { position: absolute; left: var(--badge-x, 50%); top: var(--badge-y, 0px); z-index: 5; width: 88px; height: 52px; margin: -26px 0 0 -44px; }
   nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 52px; fill: var(--rust-black); }
-  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
-    background: none; color: #EFE6CC; transition: color 0.25s; }   /* the icon in the season's dusty white, as the button text */
-  nav.seasons a:hover, nav.seasons a:focus-visible { color: var(--gold, #B39A62); }   /* the accent on hover */
-  nav.seasons a svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: none; color: var(--gold, #B39A62); transition: color 0.25s; }   /* the icon in the season's accent */
+  nav.seasons a:hover, nav.seasons a:focus-visible { color: #EFE6CC; }   /* the dusty white of the button text on hover */
+  nav.seasons a svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 </head>
