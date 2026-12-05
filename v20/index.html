@@ -104,11 +104,10 @@
   <p class="credit-m">Photograph: <a id="credit2" href="https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU" rel="noopener" target="_blank">Imani Bahati / Unsplash</a></p>
 </div>
 <script>
-  /* one of three black and white photographs, chosen on each visit */
+  /* one of the black and white photographs, chosen on each visit */
   (function () {
     var p = [['bw-shadow', 'Milad Fakurian', 'https://unsplash.com/photos/plant-shadow-on-white-wall-Tc_4PdN-Fq0'],
-             ['bw-tree', 'Fabrice Villard', 'https://unsplash.com/photos/photography-of-tree-Jrl_UQcZqOc'],
-             ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU']][Math.floor(Math.random() * 3)];
+             ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU']][Math.floor(Math.random() * 2)];
     var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-tree') ph.style.objectPosition = '100% 50%';   /* half a tree, cut at the trunk, against the right edge */
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
