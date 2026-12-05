@@ -224,10 +224,11 @@
   footer .fern { margin: 0 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
   /* the footer text in the same dusty white, kept as soft as the description lines */
   footer { color: rgba(228, 223, 211, 0.78) !important; }
-  /* v14: v12 with the wireframe lines twice as thick */
-  .gh-lines { stroke-width: 2px !important; }
-  /* the portrait's white outline and gold ring as thick as the frame lines */
-  header.band img.portrait { border-width: 2px !important; background: radial-gradient(circle closest-side, transparent 68px, #B39A62 68px, #B39A62 70px, #18211F 70px) !important; }
+  /* v14: v12 with the inner wireframe thicker: the rays and the card's arch at 3px; the outer line and the gold line stay at 1px */
+  .gh-lines line, .gh-lines path:not(.outer):not(.gold) { stroke-width: 3px !important; }
+  .gh-lines .outer, .gh-lines .gold { stroke-width: 1px !important; }
+  /* the portrait's translucent white outline at 3px, as the rays; its gold ring stays at 1px */
+  header.band img.portrait { border-width: 3px !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
