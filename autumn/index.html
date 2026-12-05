@@ -69,7 +69,7 @@
     --glass-tint: rgba(214, 222, 216, 0.60);    /* lighter, milky grey-green film, the same glass in every pane */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
-    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
+    --glass-tex: url(images/rain-autumn.png) 0 0 / 400px auto repeat;   /* autumn rain on the glass, taken from a photograph of raindrops on a window by Sixteen Miles Out (unsplash.com/photos/AOBz1kcFbvA); each pane has its own offset and scale */
     --flute-width: 8px;                        /* fluted glass behind the name, as on v4: width of each vertical rib */
     --flute-light: 0.05;
     --flute-shade: 0.08;
@@ -83,7 +83,7 @@
     --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
     --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --ref-iron-green: #5E6E63;                      /* saved reference: the dark grey-green tried on v7 on 4 Dec 2026 */
-    --rust-black: #121212;   /* the same near-black steel as v3 (was #1C2420) */
+    --rust-black: #17120E;   /* autumn: the near-black steel a touch warmer, towards old bronze */
     --letter: #BCC8BD;                              /* lettering stays the pale grey-green, so it reads against the glass */                          /* almost black, with a trace of green: old painted iron (name kept for the existing rules) */
     --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
     --window-frame: 8px;                            /* the outer frame of the floating window */
@@ -367,7 +367,7 @@
   /* a very dark green vignette over the photo, under everything else: clear in the middle, deepening towards the edges.
      Multiply, so it deepens the photo's own colours rather than covering them in black */
   .sea::after { content: ""; position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply;
-    background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(140,165,145,0.40) 0%, rgba(105,135,110,0.55) 35%, rgba(40,70,48,0.85) 75%, rgba(14,36,22,0.95) 100%); }   /* reaches into the centre too, for more contrast behind the titles */
+    background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(190,160,125,0.40) 0%, rgba(160,120,80,0.55) 35%, rgba(80,48,24,0.85) 75%, rgba(36,20,10,0.95) 100%); }   /* reaches into the centre too, for more contrast behind the titles */
   header.band .role { color: #EFE6CC; }   /* the tagline in the same cream as the button text */
   header.band img.portrait { padding: 2px; background: #BB7742; }   /* a thin gold ring inside the steel ring, as on v3 */
   footer .ornament, footer, footer a { color: #EFE6CC !important; }   /* the Z, the footer line and the photo credit in the cream of the button text */
@@ -750,7 +750,7 @@
       panes.forEach(function (el) { if (!el) return;
         el.style.setProperty('--tx', Math.round(rnd() * 420) + 'px');
         el.style.setProperty('--ty', Math.round(rnd() * 640) + 'px');
-        el.style.setProperty('--ts', Math.round(180 + rnd() * 70) + 'px');
+        el.style.setProperty('--ts', Math.round(340 + rnd() * 140) + 'px');   /* autumn: raindrops at their natural size */
         /* a few panes are slightly different sheets: a little greener, greyer, warmer, lighter or darker */
         var tints = [[150, 175, 150], [120, 130, 128], [190, 180, 150], [235, 240, 235], [40, 52, 46], [140, 165, 170]];
         var t = tints[Math.floor(rnd() * tints.length)], al = (0.05 + rnd() * 0.09).toFixed(3);
