@@ -449,11 +449,11 @@
   /* the badge hangs from the bottom of the portrait like a pendant: its steel ring, as thick as the portrait's own ring, grows out of that ring in soft fillets */
   .window > nav.seasons { position: absolute; left: var(--badge-x, 50%); top: var(--badge-y, 0px); z-index: 5; width: 88px; height: 52px; margin: -26px 0 0 -44px; }
   nav.seasons svg.eye { position: absolute; inset: 0; width: 88px; height: 52px; fill: var(--rust-black); }
-  footer nav.seasons a { color: var(--rust-black) !important; }   /* the icon stays steel inside the footer */
-  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-    background: var(--gold, #B39A62); color: var(--rust-black); transition: filter 0.25s; }
-  nav.seasons a:hover, nav.seasons a:focus-visible { filter: brightness(1.15); }
-  nav.seasons a svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+  footer nav.seasons a { color: var(--gold) !important; }   /* the icon stays steel inside the footer */
+  nav.seasons a { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+    background: none; color: var(--gold, #B39A62); transition: filter 0.25s; }   /* a solid steel pendant, the icon cut in the season's accent */
+  nav.seasons a:hover, nav.seasons a:focus-visible { filter: brightness(1.35); }
+  nav.seasons a svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   html.loading nav.seasons { visibility: hidden; }
 </style>
 </head>
@@ -482,7 +482,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-19.53 -6.62A9 9 0 0 1 -12.94 1.22A13 13 0 0 0 12.94 1.22A9 9 0 0 1 19.53 -6.62A74 74 0 0 1 -19.53 -6.62Z"/><path d="M-10.36 -10.79A7 7 0 0 0 -6.04 -11.51A13 13 0 0 1 6.04 -11.51A7 7 0 0 0 10.36 -10.79A68 68 0 0 1 -10.36 -10.79Z"/><circle r="13"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-16.79 -3.93A8 8 0 0 1 -10.77 2.24A11 11 0 0 0 10.77 2.24A8 8 0 0 1 16.79 -3.93A74 74 0 0 1 -16.79 -3.93Z"/><path d="M-9.53 -8.67A6 6 0 0 0 -5.62 -9.45A11 11 0 0 1 5.62 -9.45A6 6 0 0 0 9.53 -8.67A68 68 0 0 1 -9.53 -8.67Z"/><circle r="11"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -978,7 +978,7 @@
   (function () {
     function place() { var w = document.querySelector('.window'), im = document.querySelector('header.band img.portrait'), n = document.querySelector('.window > nav.seasons'); if (!w || !im || !n) return;
       var wr = w.getBoundingClientRect(), r = im.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
-      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 4) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
+      n.style.setProperty('--badge-x', ((r.left + r.width / 2 - wr.left) / k) + 'px'); n.style.setProperty('--badge-y', ((r.bottom - wr.top) / k + 2) + 'px'); }   /* hangs below the ring: less than half of it overlaps */
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
