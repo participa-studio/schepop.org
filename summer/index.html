@@ -347,7 +347,7 @@
   /* v7: darker glass, and all the text and icons in aged gold */
   :root { --glass-tint: rgba(38, 34, 26, 0.36); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
   /* summer: clear glass, no fog and no drops; a softer blur, and the steel a touch lighter and warmer */
-  :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 9px; --rust-black: #23211D; }   /* clear glass; the hand-blown texture is laid per pane below */
+  :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 9px; --rust-black: #23211D; }   /* clear summer glass, no texture */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -460,14 +460,12 @@
     background-repeat: no-repeat; background-size: var(--gw, 100%) var(--gh, 100%); background-position: var(--gx, 0) var(--gy, 0); }
   section.group > .glare { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .glare, .basin-glass > .glare { z-index: 0; }
-  /* old hand-blown glass: the ream lines and air bubbles gather towards the bottom of each pane, where the glass is thickest.
-     Each pane was blown on its own, so each has its own tilt and strength (set by the script) */
-  .blown { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: url(images/glass-blown.png) var(--bx, 0px) var(--by, 0px) / 420px auto repeat, url(images/glass-blown.png) calc(var(--bx, 0px) + 137px) calc(var(--by, 0px) + 61px) / 300px auto repeat;
-    -webkit-mask-image: linear-gradient(var(--ba, 180deg), rgba(0,0,0,var(--b0, .08)) 0%, rgba(0,0,0,var(--b1, .35)) 55%, #000 100%);
-            mask-image: linear-gradient(var(--ba, 180deg), rgba(0,0,0,var(--b0, .08)) 0%, rgba(0,0,0,var(--b1, .35)) 55%, #000 100%); }
-  section.group > .blown { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
-  .window > .fan > .blown, .basin-glass > .blown { z-index: 0; }
+  /* prism edge: the sun from the top right splits into a thin rainbow along the right and top edge of each pane,
+     where the bevel of the glass bends the light */
+  .prism { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; mix-blend-mode: screen; opacity: var(--po, 0.8);
+    background: linear-gradient(to left, rgba(255,60,60,0.42) 0, rgba(255,170,40,0.42) 1.5px, rgba(250,240,80,0.42) 3px, rgba(70,230,120,0.42) 4.5px, rgba(60,150,255,0.42) 6px, rgba(150,80,255,0.34) 7.5px, transparent 10px), linear-gradient(to bottom, rgba(255,60,60,0.26) 0, rgba(255,170,40,0.26) 1.5px, rgba(250,240,80,0.26) 3px, rgba(70,230,120,0.26) 4.5px, rgba(60,150,255,0.26) 6px, rgba(150,80,255,0.21) 7.5px, transparent 10px); }
+  section.group > .prism { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
+  .window > .fan > .prism, .basin-glass > .prism { z-index: 0; }
 </style>
 </head>
 <body>
@@ -978,9 +976,8 @@
   /* summer glare: one glare for the whole window, each pane showing its own piece */
   (function () {
     var win = document.querySelector('.window'); if (!win) return;
-    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; ['blown', 'glare'].forEach(function (c) { var d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true');
-      if (c === 'blown') { var r = Math.random; d.style.setProperty('--ba', (168 + r() * 24).toFixed(0) + 'deg'); d.style.setProperty('--b0', (0.03 + r() * 0.12).toFixed(2));
-        d.style.setProperty('--b1', (0.2 + r() * 0.3).toFixed(2)); d.style.setProperty('--bx', Math.round(r() * 420) + 'px'); d.style.setProperty('--by', Math.round(r() * 420) + 'px'); }
+    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; ['prism', 'glare'].forEach(function (c) { var d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true');
+      if (c === 'prism') d.style.setProperty('--po', (0.55 + Math.random() * 0.45).toFixed(2));
       el.insertBefore(d, el.firstChild); }); }
     add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
     document.querySelectorAll('section.group').forEach(add);
