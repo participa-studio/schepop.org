@@ -415,17 +415,25 @@
   /* on wide screens the whole page is drawn larger, as one piece */
   html { zoom: var(--grow, 1); }
   section.group h2 { white-space: nowrap; }   /* a title never breaks onto two lines; Be-Sides keeps its hyphen on one line */
-  /* winter: the frost only creeps in along the edges and into the corners of each pane; the middle of the glass stays clear */
-  .frost-edge { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: var(--frost-img) 0 0 / 210px auto repeat;
-    -webkit-mask-image: radial-gradient(circle at 0 0, #000 0, rgba(0,0,0,.55) 14px, transparent 46px), radial-gradient(circle at 100% 0, #000 0, rgba(0,0,0,.55) 14px, transparent 46px),
-      radial-gradient(circle at 0 100%, #000 0, rgba(0,0,0,.55) 14px, transparent 46px), radial-gradient(circle at 100% 100%, #000 0, rgba(0,0,0,.55) 14px, transparent 46px),
-      linear-gradient(to right, rgba(0,0,0,.5), transparent 12px, transparent calc(100% - 12px), rgba(0,0,0,.5)),
-      linear-gradient(to bottom, rgba(0,0,0,.5), transparent 12px, transparent calc(100% - 12px), rgba(0,0,0,.5));
-            mask-image: radial-gradient(circle at 0 0, #000 0, rgba(0,0,0,.55) 14px, transparent 46px), radial-gradient(circle at 100% 0, #000 0, rgba(0,0,0,.55) 14px, transparent 46px),
-      radial-gradient(circle at 0 100%, #000 0, rgba(0,0,0,.55) 14px, transparent 46px), radial-gradient(circle at 100% 100%, #000 0, rgba(0,0,0,.55) 14px, transparent 46px),
-      linear-gradient(to right, rgba(0,0,0,.5), transparent 12px, transparent calc(100% - 12px), rgba(0,0,0,.5)),
-      linear-gradient(to bottom, rgba(0,0,0,.5), transparent 12px, transparent calc(100% - 12px), rgba(0,0,0,.5)); }
+  /* winter frost, after real frost on a window: a dense crust packed into the corners and along the bottom edge, fern branches reaching in
+     from the edges, and only a few fine specks on the clear glass in the middle. Three layers per pane, each with its own reach */
+  .frost-edge { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+  .frost-edge > i { position: absolute; inset: 0; border-radius: inherit; }
+  .frost-edge .crust { background: url(images/frost-crust.png) 0 0 / 210px auto repeat;
+    -webkit-mask-image: radial-gradient(circle at 0 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px), radial-gradient(circle at 100% 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px),
+      radial-gradient(circle at 0 0, rgba(0,0,0,.8) 0, transparent 26px), radial-gradient(circle at 100% 0, rgba(0,0,0,.8) 0, transparent 26px),
+      linear-gradient(to top, rgba(0,0,0,.75), transparent 14px), linear-gradient(to right, rgba(0,0,0,.4), transparent 7px, transparent calc(100% - 7px), rgba(0,0,0,.4));
+            mask-image: radial-gradient(circle at 0 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px), radial-gradient(circle at 100% 100%, #000 0, rgba(0,0,0,.7) 16px, transparent 40px),
+      radial-gradient(circle at 0 0, rgba(0,0,0,.8) 0, transparent 26px), radial-gradient(circle at 100% 0, rgba(0,0,0,.8) 0, transparent 26px),
+      linear-gradient(to top, rgba(0,0,0,.75), transparent 14px), linear-gradient(to right, rgba(0,0,0,.4), transparent 7px, transparent calc(100% - 7px), rgba(0,0,0,.4)); }
+  .frost-edge .fern { background: var(--frost-img) 37px 23px / 210px auto repeat; opacity: .55;
+    -webkit-mask-image: radial-gradient(ellipse 90px 70px at 0 100%, #000, transparent), radial-gradient(ellipse 90px 70px at 100% 100%, #000, transparent),
+      radial-gradient(ellipse 60px 44px at 0 0, rgba(0,0,0,.7), transparent), radial-gradient(ellipse 60px 44px at 100% 0, rgba(0,0,0,.7), transparent),
+      linear-gradient(to top, rgba(0,0,0,.6), transparent 40px);
+            mask-image: radial-gradient(ellipse 90px 70px at 0 100%, #000, transparent), radial-gradient(ellipse 90px 70px at 100% 100%, #000, transparent),
+      radial-gradient(ellipse 60px 44px at 0 0, rgba(0,0,0,.7), transparent), radial-gradient(ellipse 60px 44px at 100% 0, rgba(0,0,0,.7), transparent),
+      linear-gradient(to top, rgba(0,0,0,.6), transparent 40px); }
+  .frost-edge .specks { background: url(images/frost-specks.png) 71px 13px / 260px auto repeat; opacity: .6; }
   section.group > .frost-edge { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -457,7 +465,7 @@
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
-<!-- winter frost on the glass, from photographs of real frost on windows (all Unsplash): Osman Rana LSUuu25azuM, Raisa Milova kpVCIo01xQw, Cecilie Bomstad hk3695TrMZA, sydney Rae akKqjTsmEwM, Simon Fairhurst qwFlzoUQsC4, Kumiko Shimizu IrIDuo7U5HU -->
+<!-- winter frost on the glass, from photographs of real frost on windows (all Unsplash); crust and specks from Cecilie Bomstad hk3695TrMZA: Osman Rana LSUuu25azuM, Raisa Milova kpVCIo01xQw, Cecilie Bomstad hk3695TrMZA, sydney Rae akKqjTsmEwM, Simon Fairhurst qwFlzoUQsC4, Kumiko Shimizu IrIDuo7U5HU -->
 <div id="photos" hidden><i data-name="snowbikes" data-t="0.48" data-bt="0.72" data-focus="center" data-group="winter" data-credit="Anani Oluwatobiloba" data-url="https://unsplash.com/photos/bicycles-covered-in-snow-on-a-winter-day-41Pbkj51xg8" data-top="#7a7d81" data-bottom="#8d8f93"></i><i data-name="haguesnow" data-t="0.38" data-bt="0.63" data-focus="center" data-group="winter" data-credit="Den Harrson" data-url="https://unsplash.com/photos/grayscale-photo-of-city-buildings-RLNzY55nUY0" data-top="#606060" data-bottom="#838383"></i><i data-name="snowyard" data-t="0.34" data-bt="0.59" data-focus="center" data-group="winter" data-credit="Carmen Feria" data-url="https://unsplash.com/photos/a-snowy-yard-with-trees-6bD84u3xAYE" data-top="#595959" data-bottom="#626568"></i><i data-name="winterlake" data-t="0.28" data-bt="0.53" data-focus="center" data-group="winter" data-credit="Peter Hall" data-url="https://unsplash.com/photos/grayscale-photo-of-lake-near-bare-trees-chrPecUaBqA" data-top="#949494" data-bottom="#252525"></i><i data-name="snowhouse" data-t="0.38" data-bt="0.63" data-focus="center" data-group="winter" data-credit="Carmen Feria" data-url="https://unsplash.com/photos/a-house-covered-in-snow-6EgMLQ1sLw4" data-top="#707477" data-bottom="#898e98"></i><i data-name="snowbike" data-t="0.31" data-bt="0.56" data-focus="center" data-group="winter" data-credit="Carmen Feria" data-url="https://unsplash.com/photos/a-bicycle-parked-in-the-snow-QA1WJtl1TiU" data-top="#444b45" data-bottom="#848890"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
@@ -952,7 +960,7 @@
 <script>
   /* winter: one frost overlay inside every pane: the name card, each title pane and each button */
   (function () {
-    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); el.insertBefore(d, el.firstChild); }
+    function add(el) { if (!el || el.querySelector(':scope > .frost-edge')) return; var d = document.createElement('div'); d.className = 'frost-edge'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i class="specks"></i><i class="fern"></i><i class="crust"></i>'; el.insertBefore(d, el.firstChild); }
     add(document.querySelector('header.band'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row').forEach(add);
