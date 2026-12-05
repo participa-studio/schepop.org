@@ -31,7 +31,7 @@
   .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
   .credit-m a { color: inherit; text-decoration: none; }
   @media (max-width: 819px) { .credit-m { display: block; } }
-  header { display: grid; grid-template-columns: 56px 1fr; gap: 0 14px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--rule); }
+  header { display: grid; grid-template-columns: 56px 1fr; gap: 0 14px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
   header img { width: 56px; height: 56px; object-fit: cover; filter: grayscale(1); display: block; }
   h1 { margin: 0; font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
   .role { margin: 6px 0 0; font-size: 12px; color: var(--grey); letter-spacing: 0.01em; }
@@ -39,15 +39,15 @@
   section { margin-top: 30px; }
   h2 { margin: 0 0 8px; display: flex; gap: 10px; font-weight: 700; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
   h2 span { color: var(--grey); font-weight: 500; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  li { border-bottom: 1px solid var(--rule); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--rule); }   /* a line only between links */
   a.row { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 11px 0; color: inherit; text-decoration: none; transition: background-color 0.15s, color 0.15s, padding 0.15s; }
   a.row b { font-weight: 500; font-size: 15px; }
   a.row i { font-style: normal; font-size: 12px; color: var(--grey); grid-column: 1; }
   a.row:hover, a.row:focus-visible { background: var(--ink); color: var(--paper); padding-left: 10px; padding-right: 10px; outline: none; }
   a.row:hover i, a.row:focus-visible i { color: #bdbdbd; }
 
-  footer { margin-top: 40px; padding-top: 12px; border-top: 2px solid var(--rule); font-size: 11px; letter-spacing: 0.04em; color: var(--grey); display: flex; justify-content: space-between; }
+  footer { margin-top: 40px; padding-top: 12px; font-size: 11px; letter-spacing: 0.04em; color: var(--grey); display: flex; justify-content: space-between; }
 
 </style>
 </head>
