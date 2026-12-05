@@ -369,9 +369,29 @@
   header.band h1 { position: relative; z-index: 1; }
   header.band .role { position: relative; z-index: 2; }   /* the tagline now runs in front of the signature's tails, and is set off to the right, tucked in under the bowls of the B */
   .basin .fern { line-height: 1.02 !important; }   /* the lines tucked close; the h of "house" rises between the g and the f above */
-  a.row .icon svg.lock { transform: scale(0.82); }   /* the private account marked by a small lock in place of the Instagram mark */
+  /* on wide screens the whole page is drawn larger, as one piece */
+  html { zoom: var(--grow, 1); }
 </style>
-<script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
+<script>document.documentElement.classList.add('js')</script>
+<script>
+  /* v18: on wide screens the whole page is drawn larger as one piece (up to 1.6 times), with the room available; on phones it stays as it is, so the titles never go below 90px.
+     The drawing scripts measure in page pixels, so while the page is enlarged, measurements are read back at their unenlarged size and everything lines up as on a phone */
+  (function () {
+    var f = 1, probe;
+    function factor() {
+      if (!probe) { probe = document.createElement('div'); probe.style.cssText = 'position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden;pointer-events:none'; }
+      if (!probe.parentNode && document.body) document.body.appendChild(probe);
+      f = probe.parentNode ? (origEl.call(probe).width / 100) || 1 : 1;
+    }
+    var origEl = Element.prototype.getBoundingClientRect, origRg = Range.prototype.getBoundingClientRect;
+    function scale(r) { return f === 1 ? r : new DOMRect(r.x / f, r.y / f, r.width / f, r.height / f); }
+    Element.prototype.getBoundingClientRect = function () { return scale(origEl.call(this)); };
+    Range.prototype.getBoundingClientRect = function () { return scale(origRg.call(this)); };
+    function grow() { var w = window.innerWidth, z = w > 700 ? Math.max(1, Math.min(1.6, w / 960)) : 1;
+      document.documentElement.style.setProperty('--grow', z.toFixed(3)); factor(); }
+    grow(); window.addEventListener('resize', grow); document.addEventListener('DOMContentLoaded', grow);
+  })();
+</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -383,6 +403,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.3c0-1.6 1-2.8 2.5-2.8s2.5 1.1 2.5 2.8V17"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-ig-lock" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><rect x="8.25" y="11" width="7.5" height="5.75" rx="1.3"/><path d="M9.9 11V9.4a2.1 2.1 0 0 1 4.2 0V11"/></symbol>
 </svg>
 
 
@@ -450,7 +471,7 @@
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Crafts · My Makerspace</span><span class="meta">Instagram · @be.spoke.crafts</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/schepop/">
-        <span class="icon"><svg class="lock"><use href="#i-lock"/></svg></span>
+        <span class="icon"><svg><use href="#i-ig-lock"/></svg></span>
         <span class="text"><span class="label">Be.Schepop · Private &amp; Personal</span><span class="meta">Instagram · @schepop</span></span></a></li>
     </ul>
   </section>
