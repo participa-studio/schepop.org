@@ -27,7 +27,8 @@
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
   @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
-  @media (max-width: 819px) { .bg img.leaf { object-position: 38% 50% !important; transform: scaleX(-1); } }   /* on phones the leaf slips half off the right edge, where the lines of text are shortest */
+  @media (max-width: 819px) { .bg img.leaf { object-position: 38% 50% !important; transform: scaleX(-1); } }
+  @media (max-width: 819px) { .bg img.lamp { object-position: 52% 50% !important; } }   /* the lamp is large: on phones only the edge of its ring shows at the right */   /* on phones the leaf slips half off the right edge, where the lines of text are shortest */
   @media (max-width: 819px) { .bg::after { background: rgba(255,255,255,0.4); } .bg figcaption { display: none; } }
   .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
   .credit-m a { color: inherit; text-decoration: none; }
@@ -111,8 +112,9 @@
              ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU'],
              ['bw-wall', 'Sergey Kotenev', 'https://unsplash.com/photos/a-shadow-of-a-tree-on-a-white-wall-9k2qiInwaVg'],
              ['bw-room', 'H&CO', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-white-room-lKPAq16vK5g'],
-             ['bw-planes', 'Gabriel Komorov', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-person-on-a-snowboard-p5N3PVOOF_0']][Math.floor(Math.random() * 5)];
-    var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-wall' || p[0] === 'bw-room') ph.style.objectPosition = '0% 50%'; if (p[0] === 'bw-leaf') { ph.style.objectPosition = '14% 50%'; ph.classList.add('leaf'); }   /* the whole leaf, set to the left, clear of the list */   /* the tree shadow kept to the left */
+             ['bw-planes', 'Gabriel Komorov', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-person-on-a-snowboard-p5N3PVOOF_0'],
+             ['bw-lamp', 'Alexander von Schulz', 'https://unsplash.com/photos/a-black-and-white-close-up-of-a-street-lamp-e70wa8EIJ7s']][Math.floor(Math.random() * 6)];
+    var ph = document.getElementById('photo'); ph.src = 'images/' + p[0] + '.jpg'; if (p[0] === 'bw-wall' || p[0] === 'bw-room') ph.style.objectPosition = '0% 50%'; if (p[0] === 'bw-leaf' || p[0] === 'bw-lamp') { ph.style.objectPosition = '14% 50%'; ph.classList.add('leaf'); } if (p[0] === 'bw-lamp') ph.classList.add('lamp');   /* the whole leaf, set to the left, clear of the list */   /* the tree shadow kept to the left */
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
 </script>
