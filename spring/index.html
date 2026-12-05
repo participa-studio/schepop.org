@@ -69,7 +69,7 @@
     --glass-tint: rgba(214, 222, 216, 0.60);    /* lighter, milky grey-green film, the same glass in every pane */
     /* the glass sits slightly below the frame: a soft shade along the top and sides, where the bars overhang it */
     --recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.42), inset 2px 0 3px -2px rgba(0, 0, 0, 0.30), inset -2px 0 3px -2px rgba(0, 0, 0, 0.30), inset 0 -1px 2px -1px rgba(0, 0, 0, 0.18);
-    --glass-tex: url(images/condensation.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
+    --glass-tex: url(images/condensation-spring.png) 0 0 / 210px auto repeat;   /* condensation runs, specks and an uneven film; each pane has its own offset and scale, so the water stops at the bars */
     --flute-width: 8px;                        /* fluted glass behind the name, as on v4: width of each vertical rib */
     --flute-light: 0.05;
     --flute-shade: 0.08;
@@ -83,7 +83,7 @@
     --frame-bar: 3px;                               /* glazing bars: between windows, and the four rays */
     --frame: var(--frame-main);                     /* used by the posts and the title panes */
     --ref-iron-green: #5E6E63;                      /* saved reference: the dark grey-green tried on v7 on 4 Dec 2026 */
-    --rust-black: #121212;   /* the same near-black steel as v3 (was #1C2420) */
+    --rust-black: #111511;   /* the same near-black steel as v3 (was #1C2420) */
     --letter: #BCC8BD;                              /* lettering stays the pale grey-green, so it reads against the glass */                          /* almost black, with a trace of green: old painted iron (name kept for the existing rules) */
     --patina: rgba(255, 255, 255, 0.10);            /* a faint light line along the steel edges */
     --window-frame: 8px;                            /* the outer frame of the floating window */
@@ -345,7 +345,7 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(26, 38, 28, 0.60); --gold: #9FB56A; }   /* darker grey-green film; last number = how dark */
+  :root { --glass-tint: rgba(26, 38, 28, 0.46); --gold: #9FB56A; }   /* darker grey-green film; last number = how dark */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
