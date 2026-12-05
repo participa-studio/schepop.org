@@ -56,7 +56,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Ballet&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Link pills: same glass as the name card, a blurred copy of the photo on screen. Adjust the outline here; the glass darkness per photo is set in the .band-bg rules */
@@ -220,6 +220,8 @@
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
+  /* the Z ornament above the footer: the capital Z of Fleur De Leah, read as a flourish, in the colour of the pill text */
+  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: var(--ink, #fff); text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
@@ -272,12 +274,12 @@
       <li><a class="row" href="https://www.instagram.com/be.come.ocean/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Become Ocean · If not now, when?</span><span class="meta">Instagram · 🐋 @be.come.ocean 🦑</span></span></a></li>
-      <li><a class="row" href="https://redseal.life/">
-        <span class="icon"><svg><use href="#i-boat"/></svg></span>
-        <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.instagram.com/redseal.life/">
         <span class="icon"><svg><use href="#i-ig"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🌊 Her snapshots 📸</span><span class="meta">Instagram · @redseal.life</span></span></a></li>
+      <li><a class="row" href="https://redseal.life/">
+        <span class="icon"><svg><use href="#i-boat"/></svg></span>
+        <span class="text"><span class="label">Red Seal · 🦊 Zeehond 36 ⛵️</span><span class="meta">My boat ⚓️ Logs &amp; Stories · redseal.life</span></span></a></li>
       <li><a class="row" href="https://www.youtube.com/@RedSealLife" data-note="switch to @redseal.life once the YouTube handle is renamed">
         <span class="icon"><svg><use href="#i-play"/></svg></span>
         <span class="text"><span class="label">Red Seal · 🎬 Her channel 📹</span><span class="meta">YouTube · @redseal.life</span></span></a></li>
@@ -305,6 +307,7 @@
   -->
 
   <footer>
+    <p class="ornament" aria-hidden="true">Z</p>
     <p>schepop.org · since 2003</p>
     <p id="credit">Photo: <a href="https://unsplash.com/photos/lush-green-foliage-and-trees-in-a-dense-forest-QVLXj-sgino">Jorge Morales</a> on Unsplash</p>
   </footer>
