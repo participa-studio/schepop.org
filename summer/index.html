@@ -345,7 +345,7 @@
     background-size: auto, var(--ts, 210px) auto, auto, auto;
   }
   /* v7: darker glass, and all the text and icons in aged gold */
-  :root { --glass-tint: rgba(34, 28, 20, 0.56); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
+  :root { --glass-tint: rgba(30, 25, 18, 0.66); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
   /* summer: clear glass, no fog and no drops; a softer blur, and the steel a touch lighter and warmer */
   :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 18px; --rust-black: #23211D; }   /* clear summer glass, no texture */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
@@ -779,7 +779,7 @@
         /* a few panes are slightly different sheets: a little greener, greyer, warmer, lighter or darker */
         var tints = [[150, 175, 150], [120, 130, 128], [190, 180, 150], [235, 240, 235], [40, 52, 46], [140, 165, 170]];
         var t = tints[Math.floor(rnd() * tints.length)], al = (0.05 + rnd() * 0.09).toFixed(3);
-        if (rnd() < 0.35) el.style.setProperty('--tw', 'rgba(' + t.join(',') + ',' + al + ')');   /* only about one pane in three */
+        /* summer: every pane the same sheet, no lighter or greener panes */
       });
     })();
     /* the line under the name is set to exactly the width of the name, as a justified block */
