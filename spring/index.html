@@ -425,6 +425,9 @@
     -webkit-mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.75) 35%, transparent 75%);
             mask-image: linear-gradient(to top, #000 0, rgba(0,0,0,.75) 35%, transparent 75%); }
   section.group > .fog-runs { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); }
+  /* after a misted window at golden hour: a low warm light falls in from the upper right and blooms in the mist, softening the greens */
+  .sea::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: screen;
+    background: radial-gradient(ellipse 90% 70% at 88% 8%, rgba(255, 214, 150, 0.30) 0%, rgba(240, 190, 160, 0.14) 40%, rgba(200, 160, 200, 0.06) 65%, transparent 85%); }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
