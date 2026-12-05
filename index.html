@@ -481,7 +481,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.25H-30.27A34 34 0 0 0 -8.83 -10.86A14 14 0 0 1 8.83 -10.86A34 34 0 0 0 30.27 -3.25H44V3.25H30.27A34 34 0 0 0 8.83 10.86A14 14 0 0 1 -8.83 10.86A34 34 0 0 0 -30.27 3.25H-44Z"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.0H-30.58A34 34 0 0 0 -8.92 -10.79A14 14 0 0 1 8.92 -10.79A34 34 0 0 0 30.58 -3.0H44V3.0H30.58A34 34 0 0 0 8.92 10.79A14 14 0 0 1 -8.92 10.79A34 34 0 0 0 -30.58 3.0H-44Z"/></svg><a href="/winter/" title="Tropical Rain · tap for Winter" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
@@ -977,7 +977,8 @@
   (function () {
     function place() { var w = document.querySelector('.window'), bd = document.querySelector('header.band'), n = document.querySelector('.window > nav.seasons'); if (!w || !bd || !n) return;
       var wr = w.getBoundingClientRect(), k = wr.width / (w.offsetWidth || wr.width) || 1;
-      n.style.setProperty('--badge-x', (w.offsetWidth / 2) + 'px'); n.style.setProperty('--badge-y', ((bd.getBoundingClientRect().bottom - wr.top) / k - 3.2) + 'px'); }
+      n.style.setProperty('--badge-x', (w.offsetWidth / 2) + 'px'); var bw = parseFloat(getComputedStyle(bd).borderBottomWidth) || 6;   /* the bar is the name card's bottom border: centre on it exactly */
+      n.style.setProperty('--badge-y', ((bd.getBoundingClientRect().bottom - wr.top) / k - bw / 2) + 'px'); }
     place(); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); setTimeout(place, 700); setTimeout(place, 1500);
   })();
 </script>
