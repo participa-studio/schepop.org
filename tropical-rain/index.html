@@ -481,6 +481,20 @@
     opacity: 0; transition: opacity 0.2s; }
   nav.seasons > a:hover ~ .season-label, nav.seasons > a:focus-visible ~ .season-label, nav.seasons.open .season-label { opacity: 1; }
 </style>
+<style>
+  /* phones: the page is not scaled up there, so the boss, the menu circles, the icons and the label are drawn larger */
+  nav.seasons .eye-m { display: none; }
+  @media (max-width: 700px) {
+    nav.seasons .eye-d { display: none; } nav.seasons .eye-m { display: inline; }
+    nav.seasons > a { width: 23px !important; height: 23px !important; margin: -11.5px 0 0 -11.5px !important; }
+    nav.seasons a svg { width: 23px !important; height: 23px !important; stroke-width: 1.8 !important; }
+    .season-menu { height: 35px !important; margin-top: -17.5px !important; }
+    .season-menu.above { right: calc(50% + 19.5px) !important; } .season-menu.below { left: calc(50% + 19.5px) !important; }
+    nav.seasons .season-menu a { width: 35px !important; height: 35px !important; transform: translateX(calc(var(--dir) * -37px * (var(--i) + 1))) scale(0.6); }
+    nav.seasons.open .season-menu a { transform: none; }
+    nav.seasons .season-label { font-size: 10.5px !important; bottom: calc(50% + 24px) !important; }
+  }
+</style>
 </head>
 <body>
 <div class="sea" aria-hidden="true"><div class="layer on"></div><div class="layer"></div></div>
@@ -507,7 +521,7 @@
 
 
 <div class="window">
-<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path d="M-44 -3.0H-30.58A34 34 0 0 0 -8.92 -10.79A14 14 0 0 1 8.92 -10.79A34 34 0 0 0 30.58 -3.0H44V3.0H30.58A34 34 0 0 0 8.92 10.79A14 14 0 0 1 -8.92 10.79A34 34 0 0 0 -30.58 3.0H-44Z"/></svg><a href="/winter/" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a><div class="season-menu above"><a href="/autumn/" aria-label="Autumn" style="--c:#BB7742;--i:0"><svg aria-hidden="true"><use href="#g-autumn"/></svg></a><a href="/summer/" aria-label="Summer" style="--c:#D38D4C;--i:1"><svg aria-hidden="true"><use href="#g-summer"/></svg></a><a href="/spring/" aria-label="Spring" style="--c:#7C8C55;--i:2"><svg aria-hidden="true"><use href="#g-spring"/></svg></a><a href="/winter/" aria-label="Winter" style="--c:#9FB3C8;--i:3"><svg aria-hidden="true"><use href="#g-winter"/></svg></a></div><span class="season-label" aria-hidden="true" data-cur="Rainy day">Rainy day</span></nav>
+<nav class="seasons"><svg class="eye" viewBox="-44 -26 88 52" aria-hidden="true"><path class="eye-d" d="M-44 -3.0H-30.58A34 34 0 0 0 -8.92 -10.79A14 14 0 0 1 8.92 -10.79A34 34 0 0 0 30.58 -3.0H44V3.0H30.58A34 34 0 0 0 8.92 10.79A14 14 0 0 1 -8.92 10.79A34 34 0 0 0 -30.58 3.0H-44Z"/><path class="eye-m" d="M-44 -3.0H-35.82A34 34 0 0 0 -12.17 -12.57A17.5 17.5 0 0 1 12.17 -12.57A34 34 0 0 0 35.82 -3.0H44V3.0H35.82A34 34 0 0 0 12.17 12.57A17.5 17.5 0 0 1 -12.17 12.57A34 34 0 0 0 -35.82 3.0H-44Z"/></svg><a href="/winter/" aria-label="Next season: Winter"><svg aria-hidden="true"><use href="#g-rain"/></svg></a><div class="season-menu above"><a href="/autumn/" aria-label="Autumn" style="--c:#BB7742;--i:0"><svg aria-hidden="true"><use href="#g-autumn"/></svg></a><a href="/summer/" aria-label="Summer" style="--c:#D38D4C;--i:1"><svg aria-hidden="true"><use href="#g-summer"/></svg></a><a href="/spring/" aria-label="Spring" style="--c:#7C8C55;--i:2"><svg aria-hidden="true"><use href="#g-spring"/></svg></a><a href="/winter/" aria-label="Winter" style="--c:#9FB3C8;--i:3"><svg aria-hidden="true"><use href="#g-winter"/></svg></a></div><span class="season-label" aria-hidden="true" data-cur="Rainy day">Rainy day</span></nav>
 <div class="arch" aria-hidden="true"></div>
 <div class="fan" aria-hidden="true"></div>
 <svg class="rays" aria-hidden="true"></svg>
