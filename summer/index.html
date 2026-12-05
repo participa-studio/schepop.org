@@ -347,7 +347,7 @@
   /* v7: darker glass, and all the text and icons in aged gold */
   :root { --glass-tint: rgba(38, 34, 26, 0.36); --gold: #CA9B55; }   /* summer: clean, bright glass; last number = how dark */
   /* summer: clear glass, no fog and no drops; a softer blur, and the steel a touch lighter and warmer */
-  :root { --glass-tex: url(images/glass-blown.png) 0 0 / 420px auto repeat; --glass-blur: 9px; --rust-black: #23211D; }   /* old hand-blown glass: faint wavy ream lines and the odd air bubble, still clear */
+  :root { --glass-tex: none 0 0 / 420px auto repeat; --glass-blur: 9px; --rust-black: #23211D; }   /* clear glass; the hand-blown texture is laid per pane below */
   a.row, a.row .label, a.row .meta, a.row .icon, .band h1, .band .role, section.group h2:not(.shade),
   footer, footer a, footer .fern, footer .ornament, .note { color: var(--gold); }
   a.row .meta { opacity: 1; font-weight: 400; }
@@ -460,6 +460,14 @@
     background-repeat: no-repeat; background-size: var(--gw, 100%) var(--gh, 100%); background-position: var(--gx, 0) var(--gy, 0); }
   section.group > .glare { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
   .window > .fan > .glare, .basin-glass > .glare { z-index: 0; }
+  /* old hand-blown glass: the ream lines and air bubbles gather towards the bottom of each pane, where the glass is thickest.
+     Each pane was blown on its own, so each has its own tilt and strength (set by the script) */
+  .blown { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: url(images/glass-blown.png) var(--bx, 0px) var(--by, 0px) / 420px auto repeat, url(images/glass-blown.png) calc(var(--bx, 0px) + 137px) calc(var(--by, 0px) + 61px) / 300px auto repeat;
+    -webkit-mask-image: linear-gradient(var(--ba, 180deg), rgba(0,0,0,var(--b0, .08)) 0%, rgba(0,0,0,var(--b1, .35)) 55%, #000 100%);
+            mask-image: linear-gradient(var(--ba, 180deg), rgba(0,0,0,var(--b0, .08)) 0%, rgba(0,0,0,var(--b1, .35)) 55%, #000 100%); }
+  section.group > .blown { z-index: 0; inset: auto; left: var(--frame); right: var(--frame); top: var(--pane-top, 0px); height: var(--pane-h, 0px); border-radius: 0; }
+  .window > .fan > .blown, .basin-glass > .blown { z-index: 0; }
 </style>
 </head>
 <body>
@@ -970,7 +978,10 @@
   /* summer glare: one glare for the whole window, each pane showing its own piece */
   (function () {
     var win = document.querySelector('.window'); if (!win) return;
-    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; ['glare'].forEach(function (c) { var d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); el.insertBefore(d, el.firstChild); }); }
+    function add(el) { if (!el || el.querySelector(':scope > .glare')) return; ['blown', 'glare'].forEach(function (c) { var d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true');
+      if (c === 'blown') { var r = Math.random; d.style.setProperty('--ba', (168 + r() * 24).toFixed(0) + 'deg'); d.style.setProperty('--b0', (0.03 + r() * 0.12).toFixed(2));
+        d.style.setProperty('--b1', (0.2 + r() * 0.3).toFixed(2)); d.style.setProperty('--bx', Math.round(r() * 420) + 'px'); d.style.setProperty('--by', Math.round(r() * 420) + 'px'); }
+      el.insertBefore(d, el.firstChild); }); }
     add(document.querySelector('header.band')); add(document.querySelector('.window > .fan')); add(document.querySelector('.basin-glass'));
     document.querySelectorAll('section.group').forEach(add);
     document.querySelectorAll('a.row:not(.cracked):not(.chipped):not(.shattered)').forEach(add);
