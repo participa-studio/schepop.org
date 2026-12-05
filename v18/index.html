@@ -678,7 +678,7 @@
       var n = document.querySelector('.window'), f = document.querySelector('footer .fern'); if (!n || !f) return;
       function w(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
       var pane = document.querySelector('section.group[aria-labelledby="h-personal"] li:last-child a.row');
-      f.style.fontSize = '12px'; var pcs = pane ? getComputedStyle(pane) : null, target = pane ? pane.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) : n.getBoundingClientRect().width - 36;   /* v18: as wide as the content of the buttons, from the icon to the end of the text area */   /* within the width of the glass in the window above, with a little air */
+      f.style.fontSize = '12px'; var arcR = (function () { var q = document.querySelector('section.group[aria-labelledby="h-personal"] .arches path'); var m = q && /A([\d.]+)/.exec(q.getAttribute('d')); return m ? parseFloat(m[1]) : 78; })(), fmw = parseFloat(getComputedStyle(n).getPropertyValue('--frame-main')) || 10, target = (pane ? pane.offsetWidth : n.getBoundingClientRect().width) - 2 * (fmw + arcR * 0.62);   /* v18: centred between the two corner arcs of the panel */   /* within the width of the glass in the window above, with a little air */
       for (var i = 0; i < 4; i++) { var fs = parseFloat(getComputedStyle(f).fontSize), cw = w(f); if (!cw) break; f.style.fontSize = (fs * target / cw) + 'px'; }
     }
     matchFern(); window.addEventListener('resize', matchFern); if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchFern);
