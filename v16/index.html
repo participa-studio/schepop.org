@@ -179,8 +179,8 @@
   /* hover, the same on every version: the pane stays still and its glass brightens a little */
   a.row:hover, a.row:focus-visible { transform: none !important; }
   a.row:hover::after, a.row:focus-visible::after { background: rgba(255, 255, 255, 0.16) !important; }   /* dark glass: it brightens, clearly enough to show over the varied panes */
-  header.band h1 { color: #B39A62; }   /* the name in the aged gold of v6 */
-  .icon { color: #B39A62; }   /* the icons in the same aged gold */
+  header.band h1 { color: #63958A; }   /* the name in the verdigris of v6 */
+  .icon { color: #63958A; }   /* the icons in the same verdigris */
   /* the greenhouse top of v6, drawn as a thin wireframe: a large arch from the top of the portrait, the name card's arched top,
      four rays between them, and glass in the fanlight. Every line is the same thin outline as the pills */
   header.band { border-radius: 50% 50% 30px 30px / 70px 70px 30px 30px; }
@@ -189,11 +189,11 @@
   .gh-lines { z-index: 2; }               /* the lines sit above the name card, so they stay sharp */
   .gh-fan { position: absolute; inset: 0; background: rgba(18, 26, 40, 0.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: var(--fan-clip, inset(100%)); }
   .gh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, 0.40); stroke-width: 1px; }
-  .gh-lines .gold { stroke: #B39A62; }   /* the inner line of the double frame */
+  .gh-lines .gold { stroke: #63958A; }   /* the inner line of the double frame */
   .gh-fan { bottom: auto; height: var(--fan-h, 0px); }
-  section.group h2:not(.shade) { color: #B39A62; }   /* the titles in the same aged gold as the name and icons */
+  section.group h2:not(.shade) { color: #63958A; }   /* the titles in the same verdigris as the name and icons */
   /* a thin gold ring inside the portrait, 4 px in from its outline, so it touches the gold line of the frame at the top */
-  header.band img.portrait { padding: 4px; background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, rgba(18, 26, 40, 0.45) 70px); }
+  header.band img.portrait { padding: 4px; background: radial-gradient(circle closest-side, transparent 69px, #63958A 69px, #63958A 70px, rgba(18, 26, 40, 0.45) 70px); }
   /* the portrait's outer ring in solid white, so the rays meet it cleanly; the other lines stay see-through */
   header.band img.portrait { border-color: #FFFFFF; }
   .gh-lines .outer { stroke: #FFFFFF; }   /* the outer line of the whole top frame in solid white */
@@ -201,29 +201,37 @@
   .sea::after { background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(110, 135, 115, 0.55) 0%, rgba(80, 110, 88, 0.70) 35%, rgba(28, 54, 36, 0.92) 75%, rgba(8, 26, 15, 0.98) 100%) !important; }
   /* every wire of the top panel in opaque white: the rays, the arches and the name card's outline (the gold lines stay gold) */
   .gh-lines { stroke: #FFFFFF; }
-  .gh-lines .gold { stroke: #B39A62; }
+  .gh-lines .gold { stroke: #63958A; }
   header.band { border-color: #FFFFFF; }
   /* the band between the portrait's white ring and its gold ring is opaque, so nothing shows through it */
-  header.band img.portrait { background: radial-gradient(circle closest-side, transparent 69px, #B39A62 69px, #B39A62 70px, #18211F 70px); }
+  header.band img.portrait { background: radial-gradient(circle closest-side, transparent 69px, #63958A 69px, #63958A 70px, #18211F 70px); }
   /* the card's outline is drawn by the wireframe: solid white outside, gold inside, and the arched top only between the gold lines */
   header.band { border-color: transparent !important; }
   /* the construction lines (rays and the card's arched top) back to the see-through white of the pills; they no longer cross other lines */
   .gh-lines { stroke: rgba(255, 255, 255, 0.40); }
   .gh-lines .outer { stroke: #FFFFFF; }
-  .gh-lines .gold { stroke: #B39A62; }
+  .gh-lines .gold { stroke: #63958A; }
   /* every white line in the see-through white of the pill outlines; no line crosses another, so nothing doubles up */
   .gh-lines .outer { stroke: rgba(255, 255, 255, 0.40) !important; }
   header.band img.portrait { border-color: rgba(255, 255, 255, 0.40) !important; }
   /* the Z ornament of the other versions, above the footer: the capital Z of Fleur De Leah, read as a flourish */
-  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
+  footer .ornament { margin: 0 0 22px; font-family: "Fleur De Leah", serif; font-size: 64px; line-height: 1; color: #63958A; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); user-select: none; }
   footer .ornament { color: #E4DFD3 !important; }   /* the Z in the dusty white of the pill text */
   /* the pill text in a dusty white, a little softer than pure white */
   section.group a.row { color: #E4DFD3 !important; }
   section.group a.row .meta { color: rgba(228, 223, 211, 0.78) !important; }
-  /* the fern line from v6, above the Z, in the aged gold of the titles */
-  footer .fern { margin: 0 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: #B39A62; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+  /* the fern line from v6, above the Z, in the verdigris of the titles */
+  footer .fern { margin: 0 0 8px; white-space: nowrap; line-height: 1.05; font-family: "Fleur De Leah", "Source Serif 4", Georgia, serif; color: #63958A; text-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
   /* the footer text in the same dusty white, kept as soft as the description lines */
   footer { color: rgba(228, 223, 211, 0.78) !important; }
+  /* v13: v12 with every white line in solid dusty white, all at 1px; the gold line and gold ring stay gold */
+  .gh-lines line, .gh-lines path:not(.gold) { stroke: #E4DFD3 !important; stroke-width: 1px !important; }
+  header.band img.portrait { border-color: #E4DFD3 !important; }
+  /* the pill outlines in the same solid dusty white, 1px */
+  a.row { border: 1px solid #E4DFD3 !important; }
+  /* the gold line and the gold portrait ring at 2px */
+  .gh-lines .gold { stroke-width: 2px !important; }
+  header.band img.portrait { background: radial-gradient(circle closest-side, transparent 68px, #63958A 68px, #63958A 70px, #18211F 70px) !important; }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
