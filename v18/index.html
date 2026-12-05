@@ -821,6 +821,10 @@
       var cy = m(pcy); plate.style.left = (W / 2 - pr.width / 2) + 'px'; plate.style.top = (cy - pr.height / 2) + 'px';
       plate.style.width = pr.width + 'px'; plate.style.height = pr.height + 'px';
       fern.style.top = Math.max(24, (Y + R * 0.95 - fern.offsetHeight) / 2) + 'px';
+      /* then centre the lines between the top of the panel and the top of the plate */
+      var br = bas.getBoundingClientRect(), T = 1e9, Bm = -1e9, sp = fern.querySelectorAll('span');
+      for (var q = 0; q < sp.length; q++) { var rr = sp[q].getBoundingClientRect(); T = Math.min(T, rr.top); Bm = Math.max(Bm, rr.bottom); }
+      if (sp.length) { var gapT = T - br.top, gapB = (br.top + cy - pr.height / 2) - Bm; fern.style.top = (parseFloat(fern.style.top) + (gapB - gapT) / 2) + 'px'; }
     }
     function flip() {
       var win = document.querySelector('.window'), svg = document.querySelector('.window > svg.flip-arcs'),
