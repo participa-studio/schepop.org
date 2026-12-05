@@ -227,6 +227,12 @@
   header.band h1, section.group h2, .icon { color: var(--verdigris) !important; }
   /* the white text toned down to a warm, dusty white */
   :root { --ink: #E4DFD3 !important; --soft: rgba(228, 223, 211, 0.78) !important; }
+  /* a soft dark cloud behind each section title, so the green lettering holds its contrast over the brighter photos.
+     It belongs to the section, under both the title and the pills, so the pills sit on top of it */
+  section.group { position: relative; }
+  section.group::before { content: ""; position: absolute; left: 50%; top: calc(min(100vw, 28rem) * 0.214 * 0.5); width: 96%; height: calc(min(100vw, 28rem) * 0.214 * 1.1);
+    transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse closest-side, rgba(8, 20, 14, 0.62) 0%, rgba(8, 20, 14, 0.42) 45%, rgba(8, 20, 14, 0) 100%); filter: blur(6px); }
 </style>
 <script>document.documentElement.classList.add('js')</script>   <!-- marks scripting early, so photos that are not on screen are never fetched -->
 </head>
