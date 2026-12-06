@@ -176,7 +176,8 @@
       if (!o.naturalWidth) return;
       var W = window.innerWidth, H = window.innerHeight, r = o.naturalWidth / o.naturalHeight, h, l;
       if (phone.matches) {   /* phones: half the object, cut by the right edge */
-        h = Math.min(H * 0.55, W * 0.64 / r); l = W - h * r / 2;
+        var show = { stem: 0.8 }[p[0]] || 0.5;   /* the share of the object in view; the thin stem shows more */
+        h = Math.min(H * 0.55, W * 0.64 / r); l = W - h * r * show;
       } else {   /* large screens: from a margin on the left to a gap before the list, 80% of the height, against the list side */
         var right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
         h = Math.min(H * 0.8, (right - left) / r); l = right - h * r;
