@@ -28,25 +28,28 @@
   .c-bar { background: var(--ink); }
   .c-ring { border-radius: 50%; border: solid var(--ink); }
 
+  /* desktop: the same grid as on phones, in units of the screen height, set into the left of the screen; the bars run off the edges */
   @media (min-width: 820px) {
-    .comp { left: 0; top: 0; width: 56vw; height: 100vh; }
-    .c-circle { width: 34vh; height: 34vh; left: 8vw; top: 14vh; }
-    .c-square { width: 30vh; height: 30vh; left: calc(8vw + 24vh); top: 40vh; }
-    .c-tri { left: 6vw; top: 60vh; border-left: 18vh solid transparent; border-right: 18vh solid transparent; border-bottom: 31vh solid var(--yellow); }
-    .c-bar { width: 3.2vh; height: 100vh; left: calc(8vw + 52vh); top: 0; }
-    .c-bar2 { width: 44vw; height: 3.2vh; left: 0; top: 74vh; background: var(--ink); }
-    .c-ring { width: 12vh; height: 12vh; border-width: 1.4vh; left: calc(8vw + 36vh); top: 82vh; }
+    .comp { --u: 8.4vh; --b: calc(var(--u) * 0.36); --x: 5vw; --y: 6vh; left: 0; top: 0; width: 60vw; height: 100vh; }
+    .c-bar { width: var(--b); height: 100vh; left: calc(var(--x) + var(--u) * 10); top: 0; }
+    .c-bar2 { width: calc(var(--x) + var(--u) * 10 + var(--b)); height: var(--b); left: 0; top: calc(var(--y) + var(--u) * 8); background: var(--ink); }
+    .c-square { width: calc(var(--u) * 4); height: calc(var(--u) * 4); left: calc(var(--x) + var(--u) * 6); top: calc(var(--y) + var(--u) * 4); }
+    .c-circle { width: calc(var(--u) * 6); height: calc(var(--u) * 6); left: calc(var(--x) + var(--u) * 3); top: calc(var(--y) + var(--u)); }
+    .c-tri { left: calc(var(--x) + var(--u)); top: calc(var(--y) + var(--u) * 4.54); border-left: calc(var(--u) * 2) solid transparent; border-right: calc(var(--u) * 2) solid transparent; border-bottom: calc(var(--u) * 3.46) solid var(--yellow); }
+    .c-ring { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-width: var(--b); box-sizing: border-box; left: calc(var(--x) + var(--u) * 7.2); top: calc(var(--y) + var(--u) * 8.7); }
     .page { position: relative; z-index: 1; margin: 0 7vw 0 auto; max-width: 470px; padding: 11vh 0 60px; }
   }
-  /* phones: the composition becomes a poster at the top of the page, full width, and the list follows at full width below it */
+  /* phones: a poster at the top, built on a 12-column grid of square units (u). Every shape meets a grid line or another shape:
+     the bars cross at column 10 and row 8; the red square nests in that corner; the blue circle is centred on the square's top-left corner;
+     the yellow triangle stands on the bar; the ring hangs under the bar, centred on the square; the surname rises from the bar */
   @media (max-width: 819px) {
-    .comp { position: relative; width: 100vw; height: 92vw; overflow: hidden; }
-    .c-circle { width: 50vw; height: 50vw; left: -10vw; top: 8vw; }
-    .c-square { width: 38vw; height: 38vw; left: 24vw; top: 30vw; }
-    .c-tri { left: 4vw; top: 56vw; border-left: 17vw solid transparent; border-right: 17vw solid transparent; border-bottom: 29vw solid var(--yellow); }
-    .c-bar { width: 3.4vw; height: 92vw; left: 80vw; top: 0; }
-    .c-bar2 { display: block; width: 88vw; height: 3.4vw; left: 0; top: 72vw; background: var(--ink); }
-    .c-ring { width: 15vw; height: 15vw; border-width: 2.4vw; left: 44vw; top: 77vw; }
+    .comp { --u: calc(100vw / 12); --b: calc(var(--u) * 0.36); position: relative; width: 100vw; height: calc(var(--u) * 10.6); overflow: hidden; }
+    .c-bar { width: var(--b); height: 100%; left: calc(var(--u) * 10); top: 0; }
+    .c-bar2 { display: block; width: calc(var(--u) * 10 + var(--b)); height: var(--b); left: 0; top: calc(var(--u) * 8); background: var(--ink); }
+    .c-square { width: calc(var(--u) * 4); height: calc(var(--u) * 4); left: calc(var(--u) * 6); top: calc(var(--u) * 4); }
+    .c-circle { width: calc(var(--u) * 6); height: calc(var(--u) * 6); left: calc(var(--u) * 3); top: var(--u); }
+    .c-tri { left: var(--u); top: calc(var(--u) * 4.54); border-left: calc(var(--u) * 2) solid transparent; border-right: calc(var(--u) * 2) solid transparent; border-bottom: calc(var(--u) * 3.46) solid var(--yellow); }
+    .c-ring { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-width: var(--b); left: calc(var(--u) * 7.2); top: calc(var(--u) * 8.7); box-sizing: border-box; }
     .page { position: relative; z-index: 1; padding: 22px 20px 48px; }
   }
   header { padding-bottom: 20px; border-bottom: 8px solid var(--ink); }
@@ -76,12 +79,12 @@
   .c-word { font: 800 13vh/0.8 Jost, Futura, sans-serif; letter-spacing: -0.03em; color: var(--ink); transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; }
   .c-year { font: 700 7vh/1 Jost, Futura, sans-serif; color: var(--paper); letter-spacing: 0.02em; }
   @media (min-width: 820px) {
-    .c-word { left: calc(8vw + 57vh); top: 70vh; }   /* the word ends level with the bottom of the red square */   /* just right of the bar, reading upwards */
-    .c-year { left: calc(8vw + 26vh); top: calc(40vh + 21vh); }
+    .c-word { font-size: calc(var(--u) * 1.55); left: calc(var(--x) + var(--u) * 10.36 + 4px); top: calc(var(--y) + var(--u) * 8); }
+    .c-year { font-size: calc(var(--u) * 0.95); left: calc(var(--x) + var(--u) * 6.3); top: calc(var(--y) + var(--u) * 6.75); }
   }
   @media (max-width: 819px) {
-    .c-word { font-size: 15vw; left: 85.5vw; top: 68vw; }   /* rising from the level of the red square's foot */
-    .c-year { font-size: 9vw; left: 26vw; top: 56vw; }
+    .c-word { font-size: calc(100vw / 12 * 1.55); left: calc(100vw / 12 * 10.36 + 2px); top: calc(100vw / 12 * 8); }   /* rising from the level of the red square's foot */
+    .c-year { font-size: calc(100vw / 12 * 0.95); left: calc(100vw / 12 * 6.3); top: calc(100vw / 12 * 6.75); }
   }
 
   /* section numbers inside their shape */
@@ -140,10 +143,14 @@
   <footer><span>home-grown links page</span><span>schepop.org · since 2003</span></footer>
 </div>
 <script>
-  /* the turned surname only shows where it clears the list */
+  /* desktop: the grid unit is set so the whole composition (12 units wide, 10.6 high) fits beside the list, centred in the height */
   (function () {
-    var w = document.querySelector('.c-word'), pg = document.querySelector('.page');
-    function fit() { w.style.visibility = 'visible'; if (window.innerWidth > 819 && w.getBoundingClientRect().right > pg.getBoundingClientRect().left - 40) w.style.visibility = 'hidden'; }
+    var c = document.querySelector('.comp'), pg = document.querySelector('.page');
+    function fit() {
+      if (window.innerWidth < 820) { c.style.removeProperty('--u'); c.style.removeProperty('--x'); c.style.removeProperty('--y'); return; }
+      var x = Math.max(24, window.innerWidth * 0.04), room = pg.getBoundingClientRect().left - x - 48, H = window.innerHeight;
+      var u = Math.min(H * 0.086, room / 12); c.style.setProperty('--u', u + 'px'); c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', Math.max(0, (H - u * 10.6) / 2) + 'px');
+    }
     fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 </script>
