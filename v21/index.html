@@ -38,17 +38,17 @@
     .c-ring { width: 12vh; height: 12vh; border-width: 1.4vh; left: calc(8vw + 36vh); top: 82vh; }
     .page { position: relative; z-index: 1; margin: 0 7vw 0 auto; max-width: 470px; padding: 11vh 0 60px; }
   }
+  /* phones: the composition becomes a poster at the top of the page, full width, and the list follows at full width below it */
   @media (max-width: 819px) {
-    .comp { right: 0; top: 0; width: 100vw; height: 100vh; }
-    .c-circle { width: 120px; height: 120px; right: -56px; top: -44px; }
-    .c-square { width: 52px; height: 52px; right: -14px; top: 128px; }
-    .c-tri { right: -10px; bottom: 70px; border-left: 46px solid transparent; border-right: 46px solid transparent; border-bottom: 80px solid var(--yellow); }
-    .c-bar { width: 10px; height: 100vh; right: 26px; top: 0; }
-    .c-bar2 { display: none; }
-    .c-ring { width: 54px; height: 54px; border-width: 7px; right: 8px; bottom: 170px; }
-    .page { position: relative; z-index: 1; padding: 36px 20px 48px; margin-right: 70px; }
+    .comp { position: relative; width: 100vw; height: 92vw; overflow: hidden; }
+    .c-circle { width: 50vw; height: 50vw; left: -10vw; top: 8vw; }
+    .c-square { width: 38vw; height: 38vw; left: 24vw; top: 30vw; }
+    .c-tri { left: 4vw; top: 56vw; border-left: 17vw solid transparent; border-right: 17vw solid transparent; border-bottom: 29vw solid var(--yellow); }
+    .c-bar { width: 3.4vw; height: 92vw; left: 64vw; top: 0; }
+    .c-bar2 { display: block; width: 72vw; height: 3.4vw; left: 0; top: 72vw; background: var(--ink); }
+    .c-ring { width: 15vw; height: 15vw; border-width: 2.4vw; left: 44vw; top: 77vw; }
+    .page { position: relative; z-index: 1; padding: 22px 20px 48px; }
   }
-
   header { padding-bottom: 20px; border-bottom: 8px solid var(--ink); }
   .who { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; align-items: end; }
   .who img { width: 64px; height: 64px; object-fit: cover; filter: grayscale(1) contrast(1.1); border-radius: 50%; display: block; }
@@ -79,7 +79,10 @@
     .c-word { left: calc(8vw + 57vh); top: 70vh; }   /* the word ends level with the bottom of the red square */   /* just right of the bar, reading upwards */
     .c-year { left: calc(8vw + 26vh); top: calc(40vh + 21vh); }
   }
-  @media (max-width: 819px) { .c-word, .c-year { display: none; } }
+  @media (max-width: 819px) {
+    .c-word { font-size: 15vw; left: 70vw; top: 68vw; }   /* rising from the level of the red square's foot */
+    .c-year { font-size: 9vw; left: 26vw; top: 56vw; }
+  }
 
   /* section numbers inside their shape */
   h2 .n { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 26px; line-height: 1; color: var(--paper) !important; flex: none; }
@@ -140,7 +143,7 @@
   /* the turned surname only shows where it clears the list */
   (function () {
     var w = document.querySelector('.c-word'), pg = document.querySelector('.page');
-    function fit() { w.style.visibility = 'visible'; if (w.getBoundingClientRect().right > pg.getBoundingClientRect().left - 40) w.style.visibility = 'hidden'; }
+    function fit() { w.style.visibility = 'visible'; if (window.innerWidth > 819 && w.getBoundingClientRect().right > pg.getBoundingClientRect().left - 40) w.style.visibility = 'hidden'; }
     fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 </script>
