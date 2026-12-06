@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&display=swap" rel="stylesheet">
-<!-- v21: Bauhaus. One geometric grotesque in lower case, after Herbert Bayer's single alphabet; red, yellow and blue with black on paper;
+<!-- v21: Bauhaus. Kandinsky's pairing: yellow triangle, red square, blue circle. One geometric grotesque in lower case, after Herbert Bayer's single alphabet; red, yellow and blue with black on paper;
      circle, square and triangle; an asymmetric grid of heavy bars. No photographs, no icons: the shapes are the image -->
 <style>
   :root { --ink: #111; --paper: #f1ede2; --red: #d6402a; --blue: #1f4e9c; --yellow: #f2b829; --grey: #4a4a4a; }
@@ -22,8 +22,8 @@
   /* the composition: fixed behind the list. Desktop: on the left half. Phone: pushed off the top right edge */
   .comp { position: fixed; z-index: 0; pointer-events: none; }
   .comp i { position: absolute; display: block; }
-  .c-circle { border-radius: 50%; background: var(--red); }
-  .c-square { background: var(--blue); }
+  .c-circle { border-radius: 50%; background: var(--blue); }
+  .c-square { background: var(--red); }
   .c-tri { width: 0; height: 0; }
   .c-bar { background: var(--ink); }
   .c-ring { border-radius: 50%; border: solid var(--ink); }
@@ -72,10 +72,27 @@
   footer { margin-top: 40px; padding-top: 10px; border-top: 8px solid var(--ink); display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--grey); }
   @media (min-width: 1200px) { .page { zoom: 1.15; } }
   @media (min-width: 1600px) { .page { zoom: 1.28; } }
+  /* type as shape: the surname set large and turned up along the black bar; the year in the square */
+  .c-word { font: 800 13vh/0.8 Jost, Futura, sans-serif; letter-spacing: -0.03em; color: var(--ink); transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; }
+  .c-year { font: 700 7vh/1 Jost, Futura, sans-serif; color: var(--paper); letter-spacing: 0.02em; }
+  @media (min-width: 820px) {
+    .c-word { left: calc(8vw + 57vh); top: 97vh; }   /* just right of the bar, reading upwards */
+    .c-year { left: calc(8vw + 26vh); top: calc(40vh + 21vh); }
+  }
+  @media (max-width: 819px) { .c-word, .c-year { display: none; } }
+
+  /* section numbers inside their shape */
+  h2 .n { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 26px; line-height: 1; color: var(--paper) !important; flex: none; }
+  .s-red h2 .n { background: var(--red); }
+  .s-blue h2 .n { background: var(--blue); border-radius: 50%; }
+  .s-yellow h2 .n { width: 50px; height: 44px; padding-top: 14px; color: var(--ink) !important; background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  h2 { align-items: center; font-size: 18px; letter-spacing: 0.16em; }
+  .s-red a.row:hover b, .s-red a.row:focus-visible b { background: var(--red); }
+  .s-blue a.row:hover b, .s-blue a.row:focus-visible b { background: var(--blue); }
 </style>
 </head>
 <body>
-<div class="comp" aria-hidden="true"><i class="c-circle"></i><i class="c-square"></i><i class="c-tri"></i><i class="c-bar"></i><i class="c-bar2"></i><i class="c-ring"></i></div>
+<div class="comp" aria-hidden="true"><i class="c-circle"></i><i class="c-square"></i><i class="c-tri"></i><i class="c-bar"></i><i class="c-bar2"></i><i class="c-ring"></i><i class="c-word">schepop</i><i class="c-year">2003</i></div>
 <div class="page">
   <header>
     <div class="who">
@@ -119,5 +136,13 @@
 
   <footer><span>home-grown links page</span><span>schepop.org · since 2003</span></footer>
 </div>
+<script>
+  /* the turned surname only shows where it clears the list */
+  (function () {
+    var w = document.querySelector('.c-word'), pg = document.querySelector('.page');
+    function fit() { w.style.visibility = 'visible'; if (w.getBoundingClientRect().right > pg.getBoundingClientRect().left - 40) w.style.visibility = 'hidden'; }
+    fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
 </body>
 </html>
