@@ -56,6 +56,7 @@
 
   footer { margin-top: 40px; padding-top: 12px; font-size: 11px; letter-spacing: 0.04em; color: var(--grey); display: flex; justify-content: space-between; }
 
+  .obj { position: fixed; z-index: -1; display: block; pointer-events: none; }   /* a single object on the white page, large screens only */
 </style>
 </head>
 <body>
@@ -130,6 +131,9 @@
              ['bw-snowtree', 'Jan Huber', 'https://unsplash.com/photos/leafless-tree-on-white-snow-covered-ground-ljnEImGhvgY'],
              ['bw-piece', "Wim van 't Einde", 'https://unsplash.com/photos/black-and-white-abstract-painting-Xjy5REBNTMg'],
              ['bw-coral', 'Hector Falcon', 'https://unsplash.com/photos/white-bird-on-bare-tree-VGWK6JOIXWA']];
+    /* large screens: one of three single objects, each set in the same area beside the list */
+    var desk = window.matchMedia('(min-width: 820px)').matches;
+    if (desk) p = p.filter(function (q) { return ['bw-peg', 'bw-veins', 'bw-piece'].indexOf(q[0]) > -1; });
     p = p[Math.floor(Math.random() * p.length)];
     var tone = {"bw-leaf": "#eaeaea", "bw-lamp": null, "bw-cube": "#e5e5e5", "bw-stone": "#f0f0f0", "bw-peg": "#f1f1f1", "bw-egg": null, "bw-stem": "#f9f9f9", "bw-sapling": null, "bw-birds": null, "bw-branch": null, "bw-shadow": null, "bw-wall": "#f4f4f4", "bw-room": null, "bw-planes": null, "bw-panel": null, "bw-veins": "#ebebeb", "bw-snowtree": "#fefefe", "bw-piece": "#ffffff", "bw-coral": "#ffffff"};   /* the plain tone along the lower edge of each phone crop; null where the edge is not plain */
     var objects = ['bw-leaf', 'bw-lamp', 'bw-cube', 'bw-stone', 'bw-peg', 'bw-egg', 'bw-stem', 'bw-sapling', 'bw-veins', 'bw-snowtree', 'bw-coral'], left = ['bw-wall', 'bw-room', 'bw-panel', 'bw-birds', 'bw-branch', 'bw-piece'];
@@ -139,6 +143,18 @@
       ph.style.objectPosition = phone.matches || objects.indexOf(p[0]) > -1 ? '50% 50%' : left.indexOf(p[0]) > -1 ? '0% 50%' : '50% 50%';   /* each photograph is cut so its object already sits where it should */
     }
     set(); if (phone.addEventListener) phone.addEventListener('change', set);
+    if (desk) {
+      var o = document.createElement('img'), pg = document.querySelector('.page');
+      o.className = 'obj'; o.alt = ''; o.src = 'images/obj-' + p[0].slice(3) + '.jpg'; document.body.appendChild(o);
+      ph.style.visibility = 'hidden';
+      function place() {   /* the area: from a margin on the left to a gap before the list, 80% of the height; each object as large as it fits, against the list side */
+        if (!o.naturalWidth) return;
+        var W = window.innerWidth, H = window.innerHeight, right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
+        var bh = H * 0.8, bw = right - left, r = o.naturalWidth / o.naturalHeight, h = Math.min(bh, bw / r);
+        o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = (right - h * r) + 'px'; o.style.top = ((H - h) / 2) + 'px';
+      }
+      o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    }
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
   })();
 </script>
