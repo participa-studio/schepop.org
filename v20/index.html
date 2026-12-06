@@ -26,6 +26,10 @@
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
   @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
+  /* desktop: the list grows with the screen, as on the other versions; phones stay as they are */
+  @media (min-width: 820px) { .page { zoom: 1.1; } }
+  @media (min-width: 1200px) { .page { zoom: 1.2; } }
+  @media (min-width: 1600px) { .page { zoom: 1.3; } }
   /* phones: still full screen, with each photograph re-composed for the narrow screen: flipped, scaled and moved so its object
      lands on the right edge or a lower corner, where the lines of text are shortest */
   @media (max-width: 819px) { .bg img { object-position: 50% 50% !important; } .bg figcaption { display: none; } }
