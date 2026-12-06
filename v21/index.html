@@ -212,5 +212,18 @@
     fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
   })();
 </script>
+<script>
+  /* the tagline is tightened, letter by letter, just enough to end where the name ends */
+  (function () {
+    var h = document.querySelector('header h1'), r = document.querySelector('header .role'); if (!h || !r) return;
+    function right(el) { var g = document.createRange(); g.selectNodeContents(el); var b = 0; [].forEach.call(g.getClientRects(), function (q) { b = Math.max(b, q.right); }); return b; }
+    function fit() {
+      r.style.letterSpacing = ''; var over = right(r) - right(h); if (over <= 0) return;
+      var n = r.textContent.length - 1, z = (r.getBoundingClientRect().width / r.offsetWidth) || 1;
+      r.style.letterSpacing = (-(over / z) / n) + 'px';
+    }
+    fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
+  })();
+</script>
 </body>
 </html>
