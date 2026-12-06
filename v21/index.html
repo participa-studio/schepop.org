@@ -78,6 +78,8 @@
   /* type as shape: the surname set large and turned up along the black bar; the year in the square */
   .c-word { font: 800 13vh/0.8 Jost, Futura, sans-serif; letter-spacing: -0.03em; color: var(--ink); transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; }
   .c-year { font: 700 7vh/1 Jost, Futura, sans-serif; color: var(--paper); letter-spacing: 0.02em; }
+  /* "since" in capitals over the year: spaced out to the year's width, its foot touching the top of the figures */
+  .c-since { font: 700 10px/1 Jost, Futura, sans-serif; color: var(--paper); text-transform: uppercase; white-space: nowrap; }
   @media (min-width: 820px) {
     .c-word { font-size: calc(var(--u) * 2.2); left: calc(var(--x) + var(--u) * 10.36); top: calc(var(--y) + var(--u) * 10.51); }   /* the h's stem continues the horizontal bar */
     .c-year { font-size: calc(var(--u) * 0.95); left: calc(var(--x) + var(--u) * 6.3); top: calc(var(--y) + var(--u) * 6.75); }
@@ -98,7 +100,7 @@
 </style>
 </head>
 <body>
-<div class="comp" aria-hidden="true"><i class="c-circle"></i><i class="c-square"></i><i class="c-tri"></i><i class="c-bar"></i><i class="c-bar2"></i><i class="c-ring"></i><i class="c-word">schepop</i><i class="c-year">2003</i></div>
+<div class="comp" aria-hidden="true"><i class="c-circle"></i><i class="c-square"></i><i class="c-tri"></i><i class="c-bar"></i><i class="c-bar2"></i><i class="c-ring"></i><i class="c-word">schepop</i><i class="c-year">2003</i><i class="c-since">since</i></div>
 <div class="page">
   <header>
     <div class="who">
@@ -157,6 +159,36 @@
       pg.style.marginLeft = ((x + u * 14) / z) + 'px'; pg.style.marginRight = '0px';
     }
     fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+<script>
+  /* set "since": a third of the year's size, spaced to the year's exact width, sitting on the top of its figures */
+  (function () {
+    var y = document.querySelector('.c-year'), s = document.querySelector('.c-since'); if (!y || !s) return;
+    function ink(el) {   /* the inked box of the text, measured on a canvas, relative to the element's box */
+      var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; c.letterSpacing = cs.letterSpacing;
+      var t = cs.textTransform === 'uppercase' ? el.textContent.toUpperCase() : el.textContent, m = c.measureText(t);
+      var fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs, base = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      return { top: base - m.actualBoundingBoxAscent, left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
+    }
+    function fit() {
+      var yf = parseFloat(getComputedStyle(y).fontSize);
+      s.style.fontSize = (yf * 0.34) + 'px'; s.style.letterSpacing = '0px';
+      var yi = ink(y), si = ink(s), n = s.textContent.length;
+      var ls = (yi.width - si.width) / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px';
+      si = ink(s);
+      s.style.left = (y.offsetLeft + yi.left - si.left) + 'px';
+      s.style.top = (y.offsetTop + yi.top - inkBottom(s) + 2) + 'px';   /* the foot of the capitals on the top of the figures */
+    }
+    function inkBottom(el) {
+      var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = c.measureText(el.textContent.toUpperCase()), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs;
+      var base = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      return base + m.actualBoundingBoxDescent;
+    }
+    fit(); window.addEventListener('resize', function () { setTimeout(fit, 30); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
   })();
 </script>
 </body>
