@@ -127,13 +127,14 @@
     function place() {
       if (!o.naturalWidth) return;
       var W = window.innerWidth, H = window.innerHeight, r = o.naturalWidth / o.naturalHeight, h, l;
-      if (phone.matches) {   /* phones: half the object, cut by the right edge, at mid height */
-        h = Math.min(H * 0.55, W * 0.9 / r); l = W - h * r / 2;
+      if (phone.matches) {   /* phones: half the object, cut by the right edge */
+        h = Math.min(H * 0.55, W * 0.64 / r); l = W - h * r / 2;
       } else {   /* large screens: from a margin on the left to a gap before the list, 80% of the height, against the list side */
         var right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
         h = Math.min(H * 0.8, (right - left) / r); l = right - h * r;
       }
-      o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = ((H - h) / 2) + 'px';
+      var t = phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
+      o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = t + 'px';
     }
     o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     ['credit', 'credit2'].forEach(function (id) {
