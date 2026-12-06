@@ -175,7 +175,7 @@
     }
     function fit() {
       var yf = parseFloat(getComputedStyle(y).fontSize);
-      s.style.fontSize = (yf * 0.34) + 'px'; s.style.letterSpacing = '0px';
+      s.style.fontSize = (yf * 0.425) + 'px'; s.style.letterSpacing = '0px';
       var yi = ink(y), si = ink(s), n = s.textContent.length;
       var ls = (yi.width - si.width) / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px';
       si = ink(s);
