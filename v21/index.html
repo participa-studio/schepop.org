@@ -51,6 +51,7 @@
     .c-tri { left: var(--u); top: calc(var(--u) * 4.54); border-left: calc(var(--u) * 2) solid transparent; border-right: calc(var(--u) * 2) solid transparent; border-bottom: calc(var(--u) * 3.46) solid var(--yellow); }
     .c-ring { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-width: var(--b); left: calc(var(--u) * 7.2); top: calc(var(--u) * 8.7); box-sizing: border-box; }
     .page { position: relative; z-index: 1; padding: 22px 20px 48px; }
+    .comp > i { margin-left: var(--shift, 0px); }   /* the whole structure slides left so the tails of the p's end on the screen edge */
   }
   header { padding-bottom: 20px; border-bottom: 8px solid var(--ink); }
   .who { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; align-items: end; }
@@ -178,7 +179,7 @@
       var yi = ink(y), si = ink(s), n = s.textContent.length;
       var ls = (yi.width - si.width) / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px';
       si = ink(s);
-      s.style.left = (y.offsetLeft + yi.left - si.left) + 'px';
+      s.style.left = (y.offsetLeft - (parseFloat(getComputedStyle(y).marginLeft) || 0) + yi.left - si.left) + 'px';   /* margins (the phone shift) apply to both */
       s.style.top = (y.offsetTop + yi.top - inkBottom(s) + 2) + 'px';   /* the foot of the capitals on the top of the figures */
     }
     function inkBottom(el) {
@@ -189,6 +190,23 @@
       return base + m.actualBoundingBoxDescent;
     }
     fit(); window.addEventListener('resize', function () { setTimeout(fit, 30); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
+  })();
+</script>
+<script>
+  /* phones: slide the composition left until the descenders of "schepop" end exactly at the right edge of the screen */
+  (function () {
+    var c = document.querySelector('.comp'), w = document.querySelector('.c-word'); if (!w) return;
+    function fit() {
+      if (window.innerWidth >= 820) { c.style.removeProperty('--shift'); return; }
+      c.style.setProperty('--shift', '0px');
+      var cs = getComputedStyle(w), x = document.createElement('canvas').getContext('2d');
+      x.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = x.measureText(w.textContent), lh = parseFloat(cs.lineHeight);
+      var base = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      var inkRight = w.getBoundingClientRect().left + base + m.actualBoundingBoxDescent;
+      c.style.setProperty('--shift', Math.min(0, window.innerWidth - inkRight) + 'px');
+    }
+    fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
   })();
 </script>
 </body>
