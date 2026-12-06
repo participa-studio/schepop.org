@@ -134,6 +134,7 @@
         var right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
         h = Math.min(H * 0.8, (right - left) / r); l = right - h * r;
       }
+      var k = { hinge: 0.75 }[p[0]] || 1; h *= k; l += h * r * (1 / k - 1) * (phone.matches ? show : 1);   /* objects that read too heavy are set smaller, keeping their edge */
       var t = phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
       o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = t + 'px';
     }
