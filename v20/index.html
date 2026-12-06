@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- v20: black and white, a single grotesque, a grid of hairlines over a full-screen photograph. Photographs: Fabrice Villard (unsplash.com/photos/Jrl_UQcZqOc),
-     Milad Fakurian (unsplash.com/photos/Tc_4PdN-Fq0), Imani Bahati (unsplash.com/photos/rMHNK_skwwU) -->
+<!-- v20: black and white, a single grotesque, hairlines, one single object on the white page per visit.
+     Objects: own photos, and AI adaptations of Unsplash photos credited on the page -->
 <style>
   :root { --ink: #111; --paper: #fff; --grey: #5f5f5f; --rule: #111; --w: 440px; }
   * { box-sizing: border-box; }
@@ -56,14 +56,11 @@
 
   footer { margin-top: 40px; padding-top: 12px; font-size: 11px; letter-spacing: 0.04em; color: var(--grey); display: flex; justify-content: space-between; }
 
-  .obj { position: fixed; z-index: -1; display: block; pointer-events: none; }   /* a single object on the white page, large screens only */
+  .obj { position: fixed; z-index: -1; display: block; pointer-events: none; }   /* a single object on the white page */
 </style>
 </head>
 <body>
-<figure class="bg" aria-hidden="false">
-  <img id="photo" src="images/bw-leaf.jpg" alt="">
-  <figcaption><a id="credit" href="https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU" rel="noopener" target="_blank">Imani Bahati / Unsplash</a></figcaption>
-</figure>
+<figure class="bg" aria-hidden="false"><figcaption id="credit"></figcaption></figure>
 <div class="page">
 
   <header>
@@ -107,55 +104,43 @@
   </main>
 
   <footer><span>home-grown links page</span><span>schepop.org · since 2003</span></footer>
-  <p class="credit-m">Photograph: <a id="credit2" href="https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU" rel="noopener" target="_blank">Imani Bahati / Unsplash</a></p>
+  <p class="credit-m" id="credit2"></p>
 </div>
 <script>
-  /* one of the black and white photographs, chosen on each visit */
+  /* one single object on the white page, chosen on each visit */
   (function () {
-    var p = [['bw-shadow', 'Milad Fakurian', 'https://unsplash.com/photos/plant-shadow-on-white-wall-Tc_4PdN-Fq0'],
-             ['bw-leaf', 'Imani Bahati', 'https://unsplash.com/photos/grayscale-of-leaf-rMHNK_skwwU'],
-             ['bw-wall', 'Sergey Kotenev', 'https://unsplash.com/photos/a-shadow-of-a-tree-on-a-white-wall-9k2qiInwaVg'],
-             ['bw-room', 'H&CO', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-white-room-lKPAq16vK5g'],
-             ['bw-planes', 'Gabriel Komorov', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-person-on-a-snowboard-p5N3PVOOF_0'],
-             ['bw-lamp', 'Alexander von Schulz', 'https://unsplash.com/photos/a-black-and-white-close-up-of-a-street-lamp-e70wa8EIJ7s'],
-             ['bw-cube', 'Klim Musalimov', 'https://unsplash.com/photos/white-and-black-checkered-square-KWprYSkl-3w'],
-             ['bw-panel', 'Ev', 'https://unsplash.com/photos/rectangular-white-panel-3d-wallpaper-zQtmZjMdejU'],
-             ['bw-birds', 'Emanuel Antonov', 'https://unsplash.com/photos/birds-on-bare-tree-during-daytime-bGFfEgGb-Q0'],
-             ['bw-branch', 'thisGUYshoots', 'https://unsplash.com/photos/a-black-and-white-photo-of-a-tree-without-leaves-yunkcfpYWII'],
-             ['bw-stone', 'Kiran CK', 'https://unsplash.com/photos/gray-and-black-stone-on-white-surface-DQ9dW9v65Fc'],
-             ['bw-peg', 'Glen Carrie', 'https://unsplash.com/photos/silver-nail-cutter-on-white-surface-UQbgzkplX_w'],
-             ['bw-egg', 'danilo.alvesd', 'https://unsplash.com/photos/white-egg-on-white-table-cUbYh79WCzY'],
-             ['bw-stem', 'Anton R', 'https://unsplash.com/photos/dry-plant-stem-in-stark-white-snow-1zDm69oXKec'],
-             ['bw-sapling', 'Max Harlynking', 'https://unsplash.com/photos/a-tree-with-no-leaves-N7IpKRVqPgQ'],
-             ['bw-veins', "Evelyn D'souza", 'https://unsplash.com/photos/grayscale-photo-of-leaf-with-water-droplets-BGOSntmoM7M'],
-             ['bw-snowtree', 'Jan Huber', 'https://unsplash.com/photos/leafless-tree-on-white-snow-covered-ground-ljnEImGhvgY'],
-             ['bw-piece', "Wim van 't Einde", 'https://unsplash.com/photos/black-and-white-abstract-painting-Xjy5REBNTMg'],
-             ['bw-coral', 'Hector Falcon', 'https://unsplash.com/photos/white-bird-on-bare-tree-VGWK6JOIXWA']];
-    /* large screens: one of three single objects, each set in the same area beside the list */
-    var desk = window.matchMedia('(min-width: 820px)').matches;
-    if (desk) p = p.filter(function (q) { return ['bw-peg', 'bw-veins', 'bw-piece'].indexOf(q[0]) > -1; });
+    var U = 'https://unsplash.com/photos/';
+    var p = [['leaf', 'Imani Bahati', U + 'grayscale-of-leaf-rMHNK_skwwU'],
+             ['bishop', "Wim van 't Einde", U + 'black-and-white-abstract-painting-Xjy5REBNTMg'],
+             ['peg', 'Glen Carrie', U + 'silver-nail-cutter-on-white-surface-UQbgzkplX_w'],
+             ['stem', 'Anton R', U + 'dry-plant-stem-in-stark-white-snow-1zDm69oXKec'],
+             ['driftwood', 'Kiran CK', U + 'gray-and-black-stone-on-white-surface-DQ9dW9v65Fc'],
+             ['hinge', 'Own photo'],
+             ['shackle', 'Own photo, AI-assisted'],
+             ['ropemat', 'Own photo, AI-assisted'],
+             ['axe', 'Own photo, AI-assisted'],
+             ['fork', 'Own photo, AI-assisted'],
+             ['gouge', 'Own photo, AI-assisted']];
     p = p[Math.floor(Math.random() * p.length)];
-    var tone = {"bw-leaf": "#eaeaea", "bw-lamp": null, "bw-cube": "#e5e5e5", "bw-stone": "#f0f0f0", "bw-peg": "#f1f1f1", "bw-egg": null, "bw-stem": "#f9f9f9", "bw-sapling": null, "bw-birds": null, "bw-branch": null, "bw-shadow": null, "bw-wall": "#f4f4f4", "bw-room": null, "bw-planes": null, "bw-panel": null, "bw-veins": "#ebebeb", "bw-snowtree": "#fefefe", "bw-piece": "#ffffff", "bw-coral": "#ffffff"};   /* the plain tone along the lower edge of each phone crop; null where the edge is not plain */
-    var objects = ['bw-leaf', 'bw-lamp', 'bw-cube', 'bw-stone', 'bw-peg', 'bw-egg', 'bw-stem', 'bw-sapling', 'bw-veins', 'bw-snowtree', 'bw-coral'], left = ['bw-wall', 'bw-room', 'bw-panel', 'bw-birds', 'bw-branch', 'bw-piece'];
-    var ph = document.getElementById('photo'), phone = window.matchMedia('(max-width: 819px)');
-    function set() {
-      ph.src = 'images/' + p[0] + (phone.matches ? '-m' : '') + '.jpg';
-      ph.style.objectPosition = phone.matches || objects.indexOf(p[0]) > -1 ? '50% 50%' : left.indexOf(p[0]) > -1 ? '0% 50%' : '50% 50%';   /* each photograph is cut so its object already sits where it should */
-    }
-    set(); if (phone.addEventListener) phone.addEventListener('change', set);
-    if (desk) {
-      var o = document.createElement('img'), pg = document.querySelector('.page');
-      o.className = 'obj'; o.alt = ''; o.src = 'images/obj-' + p[0].slice(3) + '.jpg'; document.body.appendChild(o);
-      ph.style.visibility = 'hidden';
-      function place() {   /* the area: from a margin on the left to a gap before the list, 80% of the height; each object as large as it fits, against the list side */
-        if (!o.naturalWidth) return;
-        var W = window.innerWidth, H = window.innerHeight, right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
-        var bh = H * 0.8, bw = right - left, r = o.naturalWidth / o.naturalHeight, h = Math.min(bh, bw / r);
-        o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = (right - h * r) + 'px'; o.style.top = ((H - h) / 2) + 'px';
+    var o = document.createElement('img'), pg = document.querySelector('.page'), phone = window.matchMedia('(max-width: 819px)');
+    o.className = 'obj'; o.alt = ''; o.src = 'images/obj-' + p[0] + '.jpg'; document.body.appendChild(o);
+    function place() {
+      if (!o.naturalWidth) return;
+      var W = window.innerWidth, H = window.innerHeight, r = o.naturalWidth / o.naturalHeight, h, l;
+      if (phone.matches) {   /* phones: half the object, cut by the right edge, at mid height */
+        h = Math.min(H * 0.55, W * 0.9 / r); l = W - h * r / 2;
+      } else {   /* large screens: from a margin on the left to a gap before the list, 80% of the height, against the list side */
+        var right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
+        h = Math.min(H * 0.8, (right - left) / r); l = right - h * r;
       }
-      o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = ((H - h) / 2) + 'px';
     }
-    ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
+    o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    ['credit', 'credit2'].forEach(function (id) {
+      var c = document.getElementById(id); if (!c) return;
+      if (p[2]) { c.textContent = 'AI adaptation of a photo by '; var a = document.createElement('a'); a.href = p[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[1] + ' / Unsplash'; c.appendChild(a); }
+      else c.textContent = p[1];
+    });
   })();
 </script>
 </body>
