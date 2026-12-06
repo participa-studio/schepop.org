@@ -163,37 +163,33 @@
   })();
 </script>
 <script>
-  /* "since" turned a quarter anticlockwise, reading upwards, its length the height of the figure 2 and touching its left side;
-     the year moves right just enough to leave the same margin inside the square as before */
+  /* set "since": a third of the year's size, spaced to the year's exact width, sitting on the top of its figures */
   (function () {
-    var y = document.querySelector('.c-year'), s = document.querySelector('.c-since'), sq = document.querySelector('.c-square'), comp = document.querySelector('.comp'); if (!y || !s) return;
-    var cv = document.createElement('canvas').getContext('2d');
-    function metr(el, txt) { var cs = getComputedStyle(el); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cv.letterSpacing = cs.letterSpacing; return cv.measureText(txt); }
-    function fit() {
-      y.style.left = ''; s.style.transform = 'none';
-      var ml = parseFloat(getComputedStyle(y).marginLeft) || 0, cr = comp.getBoundingClientRect();
-      var yr = y.getBoundingClientRect(), ycs = getComputedStyle(y), yfs = parseFloat(ycs.fontSize), ylh = parseFloat(ycs.lineHeight) || yfs;
-      var m2 = metr(y, '2'), base = (ylh - (m2.fontBoundingBoxAscent + m2.fontBoundingBoxDescent)) / 2 + m2.fontBoundingBoxAscent;
-      var twoTop = yr.top - cr.top + base - m2.actualBoundingBoxAscent, twoBot = yr.top - cr.top + base + m2.actualBoundingBoxDescent, twoH = twoBot - twoTop;
-      /* size "since" so its inked length equals the height of the 2 */
-      s.style.letterSpacing = '0.18em'; s.style.fontSize = '20px';
-      var ms = metr(s, 'SINCE'), len = ms.actualBoundingBoxLeft + ms.actualBoundingBoxRight;
-      s.style.fontSize = (20 * twoH / len) + 'px';
-      ms = metr(s, 'SINCE'); len = ms.actualBoundingBoxLeft + ms.actualBoundingBoxRight;
-      var scs = getComputedStyle(s), sfs = parseFloat(scs.fontSize), slh = parseFloat(scs.lineHeight) || sfs;
-      var sbase = (slh - (ms.fontBoundingBoxAscent + ms.fontBoundingBoxDescent)) / 2 + ms.fontBoundingBoxAscent, cap = ms.actualBoundingBoxAscent;
-      /* margin inside the square: as the year had before */
-      var sqr = sq.getBoundingClientRect(), pad = (yr.left - cr.left + (-m2.actualBoundingBoxLeft)) - (sqr.left - cr.left);
-      var sinceLeftInk = sqr.left - cr.left + pad;                  /* left edge of the turned capitals */
-      var twoLeft = sinceLeftInk + cap;                              /* the 2 starts where the capitals end */
-      y.style.left = (twoLeft + m2.actualBoundingBoxLeft - ml) + 'px';
-      /* turned a quarter anticlockwise about its top-left corner: its line box now runs to the right, its text upwards */
-      s.style.transformOrigin = '0 0'; s.style.transform = 'rotate(-90deg)';
-      s.style.left = (sinceLeftInk - (sbase - cap) - ml) + 'px';
-      s.style.top = (twoBot - ms.actualBoundingBoxLeft) + 'px';
-      s.style.marginRight = '0'; s.style.marginTop = '0';
+    var y = document.querySelector('.c-year'), s = document.querySelector('.c-since'); if (!y || !s) return;
+    function ink(el) {   /* the inked box of the text, measured on a canvas, relative to the element's box */
+      var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; c.letterSpacing = cs.letterSpacing;
+      var t = cs.textTransform === 'uppercase' ? el.textContent.toUpperCase() : el.textContent, m = c.measureText(t);
+      var fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs, base = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      return { top: base - m.actualBoundingBoxAscent, left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
     }
-    fit(); window.addEventListener('resize', function () { setTimeout(fit, 40); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 900);
+    function fit() {
+      var yf = parseFloat(getComputedStyle(y).fontSize);
+      s.style.fontSize = (yf * 0.425) + 'px'; s.style.letterSpacing = '0px';
+      var yi = ink(y), si = ink(s), n = s.textContent.length;
+      var ls = (yi.width - si.width) / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px';
+      si = ink(s);
+      s.style.left = (y.offsetLeft - (parseFloat(getComputedStyle(y).marginLeft) || 0) + yi.left - si.left) + 'px';   /* margins (the phone shift) apply to both */
+      s.style.top = (y.offsetTop + yi.top - inkBottom(s) + 0.5) + 'px';   /* the foot of the capitals on the top of the figures */
+    }
+    function inkBottom(el) {
+      var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = c.measureText(el.textContent.toUpperCase()), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs;
+      var base = (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+      return base + m.actualBoundingBoxDescent;
+    }
+    fit(); window.addEventListener('resize', function () { setTimeout(fit, 30); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 800);
   })();
 </script>
 <script>
