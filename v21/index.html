@@ -37,7 +37,7 @@
     .c-circle { width: calc(var(--u) * 6); height: calc(var(--u) * 6); left: calc(var(--x) + var(--u) * 3); top: calc(var(--y) + var(--u)); }
     .c-tri { left: calc(var(--x) + var(--u)); top: calc(var(--y) + var(--u) * 4.54); border-left: calc(var(--u) * 2) solid transparent; border-right: calc(var(--u) * 2) solid transparent; border-bottom: calc(var(--u) * 3.46) solid var(--yellow); }
     .c-ring { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-width: var(--b); box-sizing: border-box; left: calc(var(--x) + var(--u) * 7.2); top: calc(var(--y) + var(--u) * 8.7); }
-    .page { position: relative; z-index: 1; margin: 0 7vw 0 auto; max-width: 470px; padding: 11vh 0 60px; }
+    .page { position: relative; z-index: 1; margin: 0 7vw 0 auto; width: 470px; max-width: 470px; padding: 11vh 0 60px; }
   }
   /* phones: a poster at the top, built on a 12-column grid of square units (u). Every shape meets a grid line or another shape:
      the bars cross at column 10 and row 8; the red square nests in that corner; the blue circle is centred on the square's top-left corner;
@@ -143,13 +143,18 @@
   <footer><span>home-grown links page</span><span>schepop.org · since 2003</span></footer>
 </div>
 <script>
-  /* desktop: the grid unit is set so the whole composition (12 units wide, 10.6 high) fits beside the list, centred in the height */
+  /* desktop: the composition and the list are set as one centred spread: twelve grid units of composition, two units of gap, then the list.
+     The unit is as large as the screen allows, and the composition is centred in the height */
   (function () {
     var c = document.querySelector('.comp'), pg = document.querySelector('.page');
     function fit() {
-      if (window.innerWidth < 820) { c.style.removeProperty('--u'); c.style.removeProperty('--x'); c.style.removeProperty('--y'); return; }
-      var x = Math.max(24, window.innerWidth * 0.04), room = pg.getBoundingClientRect().left - x - 48, H = window.innerHeight;
-      var u = Math.min(H * 0.086, room / 12); c.style.setProperty('--u', u + 'px'); c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', Math.max(0, (H - u * 10.6) / 2) + 'px');
+      if (window.innerWidth < 820) { ['--u', '--x', '--y'].forEach(function (k) { c.style.removeProperty(k); }); pg.style.removeProperty('margin-left'); pg.style.removeProperty('margin-right'); return; }
+      var W = window.innerWidth, H = window.innerHeight, z = parseFloat(getComputedStyle(pg).zoom) || 1;
+      var listW = pg.offsetWidth * z, side = Math.max(32, W * 0.05);
+      var u = Math.min(H * 0.08, (W - listW - side * 2) / 14);
+      var x = (W - (u * 14 + listW)) / 2;
+      c.style.setProperty('--u', u + 'px'); c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', Math.max(0, (H - u * 10.6) / 2) + 'px');
+      pg.style.marginLeft = ((x + u * 14) / z) + 'px'; pg.style.marginRight = '0px';
     }
     fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
