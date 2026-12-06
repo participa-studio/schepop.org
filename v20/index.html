@@ -26,14 +26,9 @@
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
   @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
-  /* phones: the photograph becomes a framed band at the top, its object centred, and the list follows below it, so nothing falls over the object.
-     Where the photograph's lower edge is a plain tone, the page continues in that tone, so the band has no edge */
-  @media (max-width: 819px) {
-    .bg { position: static; z-index: auto; background: none; }
-    .bg img { height: auto; aspect-ratio: 5 / 4; object-position: 50% 50% !important; }
-    .bg figcaption { display: none; }
-    .page { padding-top: 22px; }
-  }
+  /* phones: still full screen, with each photograph re-composed for the narrow screen: flipped, scaled and moved so its object
+     lands on the right edge or a lower corner, where the lines of text are shortest */
+  @media (max-width: 819px) { .bg img { object-position: 50% 50% !important; } .bg figcaption { display: none; } }
   .credit-m { display: none; margin-top: 8px; font-size: 10px; letter-spacing: 0.06em; color: var(--grey); }
   .credit-m a { color: inherit; text-decoration: none; }
   @media (max-width: 819px) { .credit-m { display: block; } }
@@ -137,8 +132,7 @@
     var ph = document.getElementById('photo'), phone = window.matchMedia('(max-width: 819px)');
     function set() {
       ph.src = 'images/' + p[0] + (phone.matches ? '-m' : '') + '.jpg';
-      ph.style.objectPosition = objects.indexOf(p[0]) > -1 ? '14% 50%' : left.indexOf(p[0]) > -1 ? '0% 50%' : '50% 50%';
-      document.body.style.background = phone.matches && tone[p[0]] ? tone[p[0]] : '#fff';
+      ph.style.objectPosition = phone.matches || objects.indexOf(p[0]) > -1 ? '50% 50%' : left.indexOf(p[0]) > -1 ? '0% 50%' : '50% 50%';   /* each photograph is cut so its object already sits where it should */
     }
     set(); if (phone.addEventListener) phone.addEventListener('change', set);
     ['credit', 'credit2'].forEach(function (id) { var c = document.getElementById(id); if (c) { c.textContent = p[1] + ' / Unsplash'; c.href = p[2]; } });
