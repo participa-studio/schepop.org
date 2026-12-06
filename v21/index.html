@@ -163,7 +163,7 @@
   })();
 </script>
 <script>
-  /* set "since": a third of the year's size, spaced to the year's exact width, sitting on the top of its figures */
+  /* set "since": normal spacing, as wide as the 2, on the top of its curve */
   (function () {
     var y = document.querySelector('.c-year'), s = document.querySelector('.c-since'); if (!y || !s) return;
     function ink(el) {   /* the inked box of the text, measured on a canvas, relative to the element's box */
@@ -174,13 +174,16 @@
       return { top: base - m.actualBoundingBoxAscent, left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
     }
     function fit() {
-      var yf = parseFloat(getComputedStyle(y).fontSize);
-      s.style.fontSize = (yf * 0.425) + 'px'; s.style.letterSpacing = '0px';
-      var yi = ink(y), si = ink(s), n = s.textContent.length;
-      var ls = (yi.width - si.width) / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px';
-      si = ink(s);
-      s.style.left = (y.offsetLeft - (parseFloat(getComputedStyle(y).marginLeft) || 0) + yi.left - si.left) + 'px';   /* margins (the phone shift) apply to both */
-      s.style.top = (y.offsetTop + yi.top - inkBottom(s) + 0.5) + 'px';   /* the foot of the capitals on the top of the figures */
+      /* "since" in normal spacing, as wide as the figure 2, sitting on the top of its curve */
+      var cs = getComputedStyle(y), c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; c.letterSpacing = cs.letterSpacing;
+      var m2 = c.measureText('2'), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs;
+      var base2 = (lh - (m2.fontBoundingBoxAscent + m2.fontBoundingBoxDescent)) / 2 + m2.fontBoundingBoxAscent;
+      var twoLeft = -m2.actualBoundingBoxLeft, twoW = m2.actualBoundingBoxLeft + m2.actualBoundingBoxRight, twoTop = base2 - m2.actualBoundingBoxAscent;
+      s.style.letterSpacing = 'normal'; s.style.marginRight = '0'; s.style.fontSize = '20px';
+      var si = ink(s); s.style.fontSize = (20 * twoW / si.width) + 'px'; si = ink(s);
+      s.style.left = (y.offsetLeft - (parseFloat(getComputedStyle(y).marginLeft) || 0) + twoLeft - si.left) + 'px';   /* margins (the phone shift) apply to both */
+      s.style.top = (y.offsetTop + twoTop - inkBottom(s) + 0.3) + 'px';   /* the foot of the capitals on the top of the 2 */
     }
     function inkBottom(el) {
       var cs = getComputedStyle(el), c = document.createElement('canvas').getContext('2d');
