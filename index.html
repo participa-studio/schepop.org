@@ -183,7 +183,7 @@
         var right = pg.getBoundingClientRect().left, area = right;
         h = p[0] == 'stem' ? H * 0.7 : Math.min(Math.sqrt(H * H * 0.13 / r), H * 0.52, area * 0.5 / r); l = area * ({ hinge: 0.5, bishop: 0.5, peg: 0.5 }[p[0]] || 0.4) - h * r / 2;   /* centred at 40% of the white space (hinge, bishop and peg: the middle); the thin stem stands at 70% of the height */
       }
-      var k = { hinge: 0.75, peg: 0.75 }[p[0]] || 1; h *= k; if (phone.matches) l += h * r * (1 / k - 1) * show; else l += h * r * (1 / k - 1) / 2;   /* objects that read too heavy are set smaller, keeping their edge */
+      var k = { hinge: 0.75, peg: 0.85 }[p[0]] || 1; h *= k; if (phone.matches) l += h * r * (1 / k - 1) * show; else l += h * r * (1 / k - 1) / 2;   /* objects that read too heavy are set smaller, keeping their edge */
       var t = phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
       o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = t + 'px';
     }
