@@ -201,7 +201,7 @@
         l = axis - ({ stem: 0.565, axe: 0.637, wrench: 0.288 }[p[0]] || 0.5) * h * r;   /* each object's main line on it: the stem's stalk, the axe and wrench handles, the middle of the rest */
         l = Math.min(l, area - 24 - h * r);   /* never closer than 24px to the list */   /* close to the list, one page margin from it, in the right half of the white space; the thin stem takes nearly the full height */
       }
-      var t = (phone.matches && p[0] == 'stem') ? tStem : phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
+      var t = (phone.matches && p[0] == 'stem') ? tStem : phone.matches ? Math.min(H * (matchMedia('(pointer: fine)').matches ? 0.66 : 0.72) - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen; a narrow desktop window sits it a little higher, to match where it lands on a real phone (whose browser bars take part of the height) */
       o.style.transform = p[0] == 'axe' ? 'scaleX(-1)' : '';   /* large screens: the axe blade faces away from the list; phones: the axe head faces inward */
       o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = t + 'px';
     }
