@@ -195,7 +195,7 @@
         }
         var edge = { ropecoil: -10, shackle: 0, bishop: 0, axe: 0, wrench: 0 }[p[0]]; l = W - (edge === undefined ? 20 : edge) - ({ stem: 0.565, axe: 0.904, wrench: 0.864 }[p[0]] || 0.5) * h * r;   /* axe (flipped, head inward) and wrench wholly in view, each touching the right edge */   /* the rope coil's centre line 10px past the right edge; the shackle's and bishop's on the edge */
         var touch = matchMedia('(pointer: coarse)').matches;   /* a real phone, not a narrow desktop window */
-        if (p[0] == 'axe' || (touch && p[0] == 'wrench')) { var k2 = 1.25; h *= k2; l -= (k2 - 1) * h / k2 * r * ({ axe: 0.904, wrench: 0.864 }[p[0]]); }   /* phones: axe and wrench a quarter larger, still touching the right edge; narrow desktop windows: the axe the same as on phones */
+        if (p[0] == 'axe' || p[0] == 'wrench') { h = 1.25 * Math.min(H * 0.55, W * 0.64 / 0.484); l = W - h * r * ({ axe: 0.904, wrench: 0.864 }[p[0]]); }   /* phones and narrow windows: axe and wrench at the same height, a quarter larger, each touching the right edge */
         if (!touch && p[0] == 'ropemat') l = Math.max(l, pg.querySelector('ul').getBoundingClientRect().right - 30 + 12);   /* narrow windows: the rope mat starts 12px past where the link dividers end */
       } else {   /* large screens: small and centred in the white space left of the list, every object with about the same area */
         var right = pg.getBoundingClientRect().left, area = right;
