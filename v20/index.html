@@ -71,7 +71,7 @@
     <img src="images/portrait-tintype.jpg" alt="Bernardo vd Schepop" width="56" height="56">
     <div>
       <h1>Bernardo vd Schepop</h1>
-      <p class="role">Designer, maker and sailor · Haarlem</p>
+      <p class="role">Designer, maker and sailor · Haarlem, NL</p>
     </div>
   </header>
 
@@ -167,5 +167,11 @@
     });
   })();
 </script>
+<script>(function () {   /* the tagline never runs wider than the name: its size steps down until it fits */
+  function fit() { var n = document.querySelector('h1'), t = document.querySelector('.role'); if (!n || !t) return; t.style.fontSize = '';
+    var w = function (e) { var r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+    var s = parseFloat(getComputedStyle(t).fontSize); while (w(t) > w(n) && s > 9) { s -= 0.25; t.style.fontSize = s + 'px'; } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load', fit); window.addEventListener('resize', fit);
+})();</script>
 </body>
 </html>
