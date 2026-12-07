@@ -184,7 +184,7 @@
       if (!o.naturalWidth) return;
       var W = window.innerWidth, H = window.innerHeight, r = o.naturalWidth / o.naturalHeight, h, l;
       if (phone.matches) {   /* phones: right of the text, each object's main line 20px in from the right edge */
-        h = Math.min(H * 0.55, W * 0.64 / r) * ({ hinge: 0.75, shackle: 0.75, bishop: 0.75, peg: 0.85, cup: 1.15, ropemat: 0.75 }[p[0]] || 1);
+        h = Math.min(H * 0.55, W * 0.64 / r) * ({ hinge: 0.75, shackle: 0.75, bishop: 0.75, peg: 0.85, cup: 1.15, ropemat: 0.55 }[p[0]] || 1);
         if (p[0] == 'stem') {   /* the stem runs from the first link down to 24px above the bottom edge (the drawn stalk fills 6% to 94% of its image) */
           var top0 = pg.querySelector('ul').getBoundingClientRect().top + window.scrollY;
           h = (H - 24 - top0) / 0.885; var tStem = top0 - 0.058 * h;
