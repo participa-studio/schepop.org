@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- v20: black and white, a single grotesque, hairlines, one single object on the white page per visit.
-     Objects: own photos, and AI adaptations of Unsplash photos credited on the page -->
+     Objects: own photos, and adaptations of Unsplash photos credited on the page -->
 <style>
   :root { --ink: #111; --paper: #fff; --grey: #5f5f5f; --rule: #111; --w: 440px; }
   * { box-sizing: border-box; }
@@ -116,12 +116,12 @@
              ['peg', 'Glen Carrie', U + 'silver-nail-cutter-on-white-surface-UQbgzkplX_w'],
              ['stem', 'Anton R', U + 'dry-plant-stem-in-stark-white-snow-1zDm69oXKec'],
              ['driftwood', 'Kiran CK', U + 'gray-and-black-stone-on-white-surface-DQ9dW9v65Fc'],
-             ['hinge', 'Own photo, AI-assisted'],
-             ['shackle', 'Own photo, AI-assisted'],
-             ['ropemat', 'Own photo, AI-assisted'],
-             ['axe', 'Own photo, AI-assisted'],
-             ['fork', 'Own photo, AI-assisted'],
-             ['gouge', 'Own photo, AI-assisted']];
+             ['hinge', 'Own photo, edited'],
+             ['shackle', 'Own photo, edited'],
+             ['ropemat', 'Own photo, edited'],
+             ['axe', 'Own photo, edited'],
+             ['fork', 'Own photo, edited'],
+             ['gouge', 'Own photo, edited']];
     p = p[Math.floor(Math.random() * p.length)];
     var o = document.createElement('img'), pg = document.querySelector('.page'), phone = window.matchMedia('(max-width: 819px)');
     o.className = 'obj'; o.alt = ''; o.src = 'images/obj-' + p[0] + '.jpg'; document.body.appendChild(o);
@@ -142,7 +142,7 @@
     o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     ['credit', 'credit2'].forEach(function (id) {
       var c = document.getElementById(id); if (!c) return;
-      if (p[2]) { c.textContent = 'AI adaptation of a photo by '; var a = document.createElement('a'); a.href = p[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[1] + ' / Unsplash'; c.appendChild(a); }
+      if (p[2]) { c.textContent = 'Adapted from a photo by '; var a = document.createElement('a'); a.href = p[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[1] + ' / Unsplash'; c.appendChild(a); }
       else c.textContent = p[1];
     });
   })();
