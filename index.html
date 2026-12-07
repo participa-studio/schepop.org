@@ -73,11 +73,11 @@
   .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: grayscale(1) contrast(1.05); display: block; }
   .bg figcaption { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.06em; color: #fff; mix-blend-mode: difference; z-index: 1; }
   .bg figcaption a { color: inherit; text-decoration: none; }
-  @media (min-width: 820px) { .page { margin: 0 9vw 0 auto; padding-top: 12vh; } }
+  /* desktop: the list sits on the right, its right margin equal to its top margin (--m, measured on screen; divided by the zoom) */
+  @media (min-width: 820px) { :root { --m: clamp(48px, 5vw, 96px); --z: 1.1; } .page { zoom: var(--z); margin: 0 calc(var(--m) / var(--z) - 20px) 0 auto; padding-top: calc(var(--m) / var(--z)); } }
   /* desktop: the list grows with the screen, as on the other versions; phones stay as they are */
-  @media (min-width: 820px) { .page { zoom: 1.1; } }
-  @media (min-width: 1200px) { .page { zoom: 1.2; } }
-  @media (min-width: 1600px) { .page { zoom: 1.3; } }
+  @media (min-width: 1200px) { :root { --z: 1.2; } }
+  @media (min-width: 1600px) { :root { --z: 1.3; } }
   /* phones: still full screen, with each photograph re-composed for the narrow screen: flipped, scaled and moved so its object
      lands on the right edge or a lower corner, where the lines of text are shortest */
   @media (max-width: 819px) { .bg img { object-position: 50% 50% !important; } .bg figcaption { display: none; } }
@@ -179,11 +179,11 @@
       if (phone.matches) {   /* phones: half the object, cut by the right edge */
         var show = { stem: 0.8 }[p[0]] || 0.5;   /* the share of the object in view; the thin stem shows more */
         h = Math.min(H * 0.55, W * 0.64 / r); l = W - h * r * show;
-      } else {   /* large screens: from a margin on the left to a gap before the list, 80% of the height, against the list side */
-        var right = pg.getBoundingClientRect().left - Math.max(48, W * 0.045), left = Math.max(32, W * 0.04);
-        h = Math.min(H * 0.8, (right - left) / r); l = right - h * r;
+      } else {   /* large screens: small and centred in the white space left of the list, every object with about the same area */
+        var right = pg.getBoundingClientRect().left, area = right;
+        h = Math.min(Math.sqrt(H * H * 0.13 / r), H * 0.52, area * 0.5 / r); l = (area - h * r) / 2;
       }
-      var k = { hinge: 0.75 }[p[0]] || 1; h *= k; l += h * r * (1 / k - 1) * (phone.matches ? show : 1);   /* objects that read too heavy are set smaller, keeping their edge */
+      var k = { hinge: 0.75 }[p[0]] || 1; h *= k; if (phone.matches) l += h * r * (1 / k - 1) * show; else l += h * r * (1 / k - 1) / 2;   /* objects that read too heavy are set smaller, keeping their edge */
       var t = phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
       o.style.height = h + 'px'; o.style.width = (h * r) + 'px'; o.style.left = l + 'px'; o.style.top = t + 'px';
     }
