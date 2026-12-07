@@ -118,7 +118,6 @@
     var p = [['leaf', 'Imani Bahati', U + 'grayscale-of-leaf-rMHNK_skwwU', 'https://unsplash.com/@imani_bht'],
              ['bishop', "Wim van 't Einde", U + 'black-and-white-abstract-painting-Xjy5REBNTMg', 'https://unsplash.com/@wimvanteinde'],
              ['peg', 'Glen Carrie', U + 'silver-nail-cutter-on-white-surface-UQbgzkplX_w', 'https://unsplash.com/@glencarrie'],
-             ['stem', 'Anton R', U + 'dry-plant-stem-in-stark-white-snow-1zDm69oXKec'],
              ['driftwood', 'Kiran CK', U + 'gray-and-black-stone-on-white-surface-DQ9dW9v65Fc'],
              ['hinge', 'Own photo, edited'],
              ['shackle', 'Own photo, edited'],
@@ -130,7 +129,7 @@
              ['axe', 'Own photo, edited'],
              ['fork', 'Own photo, edited'],
              ['gouge', 'Own photo, edited']];
-    var order = ['shackle', 'hinge', 'fork', 'bishop', 'peg', 'cup', 'leaf', 'driftwood', 'axe', 'wrench', 'gouge', 'stem', 'ropemat', 'ropecoil', 'polaroids'];   /* each visit shows the next object in this order */
+    var order = ['shackle', 'hinge', 'fork', 'bishop', 'peg', 'cup', 'leaf', 'driftwood', 'axe', 'wrench', 'gouge', 'ropemat', 'ropecoil', 'polaroids'];   /* each visit shows the next object in this order */
     var n = Math.floor(Math.random() * order.length);
     try { var last = order.indexOf(localStorage.getItem('schepop-obj')); if (last > -1) n = (last + 1) % order.length; localStorage.setItem('schepop-obj', order[n]); } catch (e) {}
     p = p.filter(function (x) { return x[0] == order[n]; })[0];
