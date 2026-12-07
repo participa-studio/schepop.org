@@ -123,7 +123,7 @@
              ['axe', 'Own photo, edited'],
              ['fork', 'Own photo, edited'],
              ['gouge', 'Own photo, edited']];
-    var order = ['shackle', 'hinge', 'fork', 'bishop', 'peg', 'leaf', 'axe', 'stem', 'ropemat', 'gouge', 'driftwood'];   /* each visit shows the next object in this order */
+    var order = ['shackle', 'hinge', 'fork', 'bishop', 'peg', 'leaf', 'driftwood', 'axe', 'stem', 'ropemat', 'gouge'];   /* each visit shows the next object in this order */
     var n = Math.floor(Math.random() * order.length);
     try { var last = order.indexOf(localStorage.getItem('schepop-obj')); if (last > -1) n = (last + 1) % order.length; localStorage.setItem('schepop-obj', order[n]); } catch (e) {}
     p = p.filter(function (x) { return x[0] == order[n]; })[0];
