@@ -123,7 +123,10 @@
              ['axe', 'Own photo, edited'],
              ['fork', 'Own photo, edited'],
              ['gouge', 'Own photo, edited']];
-    p = p[Math.floor(Math.random() * p.length)];
+    var order = ['leaf', 'axe', 'shackle', 'stem', 'bishop', 'ropemat', 'gouge', 'driftwood', 'fork', 'peg', 'hinge'];   /* each visit shows the next object in this order */
+    var n = Math.floor(Math.random() * order.length);
+    try { var last = order.indexOf(localStorage.getItem('schepop-obj')); if (last > -1) n = (last + 1) % order.length; localStorage.setItem('schepop-obj', order[n]); } catch (e) {}
+    p = p.filter(function (x) { return x[0] == order[n]; })[0];
     var o = document.createElement('img'), pg = document.querySelector('.page'), phone = window.matchMedia('(max-width: 819px)');
     o.className = 'obj'; o.alt = ''; o.src = 'images/obj-' + p[0] + '.jpg'; document.body.appendChild(o);
     function place() {
@@ -134,8 +137,8 @@
         h = Math.min(H * 0.55, W * 0.64 / r); l = W - h * r * show;
       } else {   /* large screens: small and centred in the white space left of the list, every object with about the same area */
         var right = pg.getBoundingClientRect().left, area = right;
-        h = p[0] == 'stem' ? H - 2 * Math.min(96, Math.max(48, W * 0.05)) : Math.min(Math.sqrt(H * H * 0.13 / r), H * 0.52, area * 0.5 / r); var eq = { fork: 0.235, bishop: 0.275, shackle: 0.215, peg: 0.265, hinge: 0.175, axe: 0.65, gouge: 0.62, leaf: 0.64, driftwood: 0.67 }[p[0]]; if (eq) h = H * eq;   /* these five set to the same visual area: height from each one's silhouette share and shape */
-        l = area - Math.min(96, Math.max(48, W * 0.05)) - h * r;   /* close to the list, one page margin from it, in the right half of the white space; the thin stem takes the full height between the top and bottom page margins */
+        h = p[0] == 'stem' ? H - 24 : Math.min(Math.sqrt(H * H * 0.13 / r), H * 0.52, area * 0.5 / r); var eq = { fork: 0.235, bishop: 0.275, shackle: 0.215, peg: 0.265, hinge: 0.175, axe: 0.65, gouge: 0.62, leaf: 0.64, driftwood: 0.67 }[p[0]]; if (eq) h = H * eq;   /* these five set to the same visual area: height from each one's silhouette share and shape */
+        l = area - Math.min(96, Math.max(48, W * 0.05)) - h * r;   /* close to the list, one page margin from it, in the right half of the white space; the thin stem takes nearly the full height */
       }
       var k = (phone.matches ? { hinge: 0.75 } : {})[p[0]] || 1; h *= k; if (phone.matches) l += h * r * (1 / k - 1) * show; else l += h * r * (1 / k - 1);   /* objects that read too heavy are set smaller, keeping their edge */
       var t = phone.matches ? Math.min(H * 0.72 - h / 2, H - h - 24) : (H - h) / 2;   /* phones: most of the object in the lower part of the screen */
