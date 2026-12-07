@@ -195,7 +195,7 @@
         }
         var edge = { ropecoil: -10, shackle: 0, bishop: 0, axe: 0, wrench: 0 }[p[0]]; l = W - (edge === undefined ? 20 : edge) - ({ stem: 0.565, axe: 0.904, wrench: 0.864 }[p[0]] || 0.5) * h * r;   /* axe (flipped, head inward) and wrench wholly in view, each touching the right edge */   /* the rope coil's centre line 10px past the right edge; the shackle's and bishop's on the edge */
         var touch = matchMedia('(pointer: coarse)').matches;   /* a real phone, not a narrow desktop window */
-        if (p[0] == 'axe' || p[0] == 'wrench') { h = 1.25 * Math.min(H * 0.55, W * 0.64 / 0.484); l = W - h * r * ({ axe: 0.904, wrench: 0.864 }[p[0]]); }   /* phones and narrow windows: axe and wrench at the same height, a quarter larger, each touching the right edge */
+        if (p[0] == 'axe' || p[0] == 'wrench') { h = 1.25 * Math.min(H * 0.55, W * 0.64 / 0.484) * (touch ? 1 : 0.85); l = W - h * r * ({ axe: 0.904, wrench: 0.864 }[p[0]]); }   /* phones and narrow windows: axe and wrench at the same height, a quarter larger, each touching the right edge */
         if (p[0] == 'ropemat' || p[0] == 'ropecoil') { h = Math.min(H * 0.5, 440); l = W - (p[0] == 'ropecoil' ? -10 : 0) - 0.5 * h * r; }   /* rope mat and rope coil at the same height, so their ropes read at a similar thickness; the mat's centre line on the right edge, half of it out of view */
       } else {   /* large screens: small and centred in the white space left of the list, every object with about the same area */
         var right = pg.getBoundingClientRect().left, area = right;
@@ -208,7 +208,7 @@
       if (phone.matches && !matchMedia('(pointer: coarse)').matches && (p[0] == 'axe' || p[0] == 'wrench')) {   /* narrow desktop windows: keep the head off the words: measure the written text (not the grey lines) beside the head's band and slide right just enough, by at most 30% of the width */
         var y0 = t, y1 = t + 0.4 * h, far = 0;
         pg.querySelectorAll('a.row b, a.row i, h2').forEach(function (e) { var rg = document.createRange(); rg.selectNodeContents(e); var q = rg.getBoundingClientRect(); if (q.bottom > y0 && q.top < y1) far = Math.max(far, q.right); });
-        if (far) l = Math.min(Math.max(l, far + 10), p[0] == 'axe' ? W - 0.65 * h * r : l + 0.3 * h * r);   /* the axe may go as far as its handle meeting the right edge, cut in half */
+        if (far) l = Math.min(Math.max(l, far + 10), p[0] == 'axe' ? W - 0.8 * h * r : l + 0.3 * h * r);   /* the axe stays further in: its handle in view, only the hammer end past the edge */
       }
       if (phone.matches && p[0] == 'ropemat') {   /* the rope mat slides right until it clears the written words beside it, keeping at least 30% of it in view */
         var f2 = 0; pg.querySelectorAll('a.row b, a.row i, h2').forEach(function (e) { var rg = document.createRange(); rg.selectNodeContents(e); var q = rg.getBoundingClientRect(); if (q.bottom > t && q.top < t + h) f2 = Math.max(f2, q.right); });
