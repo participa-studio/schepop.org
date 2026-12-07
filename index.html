@@ -204,9 +204,9 @@
     o.onload = place; window.addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     ['credit', 'credit2'].forEach(function (id) {
       var c = document.getElementById(id); if (!c) return;
-      if (p[2]) {   /* the photographer's name links to their Unsplash profile (or to the photo when the profile is unknown); "Unsplash" links to the photo */
+      if (p[2]) {   /* the photographer's name and "Unsplash" form one link, to the photo used */
         var link = function (href, text) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; };
-        c.textContent = 'Adapted from a photo by '; c.appendChild(link(p[3] || p[2], p[1])); c.appendChild(document.createTextNode(' / ')); c.appendChild(link(p[2], 'Unsplash'));
+        c.textContent = 'Adapted from a photo by '; c.appendChild(link(p[2], p[1] + ' / Unsplash'));
       }
       else c.textContent = p[1];
     });
