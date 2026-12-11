@@ -54,6 +54,7 @@
   a.row b { font-weight: 500; font-size: 15px; }
   a.row i { font-style: normal; font-size: 12px; color: var(--grey); grid-column: 1; }
   /* hover: only the title turns negative, like a marker over the words */
+  a.row b .lock { width: 0.62em; height: 0.72em; margin-left: 0.15em; vertical-align: -0.02em; }   /* a small padlock on the private account */
   a.row b { justify-self: start; padding: 1px 3px; margin-left: -3px; transition: background-color 0.12s, color 0.12s; }
   a.row:hover b, a.row:focus-visible b { background: var(--ink); color: var(--paper); }
   a.row:focus-visible { outline: none; }
@@ -102,7 +103,7 @@
       <ul>
         <li><a class="row" href="https://www.instagram.com/be.spoke.crafts/" target="_blank" rel="noopener"><b>Be.Spoke Crafts · My Makerspace</b><i>Instagram · @be.spoke.crafts</i></a></li>
         <li><a class="row" href="https://www.instagram.com/be.long.forest/" target="_blank" rel="noopener"><b>Be.Long Forest · Eco-social-politics</b><i>Instagram · @be.long.forest</i></a></li>
-        <li><a class="row" href="https://www.instagram.com/schepop/" target="_blank" rel="noopener"><b>Be.Schepop · Private &amp; Personal</b><i>Instagram · @schepop · private</i></a></li>
+        <li><a class="row" href="https://www.instagram.com/schepop/" target="_blank" rel="noopener"><b>Be.Schepop · Private &amp; Personal <svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.2" fill="currentColor"/><path d="M3.4 6V4.2a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></b><i>Instagram · @schepop · private</i></a></li>
       </ul>
     </section>
   </main>
